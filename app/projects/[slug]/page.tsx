@@ -112,13 +112,21 @@ export default async function ProjectPage({
   const mainGallery = galleryExcludingCategory(gallery, 'On site')
 
   // Further split main gallery by category if tagged
-  const exterior = galleryByCategory(mainGallery, 'Exterior')
-  const interior = galleryByCategory(mainGallery, 'Interior')
-  const details = galleryByCategory(mainGallery, 'Details')
-  const otherImages = mainGallery.filter(
-    (img) =>
-      !['Exterior', 'Interior', 'Details'].includes(img.category ?? ''),
-  )
+  const exterior = project.continuousGallery
+    ? []
+    : galleryByCategory(mainGallery, 'Exterior')
+  const interior = project.continuousGallery
+    ? []
+    : galleryByCategory(mainGallery, 'Interior')
+  const details = project.continuousGallery
+    ? []
+    : galleryByCategory(mainGallery, 'Details')
+  const otherImages = project.continuousGallery
+    ? mainGallery
+    : mainGallery.filter(
+        (img) =>
+          !['Exterior', 'Interior', 'Details'].includes(img.category ?? ''),
+      )
 
   // Resolve the best video source for the hero loop
   const heroVideo =
@@ -239,6 +247,9 @@ export default async function ProjectPage({
               <ProjectGallery
                 images={otherImages}
                 title={project.title}
+                heading={
+                  project.continuousGallery ? 'Project Gallery' : undefined
+                }
                 sectionId="gallery-grid"
               />
             </div>

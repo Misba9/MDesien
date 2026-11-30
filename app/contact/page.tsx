@@ -8,12 +8,12 @@ import { brand, email, phones, siteUrl, studioAddress, whatsapp } from '@/lib/si
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Start a project with M Desien in Madhapur, Hyderabad. Email info@mdesien.com or call +91 9811769424 / +91 9810199913.',
+    'Start a project with M Desien in Madhapur, Hyderabad. Email info@mdesien.com or call +91 9811769424.',
   alternates: { canonical: '/contact' },
   openGraph: {
     title: 'Contact | M Desien',
     description:
-      'Start a project with M Desien in Madhapur, Hyderabad. Email info@mdesien.com or call +91 9811769424 / +91 9810199913.',
+      'Start a project with M Desien in Madhapur, Hyderabad. Email info@mdesien.com or call +91 9811769424.',
     url: `${siteUrl}/contact`,
     siteName: brand.name,
     images: ['/images/hero-home.png'],
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Contact | M Desien',
     description:
-      'Start a project with M Desien in Madhapur, Hyderabad. Email info@mdesien.com or call +91 9811769424 / +91 9810199913.',
+      'Start a project with M Desien in Madhapur, Hyderabad. Email info@mdesien.com or call +91 9811769424.',
     images: ['/images/hero-home.png'],
   },
 }
@@ -68,12 +68,6 @@ export default function ContactPage() {
                   className="mt-3 block text-sm text-espresso"
                 >
                   {phones[0].display}
-                </a>
-                <a
-                  href={phones[1].href}
-                  className="mt-1 block text-sm text-muted-foreground"
-                >
-                  {phones[1].display}
                 </a>
                 <div className="mt-6 flex flex-col gap-2.5">
                   <a

@@ -42,12 +42,6 @@ export function SiteFooter() {
               >
                 {phones[0].display}
               </a>
-              <a
-                href={phones[1].href}
-                className="text-sm text-muted-foreground transition-colors hover:text-bronze"
-              >
-                {phones[1].display}
-              </a>
             </div>
           </div>
 

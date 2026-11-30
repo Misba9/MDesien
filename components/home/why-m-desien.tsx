@@ -4,23 +4,23 @@ import { Reveal } from '@/components/reveal'
 const reasons = [
   {
     n: '01',
-    title: '15+ Years Leadership',
-    body: 'Led by Manisha, bringing over a decade and a half of verified architectural and interior design mastery across residential, commercial, and hospitality spaces.',
+    title: 'Experience & Design Leadership',
+    body: 'Led by Manisha, with over 15 years of experience in architecture and interior design, bringing a well-rounded understanding of residential, commercial and hospitality projects.',
   },
   {
     n: '02',
-    title: 'End-to-End Coherence',
-    body: 'From conceptual massing and hyper-realistic 3D walkthroughs to material procurement, statutory coordination, and final on-site handover.',
+    title: 'From Concept to Completion',
+    body: 'A seamless design journey, from initial concepts and detailed 3D visualisations to material selection, coordination, on-site execution and final handover.',
   },
   {
     n: '03',
-    title: 'Functional & Safe',
-    body: 'Rigorous adherence to building codes, functional spatial planning, and life safety, ensuring spaces that protect and serve their occupants.',
+    title: 'Thoughtful & Responsible Design',
+    body: 'A commitment to functional planning, design detailing and safety, ensuring spaces are comfortable, practical and built to serve their purpose.',
   },
   {
     n: '04',
-    title: 'Disciplined Budgeting',
-    body: 'Transparent estimation and timeline discipline that aligns client investment with impeccable material execution and craft.',
+    title: 'Transparency & Project Management',
+    body: 'Clear budgeting, careful resource planning and coordinated timelines, ensuring quality, accountability and attention to detail at every stage of execution.',
   },
 ]
 
@@ -31,7 +31,7 @@ export function WhyMDesien() {
         <div className="mb-16 max-w-2xl">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.3em] text-bronze">
-              The Studio Standard
+              The M Desien Difference
             </p>
           </Reveal>
           <Reveal delay={0.05}>
@@ -41,8 +41,7 @@ export function WhyMDesien() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-              A studio philosophy anchored in restraint, contextual awareness, and
-              uncompromising execution standards.
+              A design approach that brings together experience, thoughtful planning and attention to detail — creating spaces that are as functional as they are inspiring.
             </p>
           </Reveal>
         </div>

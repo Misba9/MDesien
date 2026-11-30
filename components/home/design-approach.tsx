@@ -5,17 +5,17 @@ const principles = [
   {
     n: '01',
     title: 'Context & Climate',
-    body: 'Responding to the micro-climate of Hyderabad and site context, utilizing daylight, cross-ventilation, and locally sourced materials.',
+    body: "Understanding the site's surroundings, climate and natural conditions to create responsive spaces that maximise daylight, encourage natural ventilation and make thoughtful use of materials.",
   },
   {
     n: '02',
     title: 'Function Before Form',
-    body: 'Every plan and layout begins with how the space is lived and worked in, ensuring intuitive circulation, comfort, and purpose.',
+    body: 'Every plan begins with how a space is experienced and used, ensuring intuitive layouts, seamless circulation, comfort and purpose.',
   },
   {
     n: '03',
     title: 'Material Integrity',
-    body: 'Honest expression of stone, wood, metal and textiles that age gracefully over decades rather than fading with transient trends.',
+    body: 'An honest approach to materials such as stone, wood, metal and textiles, chosen for their character, quality and ability to age gracefully beyond changing trends.',
   },
 ]
 

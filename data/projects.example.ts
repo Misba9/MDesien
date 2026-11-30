@@ -654,7 +654,7 @@ export const exampleProjects: Project[] = [
         alt: 'Study desk and shelving',
       },
       {
-        src: sumit('16 Walkinwardrobe.jpeg'),
+        src: sumit('16 Walkin wardrobe.jpeg'),
         category: 'Wardrobe',
         aspect: 'portrait',
         alt: 'Walk-in wardrobe',
@@ -1039,11 +1039,10 @@ export const exampleProjects: Project[] = [
     status: 'In progress',
     image: hillExterior,
     summary:
-      'A contemporary hill house in Pinjore, with a timber-lined porch, glass balconies, a gated arrival, and interior work still underway under a coffered false ceiling.',
+      'A contemporary  residence in Pinjore, set against a scenic hillside backdrop, featuring clean architectural lines, layered façade detailing, timber accents and expansive glass openings. a striking combination of textured exterior finishes and warm ambient lighting, creating a distinctive modern home.',
     description: [
-      'The facade reads as stacked volumes at night: a timber-lined ground-floor porch, a glass-railed balcony above, and horizontal grey cladding on the projecting wing.',
-      'Arrival is through a dark metal gate set in stone pillars, with warm downlights in the porch ceiling and lantern light on the boundary wall.',
-      'Inside, a skylit corridor and a coffered tray ceiling are already set. Wall plaster and lighting fixtures are still open while carpentry and finishes continue.',
+      'The façade combines clean architectural volumes with a warm, contemporary material palette. Timber-clad ceilings contrast with horizontal grey cladding, light exterior finishes and glass balcony railings. Stone-clad pillars and a dark metal gate define the entrance, complemented by warm recessed and boundary lighting.',
+      'Inside, a skylit corridor and coffered tray ceiling add architectural character, complemented by carefully coordinated lighting, carpentry and interior finishes.',
     ],
     gallery: [
       {
@@ -1135,9 +1134,10 @@ export const exampleProjects: Project[] = [
       { label: 'Location', value: 'Pinjore' },
       { label: 'Project Type', value: 'Architecture' },
       { label: 'Scope', value: 'Architecture and interiors' },
-      { label: 'Style', value: 'Contemporary' },
-      { label: 'Status', value: 'In progress' },
+      { label: 'Style-Contemporary', value: 'Modern Architecture' },
+      { label: 'Status', value: 'Completed' },
       { label: 'Year', value: '2026' },
+      { label: 'Area', value: '200 sq yards' },
     ],
     concept: {
       title: 'Design Concept',
@@ -1256,11 +1256,10 @@ export const exampleProjects: Project[] = [
     status: 'Completed',
     image: hospitalityLobby,
     summary:
-      'A hospitality interior spanning a glazed lobby, a double-height reception, restaurant and lounge seating, twin and queen guest rooms, and the illuminated hotel facade at dusk.',
+      'A contemporary five-storey hotel at Raheja Mindspace, Hyderabad, featuring 100 guest rooms and designed to offer a refined hospitality experience through modern architecture, inviting spaces and functional planning.',
     description: [
-      'The lobby opens through a full-height glass wall to the courtyard, with topiary planters on the polished floor and a glass-fronted dining room to one side.',
-      'Reception sits under a double-height curtain wall with teardrop pendants, facing a lounge and the restaurant beyond a glass partition.',
-      'Guest rooms keep a calm palette of grey headboards, dark flooring, and warm accent textiles, with twin and queen layouts and a desk for longer stays.',
+      'The lobby opens onto a landscaped courtyard through full-height glazing, with polished flooring, sculptural topiary planters and a glass-fronted dining space. The double-height reception, highlighted by a curtain wall and statement teardrop pendants, connects seamlessly with the lounge and restaurant.',
+      'Guest rooms feature a calming palette of grey upholstered headboards, dark flooring and warm accent textiles, with twin and queen configurations and dedicated workspaces for added comfort.',
     ],
     gallery: [
       {
@@ -1319,12 +1318,10 @@ export const exampleProjects: Project[] = [
       },
     ],
     facts: [
-      { label: 'Location', value: 'Hospitality property' },
-      { label: 'Project Type', value: 'Hospitality' },
-      { label: 'Scope', value: 'Interior design and execution' },
-      { label: 'Style', value: 'Contemporary' },
+      { label: 'Location', value: 'Hitec City, Hyderabad' },
+      { label: 'Scope', value: 'Interior design consultancy' },
+      { label: 'Style', value: 'Modern Minimalism' },
       { label: 'Status', value: 'Completed' },
-      { label: 'Year', value: '2025' },
     ],
     concept: {
       title: 'Design Concept',
@@ -1427,16 +1424,13 @@ export const exampleProjects: Project[] = [
     category: 'Corporate Interior',
     categories: ['Corporate Interior'],
     subtitle: 'Sadguru Healthcare',
-    location: 'Hyderabad',
-    year: '2025',
+    location: 'Jubilee hills, Hyderabad, ',
     status: 'Completed',
     image: oasisReception,
     summary:
-      'A corporate office for Sadguru Healthcare and Oasis, from the branded facade and marble reception through lounge seating, conference rooms, and the open work floor.',
+      'A corporate office for Sadguru Healthcare and Oasis, located in Jubilee Hills, Hyderabad. The project brings together a professional work environment and a contemporary design approach, creating a cohesive identity for both organisations.',
     description: [
-      'The facade carries the Sadguru Healthcare lotus mark and the Oasis wordmark on a grey stone wall beside blue-tinted upper windows.',
-      'Inside, a black marble reception desk sits against a backlit white logo wall, with a multi-brand directory plaque on the textured grey side wall.',
-      'A glazed lounge faces the street, and a long conference room holds a marble table, navy chairs, and paired art at the far doors. Supporting rooms complete the corporate floor.',
+      'The corporate office, features a branded façade, a refined marble reception, a street-facing lounge, contemporary conference rooms and a functional open-plan workspace. The design brings together distinctive brand identities within a cohesive professional environment.',
     ],
     gallery: [
       {
@@ -1513,13 +1507,12 @@ export const exampleProjects: Project[] = [
       },
     ],
     facts: [
-      { label: 'Location', value: 'Hyderabad' },
-      { label: 'Client', value: 'Sadguru Healthcare / Oasis' },
+      { label: 'Location', value: 'Jubilee Hills, Hyderabad' },
+      { label: 'Client', value: 'Sadguru Healthcare' },
       { label: 'Project Type', value: 'Corporate Interior' },
-      { label: 'Scope', value: 'Interior design and execution' },
+      { label: 'Scope', value: 'Interior design Consultancy ' },
       { label: 'Style', value: 'Contemporary' },
       { label: 'Status', value: 'Completed' },
-      { label: 'Year', value: '2025' },
     ],
     concept: {
       title: 'Design Concept',
@@ -1623,15 +1616,14 @@ export const exampleProjects: Project[] = [
     categories: ['Residential Interior', 'Architecture'],
     subtitle: 'Farm house villa',
     location: 'Farm house estate',
-    year: '2025',
     status: 'Completed',
     image: farmExterior,
     summary:
-      'A contemporary farm house villa with a pool terrace and outdoor cinema wall, paired with interiors for a master suite, stone living rooms, and an island kitchen looking out to the garden.',
+      'A contemporary farmhouse villa envisioned as a tranquil retreat, blending modern architectural forms with natural textures, understated finishes and expansive openings. The design embraces a seamless connection with the surrounding landscape, creating a balance of simplicity, warmth and relaxed luxury.',
+    continuousGallery: true,
     description: [
-      'The villa is a white two-storey mass around an L-shaped pool, with an elevated outdoor cinema screen facing the terrace lounge.',
-      'Inside, living rooms use a stone feature wall, a linear fireplace, and cream seating against sheer curtains. The kitchen island extends into a timber dining slab under a red drum pendant, with the pool visible beyond.',
-      'The master suite combines a tufted headboard bedroom with a lounge bay at the garden window. A landscaped site plan sets the drive, planting, and water elements around the house.',
+      'The interiors feature elegant living spaces with stone-clad feature walls, a linear fireplace, warm neutral furnishings and decorative screens. The open kitchen combines a statement island with an integrated dining extension, overlooking the landscaped outdoors.',
+      'The double-height family lounge creates a sense of openness, enhanced by expansive glazing. The outdoor design complements the architecture with a swimming pool, landscaped gardens and a dedicated outdoor cinema, creating a cohesive indoor-outdoor living experience.',
     ],
     gallery: [
       {
@@ -1651,12 +1643,6 @@ export const exampleProjects: Project[] = [
         category: 'Living room',
         aspect: 'landscape',
         alt: 'Living room with stone feature wall, media console, and linear fireplace',
-      },
-      {
-        src: farm('6.jpg'),
-        category: 'Living room',
-        aspect: 'landscape',
-        alt: 'Second living room view with cream seating and sheer curtains',
       },
       {
         src: farm('4.jpg'),
@@ -1690,12 +1676,9 @@ export const exampleProjects: Project[] = [
       },
     ],
     facts: [
-      { label: 'Location', value: 'Farm house estate' },
       { label: 'Project Type', value: 'Residential Interior' },
       { label: 'Scope', value: 'Architecture and interiors' },
-      { label: 'Style', value: 'Contemporary' },
-      { label: 'Status', value: 'Completed' },
-      { label: 'Year', value: '2025' },
+      { label: 'Style', value: 'Modern' },
     ],
     concept: {
       title: 'Design Concept',

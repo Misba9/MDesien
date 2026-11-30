@@ -50,6 +50,8 @@ export type Project = {
   summary: string
   description: string[]
   gallery: Array<string | ProjectGalleryImage>
+  /** Keep main gallery images together instead of splitting by category. */
+  continuousGallery?: boolean
   facts: ProjectFact[]
   concept?: {
     title: string

@@ -23,7 +23,6 @@ export const studioAddress = {
 
 export const phones = [
   { display: '+91 9811769424', href: 'tel:+919811769424' },
-  { display: '+91 9810199913', href: 'tel:+919810199913' },
 ] as const
 
 /** Primary WhatsApp line — same number as phones[0]. */

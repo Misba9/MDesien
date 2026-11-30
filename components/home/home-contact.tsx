@@ -50,12 +50,6 @@ export function HomeContact() {
                 >
                   {phones[0].display}
                 </a>
-                <a
-                  href={phones[1].href}
-                  className="mt-1 block text-sm text-muted-foreground"
-                >
-                  {phones[1].display}
-                </a>
                 <div className="mt-6 flex flex-col gap-2.5">
                   <a
                     href={whatsapp.href}

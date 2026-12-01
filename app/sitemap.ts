@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services',
     '/projects',
     '/blog',
-    '/insights',
     '/contact',
   ].map((route) => ({
     url: `${siteUrl}${route}`,
@@ -34,18 +33,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  const blogRoutes = posts.map((p) => ({
-    url: `${siteUrl}/blog/${p.slug}`,
-    lastModified: new Date(p.date),
+  const blogRoutes = posts.map((post) => ({
+    url: `${siteUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
     changeFrequency: 'yearly' as const,
     priority: 0.6,
-  }))
-
-  const insightRoutes = posts.map((p) => ({
-    url: `${siteUrl}/insights/${p.slug}`,
-    lastModified: new Date(p.date),
-    changeFrequency: 'yearly' as const,
-    priority: 0.5,
   }))
 
   return [
@@ -53,7 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...serviceRoutes,
     ...projectRoutes,
     ...blogRoutes,
-    ...insightRoutes,
   ]
 }
 

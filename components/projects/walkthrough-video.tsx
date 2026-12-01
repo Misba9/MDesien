@@ -143,9 +143,9 @@ export function WalkthroughVideo({ project }: { project: Project }) {
   if (!videoSrc) return null
 
   return (
-    <div className="w-full">
+    <div className="w-full min-w-0 max-w-full">
       {/* Eyebrow Label matching site design system */}
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-2">
         <p className="text-xs uppercase tracking-[0.3em] text-bronze">
           EXPERIENCE THE SPACE
         </p>
@@ -159,7 +159,7 @@ export function WalkthroughVideo({ project }: { project: Project }) {
         ref={containerRef}
         onMouseMove={handleUserActivity}
         onTouchStart={handleUserActivity}
-        className="group relative aspect-[16/9] w-full overflow-hidden bg-espresso shadow-xl select-none"
+        className="group relative aspect-video w-full max-w-full overflow-hidden bg-espresso shadow-xl select-none"
       >
         {/* Lazy video element */}
         {(isNearViewport || hasStarted) && (
@@ -181,7 +181,7 @@ export function WalkthroughVideo({ project }: { project: Project }) {
               setShowControls(true)
             }}
             onClick={togglePlay}
-            className="h-full w-full object-cover cursor-pointer"
+            className="h-full w-full max-w-full object-cover cursor-pointer"
           />
         )}
 
@@ -262,9 +262,9 @@ export function WalkthroughVideo({ project }: { project: Project }) {
             </div>
 
             {/* Bottom Row Controls */}
-            <div className="flex items-center justify-between text-xs text-ivory">
+            <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-ivory">
               {/* Left: Play/Pause & Time */}
-              <div className="flex items-center gap-4">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-4">
                 <button
                   type="button"
                   onClick={togglePlay}
@@ -291,7 +291,7 @@ export function WalkthroughVideo({ project }: { project: Project }) {
                   )}
                 </button>
 
-                <div className="font-mono text-[11px] tracking-wider text-ivory/80">
+                <div className="whitespace-nowrap font-mono text-[10px] tracking-wider text-ivory/80 sm:text-[11px]">
                   <span>{formatTime(currentTime)}</span>
                   <span className="mx-1.5 opacity-40">/</span>
                   <span className="opacity-60">{formatTime(duration)}</span>
@@ -299,7 +299,7 @@ export function WalkthroughVideo({ project }: { project: Project }) {
               </div>
 
               {/* Right: Mute & Fullscreen */}
-              <div className="flex items-center gap-3">
+              <div className="flex shrink-0 items-center gap-2 sm:gap-3">
                 <button
                   type="button"
                   onClick={toggleMute}

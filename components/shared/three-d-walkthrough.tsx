@@ -222,7 +222,7 @@ export function ThreeDWalkthrough({
       id={id}
       className={`border-t border-border bg-sand/30 py-20 md:py-32 ${className}`}
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
+      <div className="mx-auto w-full max-w-7xl min-w-0 px-6 md:px-10">
         <div className="max-w-3xl">
           {eyebrow && (
             <p className="text-xs uppercase tracking-[0.3em] text-bronze">
@@ -240,12 +240,12 @@ export function ThreeDWalkthrough({
         </div>
 
         {/* Video Player + Right-Side Playlist */}
-        <div className={`mt-10 ${hasMultiple ? 'grid gap-6 lg:grid-cols-12 lg:items-start' : ''}`}>
+        <div className={`mt-10 w-full min-w-0 max-w-full ${hasMultiple ? 'grid gap-6 lg:grid-cols-12 lg:items-start' : ''}`}>
           {/* Main Video Screen */}
-          <div className={hasMultiple ? 'lg:col-span-8' : 'w-full'}>
+          <div className={`min-w-0 max-w-full ${hasMultiple ? 'lg:col-span-8' : 'w-full'}`}>
             <div
               ref={frameRef}
-              className="relative aspect-video w-full overflow-hidden border border-border bg-espresso shadow-lg cursor-default select-none [&:fullscreen]:cursor-default [&:fullscreen_*]:cursor-default"
+              className="relative aspect-video w-full max-w-full overflow-hidden border border-border bg-espresso shadow-lg cursor-default select-none [&:fullscreen]:cursor-default [&:fullscreen_*]:cursor-default"
               onPointerMove={activated ? revealControls : undefined}
             >
               {(!activated || unavailable) && (
@@ -308,7 +308,7 @@ export function ThreeDWalkthrough({
                   <p className="mt-5 text-xs uppercase tracking-[0.22em] text-ivory">
                     {canPlay ? 'Play walkthrough' : 'Walkthrough coming soon'}
                   </p>
-                  <p className="mt-3 max-w-md font-serif text-2xl font-light text-ivory md:text-3xl">
+                  <p className="mt-3 max-w-full break-words font-serif text-2xl font-light text-ivory md:text-3xl">
                     {current?.title}
                   </p>
                 </div>
@@ -341,7 +341,7 @@ export function ThreeDWalkthrough({
                   </div>
 
                   {/* Controls bar */}
-                  <div className="flex items-center gap-2 text-ivory md:gap-3">
+                  <div className="flex min-w-0 items-center gap-1.5 text-ivory sm:gap-2 md:gap-3">
                     <button
                       type="button"
                       onClick={togglePlay}
@@ -381,18 +381,18 @@ export function ThreeDWalkthrough({
                       </>
                     )}
 
-                    <span className="min-w-[4.5rem] font-mono text-[11px] tracking-[0.12em] text-ivory/80">
+                    <span className="min-w-0 whitespace-nowrap font-mono text-[10px] tracking-[0.06em] text-ivory/80 sm:min-w-[4.5rem] sm:text-[11px] sm:tracking-[0.12em]">
                       {formatTime(currentTime)} / {formatTime(duration)}
                     </span>
 
-                    <span className="ml-auto flex items-center gap-2">
+                    <span className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
                       {/* Fixed Mute / Unmute Button */}
                       <button
                         type="button"
                         onClick={toggleMute}
                         aria-label={muted ? 'Unmute video audio' : 'Mute video audio'}
                         aria-pressed={muted}
-                        className="flex h-10 items-center gap-1.5 border border-ivory/40 px-3 text-[11px] uppercase tracking-[0.14em] cursor-pointer hover:border-bronze hover:text-bronze"
+                        className="flex h-10 shrink-0 items-center gap-1.5 border border-ivory/40 px-2 text-[10px] uppercase tracking-[0.08em] cursor-pointer hover:border-bronze hover:text-bronze sm:px-3 sm:text-[11px] sm:tracking-[0.14em]"
                       >
                         {muted ? (
                           <>
@@ -419,9 +419,14 @@ export function ThreeDWalkthrough({
                         type="button"
                         onClick={toggleFullscreen}
                         aria-label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                        className="flex h-10 items-center justify-center border border-ivory/40 px-3 text-[11px] uppercase tracking-[0.14em] cursor-pointer hover:border-bronze hover:text-bronze"
+                        className="flex h-10 shrink-0 items-center justify-center gap-1.5 border border-ivory/40 px-2 text-[10px] uppercase tracking-[0.08em] cursor-pointer hover:border-bronze hover:text-bronze sm:px-3 sm:text-[11px] sm:tracking-[0.14em]"
                       >
-                        {fullscreen ? 'Exit' : 'Fullscreen'}
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 sm:hidden" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                          <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3" />
+                        </svg>
+                        <span className="hidden sm:inline">
+                          {fullscreen ? 'Exit' : 'Fullscreen'}
+                        </span>
                       </button>
                     </span>
                   </div>
@@ -449,7 +454,7 @@ export function ThreeDWalkthrough({
 
           {/* Right Side Video Playlist ("little small") */}
           {hasMultiple && (
-            <div className="lg:col-span-4">
+            <div className="w-full min-w-0 max-w-full lg:col-span-4">
               <div className="border border-border/80 bg-warm-white/70 p-3 sm:p-4 shadow-sm">
                 <div className="flex items-center justify-between border-b border-border/70 pb-3 mb-3">
                   <h4 className="text-xs uppercase tracking-[0.2em] text-bronze font-medium">
@@ -460,7 +465,7 @@ export function ThreeDWalkthrough({
                   </span>
                 </div>
 
-                <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+                <div className="max-h-[520px] space-y-2.5 overflow-x-hidden overflow-y-auto pr-1">
                   {items.map((item, idx) => {
                     const isCurrent = idx === currentIndex
                     return (
@@ -468,14 +473,14 @@ export function ThreeDWalkthrough({
                         key={item.id ?? item.video ?? idx}
                         type="button"
                         onClick={() => selectWalkthrough(idx)}
-                        className={`group flex w-full items-center gap-3 border p-2 text-left transition-all cursor-pointer ${
+                        className={`group flex w-full min-w-0 max-w-full items-center gap-3 border p-2 text-left transition-all cursor-pointer ${
                           isCurrent
                             ? 'border-bronze bg-espresso text-ivory shadow-md ring-1 ring-bronze'
                             : 'border-border/70 bg-warm-white/90 text-espresso hover:border-bronze/60 hover:bg-white'
                         }`}
                       >
                         {/* Small Thumbnail */}
-                        <div className="relative aspect-video w-24 sm:w-28 shrink-0 overflow-hidden bg-espresso/20">
+                        <div className="relative aspect-video w-24 shrink-0 overflow-hidden bg-espresso/20 sm:w-28">
                           <Image
                             src={item.poster}
                             alt={item.posterAlt || item.title}
@@ -483,7 +488,7 @@ export function ThreeDWalkthrough({
                             sizes="120px"
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
                           />
-                          <span className="absolute bottom-1 right-1 bg-espresso/85 px-1 py-0.2 text-[9px] font-mono tracking-wider text-ivory">
+                          <span className="absolute bottom-1 right-1 z-10 whitespace-nowrap bg-espresso/85 px-1 py-0.5 text-[9px] font-mono tracking-wider text-ivory">
                             {item.duration || `0${idx + 1}`}
                           </span>
                           {isCurrent && playing && (
@@ -510,12 +515,12 @@ export function ThreeDWalkthrough({
                               </span>
                             )}
                           </div>
-                          <h5 className="font-serif text-sm font-medium leading-snug truncate mt-0.5">
+                          <h5 className="mt-0.5 break-words font-serif text-sm font-medium leading-snug sm:truncate">
                             {item.title}
                           </h5>
                           {item.description && (
                             <p
-                              className={`text-[11px] line-clamp-1 leading-relaxed mt-0.5 ${
+                              className={`mt-0.5 break-words text-[11px] leading-relaxed sm:line-clamp-1 ${
                                 isCurrent ? 'text-ivory/70' : 'text-muted-foreground'
                               }`}
                             >

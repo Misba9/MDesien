@@ -3,11 +3,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPost, posts } from '@/lib/journal'
-import { Reveal } from '@/components/reveal'
-import { brand, siteUrl } from '@/lib/site'
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }))
+  return posts.map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({
@@ -18,24 +16,16 @@ export async function generateMetadata({
   const { slug } = await params
   const post = getPost(slug)
   if (!post) return { title: 'Not found' }
-  const canonical = `/blog/${post.slug}`
+
   return {
-    title: `${post.title} | M Desien Blog`,
+    title: post.title,
     description: post.excerpt,
-    alternates: { canonical },
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title: `${post.title} | M Desien Blog`,
+      title: post.title,
       description: post.excerpt,
-      url: `${siteUrl}${canonical}`,
-      siteName: brand.name,
       images: [post.image],
       type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${post.title} | M Desien Blog`,
-      description: post.excerpt,
-      images: [post.image],
     },
   }
 }
@@ -57,88 +47,99 @@ export default async function ArticlePage({
   const post = getPost(slug)
   if (!post) notFound()
 
-  const more = posts.filter((p) => p.slug !== slug).slice(0, 2)
-
   return (
-    <article>
-      <section className="mx-auto max-w-3xl px-6 pb-12 pt-32 text-center md:pt-44">
-        <Reveal>
-          <p className="text-xs uppercase tracking-[0.3em] text-bronze">
-            {post.category} — {formatDate(post.date)} — {post.readingTime}
-          </p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h1 className="mt-6 font-serif text-4xl font-light leading-tight text-espresso text-balance md:text-6xl">
-            {post.title}
-          </h1>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-6 md:px-10">
-        <Reveal>
-          <div className="relative aspect-[16/9] overflow-hidden bg-sand border border-border">
-            <Image
-              src={post.image || '/placeholder.svg'}
-              alt={post.title}
-              fill
-              priority
-              className="object-cover"
-              sizes="(min-width: 1024px) 1000px, 100vw"
-            />
-          </div>
-        </Reveal>
-      </section>
-
-      <section className="mx-auto max-w-2xl px-6 py-16 md:py-24">
-        <p className="mb-8 font-serif text-2xl font-light leading-snug text-espresso text-balance">
+    <article className="overflow-hidden">
+      <header className="mx-auto max-w-4xl px-6 pb-16 pt-32 text-center md:pb-24 md:pt-44">
+        <p className="text-[0.68rem] font-sans uppercase tracking-[0.32em] text-bronze">
+          {post.category} — {formatDate(post.date)}
+        </p>
+        <h1 className="mt-7 font-serif text-5xl font-light leading-[0.95] text-espresso text-balance sm:text-6xl md:text-8xl">
+          {post.title}
+        </h1>
+        <p className="mx-auto mt-8 max-w-2xl font-sans text-lg font-medium leading-relaxed text-espresso/80 md:text-xl">
           {post.excerpt}
         </p>
-        {post.body.map((para, i) => (
-          <p
-            key={i}
-            className="mb-6 text-lg leading-[1.8] text-foreground/85"
-          >
-            {para}
-          </p>
-        ))}
+      </header>
 
-        <div className="mt-12 border-t border-border pt-8">
-          <Link
-            href="/blog"
-            className="text-xs uppercase tracking-[0.2em] text-bronze hover:underline"
-          >
-            &larr; Back to all articles
-          </Link>
+      <section className="mx-auto max-w-6xl px-6 md:px-10">
+        <div className="overflow-hidden">
+          <Image
+            src={post.image}
+            alt={post.title}
+            width={post.imageSize.width}
+            height={post.imageSize.height}
+            priority
+            className="h-auto w-full object-contain"
+            sizes="(min-width: 1280px) 1152px, 100vw"
+          />
         </div>
       </section>
 
-      <section className="border-t border-border bg-white/60 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <h2 className="mb-12 font-serif text-3xl font-light text-espresso md:text-4xl">
-            Keep reading
-          </h2>
-          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
-            {more.map((p) => (
-              <Link key={p.slug} href={`/blog/${p.slug}`} className="group block">
-                <div className="relative aspect-[16/10] overflow-hidden bg-sand">
-                  <Image
-                    src={p.image || '/placeholder.svg'}
-                    alt={p.title}
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                  />
-                </div>
-                <p className="mt-5 text-xs uppercase tracking-[0.2em] text-bronze">
-                  {p.category}
+      <section className="mx-auto max-w-2xl px-6 pb-32 pt-16 md:pb-40 md:pt-24">
+        <div className="mb-14 h-px w-16 bg-bronze/60" />
+        <div className="font-sans text-[1.08rem] leading-[1.9] text-foreground/85 md:text-lg">
+          {post.body.map((paragraph, index) => {
+            const gallery = post.gallery?.filter(
+              (image) => image.afterParagraph === index,
+            )
+
+            return (
+              <div key={paragraph}>
+                <p
+                  className={`mb-8 ${
+                    index === 0
+                      ? 'first-letter:float-left first-letter:mr-2 first-letter:font-serif first-letter:text-6xl first-letter:leading-[0.8] first-letter:text-bronze'
+                      : ''
+                  }${
+                    index === post.body.length - 1
+                      ? ' font-semibold italic text-espresso'
+                      : ''
+                  }`}
+                >
+                  {paragraph}
                 </p>
-                <h3 className="mt-3 font-serif text-2xl leading-snug text-espresso group-hover:text-bronze transition-colors">
-                  {p.title}
-                </h3>
-              </Link>
+                {gallery?.map((image) => (
+                  <div
+                    key={image.src}
+                    className="my-14 -mx-6 md:-mx-6 lg:-mx-24"
+                  >
+                    <Image
+                      src={image.src}
+                      alt={post.title}
+                      width={image.width}
+                      height={image.height}
+                      className="h-auto w-full object-contain"
+                      sizes="(min-width: 768px) 768px, 100vw"
+                    />
+                  </div>
+                ))}
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="mt-12 border-t border-border pt-8">
+          <p className="mb-4 text-xs uppercase tracking-[0.2em] text-bronze">
+            Keywords
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {post.keywords.map((keyword) => (
+              <span
+                key={keyword}
+                className="border border-border px-3 py-2 text-xs text-foreground/75"
+              >
+                {keyword}
+              </span>
             ))}
           </div>
         </div>
+
+        <Link
+          href="/blog"
+          className="mt-10 inline-flex text-xs uppercase tracking-[0.2em] text-bronze hover:underline"
+        >
+          &larr; Back to all articles
+        </Link>
       </section>
     </article>
   )

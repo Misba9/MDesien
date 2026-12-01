@@ -71,10 +71,6 @@
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
   }
-  html,
-  body {
-    overflow-x: clip;
-  }
   body {
     @apply bg-background text-foreground font-sans;
     font-feature-settings: 'kern' 1, 'liga' 1;
@@ -174,6 +170,42 @@
   :-webkit-full-screen [role="button"],
   :-webkit-full-screen a {
     cursor: pointer !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .contact-float-root {
+    right: calc(env(safe-area-inset-right, 0px) + 0.75rem);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+
+  .contact-float-actions {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .contact-float-action {
+    width: 3rem;
+    min-height: 3rem;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .contact-float-label {
+    display: none;
+  }
+
+  .site-footer-inner {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .project-filter-list {
+    scrollbar-width: none;
+  }
+
+  .project-filter-list::-webkit-scrollbar {
+    display: none;
   }
 }
 

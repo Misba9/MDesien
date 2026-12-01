@@ -8,7 +8,6 @@ import { studioWalkthroughSection } from '@/lib/walkthrough'
 import { DesignApproach } from '@/components/home/design-approach'
 import { WhyMDesien } from '@/components/home/why-m-desien'
 import { TestimonialsSection } from '@/components/home/testimonials'
-import { JournalPreview } from '@/components/home/journal-preview'
 import { FinalCta } from '@/components/home/final-cta'
 import { HomeArchitectureStage } from '@/components/home/home-architecture-stage'
 import { HomeContact } from '@/components/home/home-contact'
@@ -84,13 +83,10 @@ export default function HomePage() {
       {/* 8. Testimonials */}
       <TestimonialsSection />
 
-      {/* 9. Blog */}
-      <JournalPreview />
-
-      {/* 10. Final CTA */}
+      {/* 9. Final CTA */}
       <FinalCta />
 
-      {/* 11. Contact Form */}
+      {/* 10. Contact Form */}
       <HomeContact />
     </>
   )

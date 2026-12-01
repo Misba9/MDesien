@@ -38,8 +38,8 @@ export default function ContactPage() {
       />
 
       <section className="mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-36">
-        <div className="grid gap-16 md:grid-cols-12">
-          <div className="md:col-span-7">
+        <div className="grid min-w-0 gap-16 md:grid-cols-12">
+          <div className="min-w-0 md:col-span-7">
             <ContactForm />
           </div>
 

@@ -61,7 +61,7 @@ export function ContactFloat() {
   return (
     <div
       ref={rootRef}
-      className="pointer-events-none fixed bottom-5 right-4 z-[70] flex flex-col items-end gap-3 sm:bottom-8 sm:right-6"
+      className="contact-float-root pointer-events-none fixed bottom-5 right-4 z-[70] flex flex-col items-end gap-3 sm:bottom-8 sm:right-6"
     >
       {phoneOpen && (
         <div
@@ -104,21 +104,21 @@ export function ContactFloat() {
         </div>
       )}
 
-      <div className="pointer-events-auto flex flex-col items-stretch gap-2.5">
+      <div className="contact-float-actions pointer-events-auto flex flex-col items-stretch gap-2.5">
         <a
           href={whatsapp.href}
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="hover"
           aria-label="Chat on WhatsApp"
-          className="group relative inline-flex min-h-12 items-center gap-3 bg-[#1FAF57] px-4 py-3 text-white shadow-[0_14px_36px_-18px_rgba(31,175,87,0.9)] transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-[#1FAF57] focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+          className="contact-float-action group relative inline-flex min-h-12 items-center gap-3 bg-[#1FAF57] px-4 py-3 text-white shadow-[0_14px_36px_-18px_rgba(31,175,87,0.9)] transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-[#1FAF57] focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
         >
           <span
             aria-hidden
             className="pointer-events-none absolute -inset-1 -z-10 animate-[contact-float-pulse_2.8s_ease-out_infinite] border border-[#1FAF57]/40 motion-reduce:animate-none"
           />
           <WhatsAppIcon className="relative h-5 w-5 shrink-0" />
-          <span className="relative flex min-w-0 flex-col leading-tight">
+          <span className="contact-float-label relative flex min-w-0 flex-col leading-tight">
             <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85">
               WhatsApp
             </span>
@@ -135,10 +135,10 @@ export function ContactFloat() {
           aria-expanded={phoneOpen}
           aria-controls={listId}
           onClick={() => setPhoneOpen((open) => !open)}
-          className="group inline-flex min-h-12 items-center gap-3 bg-espresso px-4 py-3 text-ivory transition-colors duration-300 hover:bg-bronze active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+          className="contact-float-action group inline-flex min-h-12 items-center gap-3 bg-espresso px-4 py-3 text-ivory transition-colors duration-300 hover:bg-bronze active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
         >
           <PhoneIcon className="h-5 w-5 shrink-0" />
-          <span className="flex min-w-0 flex-col leading-tight text-left">
+          <span className="contact-float-label flex min-w-0 flex-col leading-tight text-left">
             <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-ivory/70">
               Phone
             </span>

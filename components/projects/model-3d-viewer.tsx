@@ -106,7 +106,7 @@ export function Model3DViewer({ project }: { project: Project }) {
   return (
     <div className="w-full">
       {/* Eyebrow Label matching site design system */}
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs uppercase tracking-[0.3em] text-bronze">
           INTERACTIVE 3D MODEL
         </p>
@@ -218,7 +218,7 @@ export function Model3DViewer({ project }: { project: Project }) {
         {/* "Drag to orbit" hint overlay */}
         {hasEntered && !isLoading && !loadError && showHint && (
           <div className="pointer-events-none absolute inset-x-0 bottom-16 z-20 flex justify-center animate-fade-in">
-            <div className="flex items-center gap-2.5 border border-ivory/20 bg-espresso/80 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ivory/90 backdrop-blur-md">
+            <div className="flex items-center gap-2 border border-ivory/20 bg-espresso/80 px-2 py-2 text-[9px] uppercase tracking-[0.12em] text-ivory/90 backdrop-blur-md sm:gap-2.5 sm:px-4 sm:text-[11px] sm:tracking-[0.22em]">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -235,18 +235,18 @@ export function Model3DViewer({ project }: { project: Project }) {
 
         {/* Floating Custom HUD Controls */}
         {hasEntered && !isLoading && !loadError && (
-          <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between p-4 md:p-6 pointer-events-none">
-            <div className="pointer-events-auto flex items-center gap-2 border border-ivory/20 bg-espresso/70 px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-ivory/90 backdrop-blur-md">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 p-2 sm:p-4 md:p-6">
+            <div className="pointer-events-auto flex items-center gap-2 border border-ivory/20 bg-espresso/70 px-2 py-1.5 text-[11px] uppercase tracking-[0.2em] text-ivory/90 backdrop-blur-md sm:px-3">
               <span className="h-1.5 w-1.5 rounded-full bg-bronze animate-pulse" />
-              <span>3D Model</span>
+              <span className="hidden sm:inline">3D Model</span>
             </div>
 
-            <div className="pointer-events-auto flex items-center gap-2">
+            <div className="pointer-events-auto flex items-center gap-1 sm:gap-2">
               {/* Auto-rotate toggle */}
               <button
                 type="button"
                 onClick={() => setAutoRotate((v) => !v)}
-                className={`flex h-8 items-center gap-1.5 border px-3 text-[10px] uppercase tracking-[0.2em] backdrop-blur-md transition-colors ${
+                className={`flex h-8 w-8 items-center justify-center gap-1.5 border px-0 text-[10px] uppercase tracking-[0.2em] backdrop-blur-md transition-colors sm:w-auto sm:px-3 ${
                   autoRotate
                     ? 'border-bronze bg-bronze text-ivory'
                     : 'border-ivory/30 bg-espresso/70 text-ivory hover:border-bronze'
@@ -262,17 +262,27 @@ export function Model3DViewer({ project }: { project: Project }) {
                 >
                   <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
                 </svg>
-                <span>Rotate</span>
+                <span className="hidden sm:inline">Rotate</span>
               </button>
 
               {/* Reset Camera Button */}
               <button
                 type="button"
                 onClick={() => setResetTrigger((n) => n + 1)}
-                className="flex h-8 items-center gap-1.5 border border-ivory/30 bg-espresso/70 px-3 text-[10px] uppercase tracking-[0.2em] text-ivory backdrop-blur-md transition-colors hover:border-bronze hover:text-bronze"
+                className="flex h-8 w-8 items-center justify-center gap-1.5 border border-ivory/30 bg-espresso/70 px-0 text-[10px] uppercase tracking-[0.2em] text-ivory backdrop-blur-md transition-colors hover:border-bronze hover:text-bronze sm:w-auto sm:px-3"
                 aria-label="Reset Camera"
               >
-                <span>Reset View</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className="h-3.5 w-3.5 sm:hidden"
+                >
+                  <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span className="hidden sm:inline">Reset View</span>
               </button>
 
               {/* Fullscreen */}

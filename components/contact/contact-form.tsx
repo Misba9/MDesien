@@ -21,7 +21,7 @@ const budgetRanges = [
 ]
 
 const fieldClass =
-  'border-b border-border bg-transparent py-3 text-base text-espresso outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-bronze aria-invalid:border-red-500'
+  'box-border w-full min-w-0 max-w-full border-b border-border bg-transparent py-3 text-base text-espresso outline-none transition-colors placeholder:text-muted-foreground/50 focus:border-bronze aria-invalid:border-red-500'
 
 export function ContactForm() {
   const reduceMotion = useReducedMotion()
@@ -154,7 +154,7 @@ export function ContactForm() {
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
           transition={{ duration: reduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="flex min-h-[360px] flex-col items-start justify-center border border-border bg-white/70 p-8 shadow-sm md:p-12"
+          className="flex min-h-[360px] min-w-0 flex-col items-start justify-center border border-border bg-white/70 p-8 shadow-sm md:p-12"
         >
           <span className="text-xs uppercase tracking-[0.3em] text-bronze">
             Enquiry Received
@@ -184,10 +184,10 @@ export function ContactForm() {
           transition={{ duration: reduceMotion ? 0 : 0.3 }}
           onSubmit={handleSubmit}
           noValidate
-          className="flex flex-col gap-8"
+          className="flex w-full min-w-0 flex-col gap-8"
         >
-          <div className="grid gap-8 sm:grid-cols-2">
-            <div className="flex flex-col gap-2">
+          <div className="grid min-w-0 gap-8 xl:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-2">
               <label
                 htmlFor="contact-name"
                 className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
@@ -218,7 +218,7 @@ export function ContactForm() {
               )}
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex min-w-0 flex-col gap-2">
               <label
                 htmlFor="contact-phone"
                 className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
@@ -252,8 +252,8 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2">
-            <div className="flex flex-col gap-2">
+          <div className="grid min-w-0 gap-8 xl:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-2">
               <label
                 htmlFor="contact-email"
                 className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
@@ -286,7 +286,7 @@ export function ContactForm() {
               )}
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex min-w-0 flex-col gap-2">
               <label
                 htmlFor="contact-project-type"
                 className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
@@ -330,8 +330,8 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2">
-            <div className="flex flex-col gap-2">
+          <div className="grid min-w-0 gap-8 xl:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-2">
               <label
                 htmlFor="contact-location"
                 className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
@@ -349,7 +349,7 @@ export function ContactForm() {
               />
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex min-w-0 flex-col gap-2">
               <label
                 htmlFor="contact-budget"
                 className="text-xs uppercase tracking-[0.2em] text-muted-foreground"
@@ -376,7 +376,7 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex min-w-0 flex-col gap-2">
             <label
               htmlFor="contact-message"
               className="text-xs uppercase tracking-[0.2em] text-muted-foreground"

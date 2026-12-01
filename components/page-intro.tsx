@@ -15,7 +15,7 @@ export function PageIntro({ eyebrow, title, description }: PageIntroProps) {
         </p>
       </Reveal>
       <Reveal delay={0.05}>
-        <h1 className="max-w-4xl font-serif text-5xl font-light leading-[1] text-espresso text-balance md:text-7xl">
+        <h1 className="max-w-4xl font-serif text-[clamp(2.5rem,10vw,3rem)] font-light leading-[1] text-espresso text-balance md:text-7xl">
           {title}
         </h1>
       </Reveal>

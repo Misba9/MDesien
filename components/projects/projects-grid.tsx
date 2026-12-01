@@ -20,14 +20,14 @@ export function ProjectsGrid() {
       : projects.filter((p) => projectMatchesCategory(p, active))
 
   return (
-    <div>
-      <div className="mb-12 flex flex-wrap gap-x-8 gap-y-3 border-b border-border pb-6">
+    <div className="min-w-0 w-full max-w-full">
+      <div className="project-filter-list mb-10 flex w-full max-w-full snap-x flex-nowrap gap-x-6 overflow-x-auto overscroll-x-contain border-b border-border pb-6 md:mb-12 md:gap-x-8">
         {projectCategories.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setActive(cat)}
-            className={`relative text-xs uppercase tracking-[0.2em] transition-colors outline-none focus-visible:text-bronze ${
+            className={`relative min-h-10 shrink-0 whitespace-nowrap text-[10px] uppercase tracking-[0.14em] transition-colors outline-none focus-visible:text-bronze sm:text-xs sm:tracking-[0.2em] lg:min-h-0 ${
               active === cat
                 ? 'text-bronze'
                 : 'text-muted-foreground hover:text-foreground'
@@ -63,12 +63,13 @@ export function ProjectsGrid() {
       ) : (
         <motion.div
           layout={!reduceMotion}
-          className="grid gap-x-8 gap-y-16 md:grid-cols-2"
+          className="grid min-w-0 gap-x-8 gap-y-12 md:grid-cols-2 md:gap-y-16"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
               <motion.div
                 key={project.slug}
+                className="min-w-0"
                 layout={!reduceMotion}
                 initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -82,7 +83,7 @@ export function ProjectsGrid() {
                   href={`/projects/${project.slug}`}
                   prefetch
                   data-cursor="hover"
-                  className="group relative z-0 block outline-none focus-visible:ring-1 focus-visible:ring-bronze focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+                  className="group relative z-0 block min-w-0 max-w-full outline-none focus-visible:ring-1 focus-visible:ring-bronze focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-sand md:aspect-[4/3]">
                     <Image
@@ -108,7 +109,7 @@ export function ProjectsGrid() {
                     )}
                   </div>
                   <div className="mt-5 border-t border-border pt-4">
-                    <h3 className="font-serif text-2xl text-espresso transition-colors duration-300 group-hover:text-bronze">
+                    <h3 className="break-words font-serif text-2xl text-espresso transition-colors duration-300 group-hover:text-bronze md:break-normal">
                       {project.title}
                     </h3>
                     <p className="mt-1 text-sm text-muted-foreground">

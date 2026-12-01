@@ -8,8 +8,8 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-border bg-ivory">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
-        <div className="grid gap-12 md:grid-cols-12">
+      <div className="site-footer-inner mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-12">
           {/* Brand & Address block */}
           <div className="md:col-span-6">
             <Link
@@ -93,10 +93,10 @@ export function SiteFooter() {
         </div>
 
         {/* Footer bottom bar */}
-        <div className="mt-16 flex flex-col gap-4 border-t border-border pt-8 text-xs uppercase tracking-[0.16em] text-muted-foreground md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-2.5">
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 text-xs uppercase tracking-[0.16em] text-muted-foreground md:mt-16 md:flex-row md:items-center md:justify-between">
+          <div className="flex min-w-0 flex-wrap items-start gap-x-2.5 gap-y-2 md:flex-nowrap md:items-center">
             <LogoMark variant="dark" className="h-4 w-auto opacity-75" />
-            <span>
+            <span className="min-w-0">
               &copy; {year} {brand.name}. All Rights Reserved.
             </span>
           </div>

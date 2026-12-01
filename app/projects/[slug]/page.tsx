@@ -549,7 +549,7 @@ function Hero({
   fallbackImage,
 }: {
   title: string
-  category: string
+  category?: string
   videoSrc: string | null
   posterSrc: string
   fallbackImage: string
@@ -585,11 +585,13 @@ function Hero({
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/25 to-black/35" />
 
       {/* ── Project title — top center, below the navbar ── */}
-      <div className="absolute inset-x-0 top-0 z-10 flex flex-col items-center px-6 pt-[calc(env(safe-area-inset-top,0px)+5.5rem)] text-center sm:pt-[calc(env(safe-area-inset-top,0px)+6rem)] md:pt-[calc(env(safe-area-inset-top,0px)+6.5rem)]">
-        <p className="mb-3 text-[11px] uppercase tracking-[0.4em] text-ivory/80">
-          {category}
-        </p>
-        <h1 className="font-serif text-3xl font-light text-ivory text-balance drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)] sm:text-4xl md:text-6xl lg:text-7xl">
+      <div className="absolute inset-x-0 top-0 z-10 flex w-full min-w-0 flex-col items-center px-4 pt-[calc(env(safe-area-inset-top,0px)+5.5rem)] text-center sm:px-6 sm:pt-[calc(env(safe-area-inset-top,0px)+6rem)] md:pt-[calc(env(safe-area-inset-top,0px)+6.5rem)]">
+        {category && (
+          <p className="mb-3 text-[11px] uppercase tracking-[0.4em] text-ivory/80">
+            {category}
+          </p>
+        )}
+        <h1 className="max-w-full break-words font-serif text-[clamp(1.75rem,8vw,2.25rem)] font-light text-ivory text-balance drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)] sm:text-4xl md:text-6xl lg:text-7xl">
           {title}
         </h1>
       </div>

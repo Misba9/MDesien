@@ -105,11 +105,11 @@ export function Walkthrough3DSection({
 
   return (
     <section
-      className={`border-t border-border bg-sand/30 py-20 md:py-32 ${className}`}
+      className={`section-space-y border-t border-border bg-sand/30 ${className}`}
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         {/* Section Heading */}
-        <div className="mb-12 max-w-3xl">
+        <div className="mb-8 max-w-3xl">
           <p className="text-xs uppercase tracking-[0.3em] text-bronze">
             {eyebrow}
           </p>

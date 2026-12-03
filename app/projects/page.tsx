@@ -36,9 +36,9 @@ export default function ProjectsPage() {
         title="Projects"
         description="A selection of M Desien work. Real project pages will be added here as photography and details are supplied."
       />
-      <section className="mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-36">
+      <section className="mx-auto max-w-7xl px-6 section-space-bottom md:px-10">
         {projects.length === 0 ? (
-          <div className="border border-border bg-white/60 px-8 py-20 md:px-12">
+          <div className="border border-border bg-white/60 px-8 py-12 md:px-12 md:py-16">
             <p className="text-xs uppercase tracking-[0.3em] text-bronze">
               Coming soon
             </p>

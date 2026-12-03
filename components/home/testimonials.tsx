@@ -67,10 +67,10 @@ export function TestimonialsSection() {
   }
 
   return (
-    <section className="border-t border-border bg-ivory py-24 md:py-36">
+    <section className="section-space-y border-t border-border bg-ivory">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         {/* Section Header */}
-        <div className="mb-16 md:mb-20 max-w-2xl">
+        <div className="mb-10 max-w-2xl md:mb-12">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.3em] text-bronze">
               Client Perspectives
@@ -142,7 +142,7 @@ export function TestimonialsSection() {
           >
             {testimonialsData.map((item) => (
               <div key={item.name} className="w-full shrink-0 px-1">
-                <div className="flex flex-col justify-between border border-border bg-warm-white/90 p-7 shadow-sm min-h-[260px]">
+                <div className="flex flex-col justify-between border border-border bg-warm-white/90 p-7 shadow-sm">
                   <div>
                     <span className="font-serif text-3xl text-bronze/40 leading-none select-none">
                       “

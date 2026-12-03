@@ -72,8 +72,8 @@ export default async function ServicePage({
       />
 
       {/* 2. Introduction & Body Content (Verbatim) */}
-      <section className="mx-auto max-w-7xl px-6 pb-20 md:px-10">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+      <section className="mx-auto max-w-7xl px-6 pb-12 md:px-10 md:pb-16">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
           <div className="lg:col-span-7">
             <Reveal delay={0.08}>
               <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -100,6 +100,9 @@ export default async function ServicePage({
                 </div>
               </div>
             )}
+            <div className="mt-8">
+              <DualCta />
+            </div>
           </div>
 
           <div className="lg:col-span-5">
@@ -118,13 +121,8 @@ export default async function ServicePage({
         </div>
       </section>
 
-      {/* 3. Service CTA */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
-        <DualCta />
-      </section>
-
-      {/* 4. Other Services Navigation */}
-      <section className="border-t border-border bg-white/60 py-16 md:py-24">
+      {/* 3. Other Services Navigation */}
+      <section className="section-space-y border-t border-border bg-white/60">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <h2 className="mb-10 font-serif text-3xl font-light text-espresso">
             Other Services

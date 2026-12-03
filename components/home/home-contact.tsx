@@ -5,19 +5,19 @@ import { email, phones, whatsapp, studioAddress } from '@/lib/site'
 
 export function HomeContact() {
   return (
-    <section className="bg-ivory py-24 md:py-36" id="contact">
+    <section className="section-space-y bg-ivory" id="contact">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         {/* Section header */}
         <Reveal>
           <p className="mb-4 text-xs uppercase tracking-[0.3em] text-bronze">
             Contact
           </p>
-          <h2 className="mb-16 max-w-2xl font-serif text-4xl font-light leading-[1.1] text-balance text-espresso md:text-5xl">
+          <h2 className="mb-10 max-w-2xl font-serif text-4xl font-light leading-[1.1] text-balance text-espresso md:mb-12 md:text-5xl">
             Start a conversation.
           </h2>
         </Reveal>
 
-        <div className="grid gap-16 md:grid-cols-12">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-x-12">
           {/* Form */}
           <div className="md:col-span-7">
             <ContactForm />
@@ -70,7 +70,7 @@ export function HomeContact() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="mt-10 border-t border-border pt-6">
+              <div className="mt-8 border-t border-border pt-6">
                 <h3 className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   {studioAddress.heading}
                 </h3>

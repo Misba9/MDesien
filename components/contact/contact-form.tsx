@@ -154,7 +154,7 @@ export function ContactForm() {
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
           transition={{ duration: reduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="flex min-h-[360px] min-w-0 flex-col items-start justify-center border border-border bg-white/70 p-8 shadow-sm md:p-12"
+          className="flex min-w-0 flex-col items-start justify-center border border-border bg-white/70 p-8 shadow-sm md:p-12"
         >
           <span className="text-xs uppercase tracking-[0.3em] text-bronze">
             Enquiry Received

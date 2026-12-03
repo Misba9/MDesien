@@ -45,7 +45,7 @@ function HeroMedia({
         width={1920}
         height={1080}
         priority
-        className="block h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-cover md:object-top"
+        className="block h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-contain md:object-center"
         sizes="100vw"
       />
     )
@@ -54,7 +54,7 @@ function HeroMedia({
   return (
     <video
       ref={videoRef}
-      className="block h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-cover md:object-top"
+      className="block h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-contain md:object-center"
       autoPlay
       loop
       muted

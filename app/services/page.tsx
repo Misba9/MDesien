@@ -39,7 +39,7 @@ export default function ServicesPage() {
         description="At M Desien, we bring together architecture, interior design and project management to create spaces that are thoughtfully conceived and beautifully realised. From the first idea to the final detail, we believe in balancing aesthetics, functionality and practicality to deliver spaces that are meaningful, enduring and made for the way people live and work.M Desien provides architecture, interior design and project management solutions with a focus on functionality, sustainability, aesthetics and practical execution."
       />
 
-      <section className="mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-36">
+      <section className="mx-auto max-w-7xl px-6 section-space-bottom md:px-10">
         <div className="grid gap-8 md:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.slug} delay={i * 0.1}>
@@ -85,7 +85,7 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-20">
+        <div className="mt-12">
           <DualCta />
         </div>
       </section>

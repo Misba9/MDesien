@@ -3,7 +3,7 @@ import { Reveal } from '@/components/reveal'
 
 export function Intro() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-36">
+    <section className="mx-auto max-w-7xl px-6 section-space-y md:px-10">
       {/* Leadership */}
       <div>
         <div className="grid items-center gap-8 md:grid-cols-12">
@@ -42,9 +42,9 @@ export function Intro() {
           </Reveal>
           </div>
         </div>
-        <div className="mt-10 md:mt-12">
+        <div className="mt-8 md:mt-10">
           <Reveal delay={0.08}>
-              <p className="mt-8 text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
                 At M Desien, we believe every space has a story to tell, and every design begins with understanding the people who will live, work and create memories in it.
               </p>
             </Reveal>

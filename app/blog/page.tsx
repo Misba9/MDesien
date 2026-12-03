@@ -39,7 +39,7 @@ export default function BlogPage() {
         description="Ideas and reflections from M Desien on creating spaces that feel personal, purposeful and enduring."
       />
 
-      <section className="mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-36">
+      <section className="mx-auto max-w-7xl px-6 section-space-bottom md:px-10">
         <div className="grid gap-8 md:grid-cols-2">
           {posts.map((post) => (
             <Reveal key={post.slug}>

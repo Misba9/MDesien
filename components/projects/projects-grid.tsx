@@ -21,13 +21,13 @@ export function ProjectsGrid() {
 
   return (
     <div className="min-w-0 w-full max-w-full">
-      <div className="project-filter-list mb-10 flex w-full max-w-full snap-x flex-nowrap gap-x-6 overflow-x-auto overscroll-x-contain border-b border-border pb-6 md:mb-12 md:gap-x-8">
+      <div className="project-filter-list mb-8 flex w-full max-w-full snap-x scroll-smooth touch-pan-x flex-nowrap gap-x-6 overflow-x-auto overscroll-x-contain border-b border-border pb-5 md:mb-10 md:gap-x-8 lg:justify-between lg:overflow-x-visible">
         {projectCategories.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setActive(cat)}
-            className={`relative min-h-10 shrink-0 whitespace-nowrap text-[10px] uppercase tracking-[0.14em] transition-colors outline-none focus-visible:text-bronze sm:text-xs sm:tracking-[0.2em] lg:min-h-0 ${
+            className={`relative min-h-10 shrink-0 whitespace-nowrap px-2 text-[10px] uppercase tracking-[0.14em] transition-colors outline-none focus-visible:text-bronze sm:text-xs sm:tracking-[0.2em] lg:min-h-0 ${
               active === cat
                 ? 'text-bronze'
                 : 'text-muted-foreground hover:text-foreground'
@@ -45,7 +45,7 @@ export function ProjectsGrid() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="border border-border/80 bg-ivory/40 px-8 py-16 text-center md:px-12 md:py-20">
+        <div className="border border-border/80 bg-ivory/40 px-8 py-12 text-center md:px-12 md:py-16">
           <p className="text-xs uppercase tracking-[0.28em] text-bronze">
             Selected Work
           </p>
@@ -63,7 +63,7 @@ export function ProjectsGrid() {
       ) : (
         <motion.div
           layout={!reduceMotion}
-          className="grid min-w-0 gap-x-8 gap-y-12 md:grid-cols-2 md:gap-y-16"
+          className="grid min-w-0 gap-x-8 gap-y-10 md:grid-cols-2 md:gap-y-12"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (

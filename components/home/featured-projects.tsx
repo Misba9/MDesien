@@ -60,7 +60,7 @@ function FeaturedProject({ project }: { project: Project }) {
         href={`/projects/${project.slug}`}
         className="group grid items-stretch outline-none focus-visible:ring-1 focus-visible:ring-bronze focus-visible:ring-offset-4 focus-visible:ring-offset-ivory lg:grid-cols-12 lg:gap-10 xl:gap-14"
       >
-        <RevealImage className="relative aspect-[4/3] overflow-hidden bg-sand sm:aspect-[16/10] lg:col-span-8 lg:aspect-auto lg:min-h-[28rem] xl:min-h-[32rem]">
+        <RevealImage className="relative aspect-[4/3] overflow-hidden bg-sand sm:aspect-[16/10] lg:col-span-8">
           <Image
             src={project.image || '/placeholder.svg'}
             alt={project.title}
@@ -142,9 +142,9 @@ export function FeaturedProjects() {
   const single = featured.length === 1
 
   return (
-    <section className="bg-white/60 py-[clamp(5rem,10vw,9rem)]">
+    <section className="section-space-y bg-white/60">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <div className="mb-12 flex items-end justify-between gap-6 md:mb-16">
+        <div className="mb-8 flex items-end justify-between gap-6 md:mb-12">
           <Reveal>
             <div>
               <p className="mb-4 text-xs uppercase tracking-[0.3em] text-bronze">
@@ -172,7 +172,7 @@ export function FeaturedProjects() {
 
         {featured.length === 0 ? (
           <Reveal>
-            <div className="border border-border bg-ivory/50 px-8 py-16 md:px-12">
+            <div className="border border-border bg-ivory/50 px-8 py-12 md:px-12 md:py-16">
               <p className="text-xs uppercase tracking-[0.3em] text-bronze">
                 Coming soon
               </p>
@@ -190,7 +190,7 @@ export function FeaturedProjects() {
         ) : single ? (
           <FeaturedProject project={featured[0]} />
         ) : (
-          <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
             {featured.map((project, i) => (
               <Reveal key={project.slug} delay={(i % 2) * 0.08}>
                 <ProjectCard project={project} />

@@ -1232,17 +1232,6 @@ export const exampleProjects: Project[] = [
       src: hillExterior,
       alt: 'Hill House Pinjore at night',
     },
-    films: [
-      {
-        id: 'site',
-        poster: hillExterior,
-        posterAlt: 'Hill House Pinjore at night',
-        video: hill('WhatsApp Video 2026-11-12 at 11.20.19 AM.mp4'),
-        title: 'Site walkthrough',
-        description: 'A short pass through the house on site.',
-        duration: '0:14',
-      },
-    ],
   },
 
   {

@@ -12,7 +12,8 @@ export const siteImages = {
     'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=80&auto=format&fit=crop',
   about:
     'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1400&q=85&auto=format&fit=crop',
-  feature: webImage('feature.jpg'),
+  feature:
+    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2000&h=900&q=85&fit=crop&crop=entropy&auto=format',
   living: webImage('2.png'),
   carousel: [
     {

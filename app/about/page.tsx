@@ -105,7 +105,7 @@ export default function AboutPage() {
       />
 
       {/* Hero Visual Asset */}
-      <section className="mx-auto max-w-7xl px-6 pb-20 md:px-10">
+      <section className="mx-auto max-w-7xl px-6 pb-12 md:px-10 md:pb-16">
         <Reveal>
           <div className="relative aspect-[16/9] overflow-hidden bg-sand border border-border">
             <Image
@@ -121,7 +121,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2. About M Desien & 3. Founder / Leadership */}
-      <section className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-28">
+      <section className="mx-auto max-w-7xl px-6 section-space-y md:px-10">
         <div className="grid min-w-0 items-center gap-5 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-4">
               <Reveal>
@@ -158,9 +158,9 @@ export default function AboutPage() {
               </Reveal>
             </div>
         </div>
-        <div className="mt-8 md:mt-12">
+        <div className="mt-8 md:mt-10">
             <Reveal delay={0.08}>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground md:mt-8 md:text-lg">
+              <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
                 At M Desien, we believe every space has a story to tell, and every design begins with understanding the people who will live, work and create memories in it.
               </p>
             </Reveal>
@@ -188,9 +188,9 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Experience */}
-      <section className="border-t border-border bg-white/60 py-20 md:py-28">
+      <section className="section-space-y border-t border-border bg-white/60">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <div className="mb-14 max-w-2xl">
+          <div className="mb-10 max-w-2xl md:mb-12">
             <Reveal>
               <p className="text-xs uppercase tracking-[0.3em] text-bronze">
                 Portfolio Scope
@@ -221,9 +221,9 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Design Philosophy */}
-      <section className="border-t border-border bg-ivory py-20 md:py-28">
+      <section className="section-space-y border-t border-border bg-ivory">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <div className="mb-14 max-w-2xl">
+          <div className="mb-10 max-w-2xl md:mb-12">
             <Reveal>
               <p className="text-xs uppercase tracking-[0.3em] text-bronze">
                 Foundations
@@ -255,7 +255,7 @@ export default function AboutPage() {
       </section>
 
       {/* 6. Approach */}
-      <section className="border-t border-border bg-sand/20 py-20 md:py-28">
+      <section className="section-space-y border-t border-border bg-sand/20">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-4">
@@ -285,9 +285,9 @@ export default function AboutPage() {
       </section>
 
       {/* 7. Why Choose M Desien */}
-      <section className="border-t border-border bg-white/60 py-20 md:py-28">
+      <section className="section-space-y border-t border-border bg-white/60">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <div className="mb-14 max-w-2xl">
+          <div className="mb-10 max-w-2xl md:mb-12">
             <Reveal>
               <p className="text-xs uppercase tracking-[0.3em] text-bronze">
                 Studio Standards
@@ -319,7 +319,7 @@ export default function AboutPage() {
       </section>
 
       {/* 8. CTA */}
-      <section className="border-t border-border bg-ivory py-20 md:py-28">
+      <section className="section-space-y border-t border-border bg-ivory">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <DualCta />
         </div>

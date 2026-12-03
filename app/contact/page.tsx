@@ -37,8 +37,8 @@ export default function ContactPage() {
         description="Tell us about your site, your brief and how you hope to live or work."
       />
 
-      <section className="mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-36">
-        <div className="grid min-w-0 gap-16 md:grid-cols-12">
+      <section className="mx-auto max-w-7xl px-6 section-space-bottom md:px-10">
+        <div className="grid min-w-0 gap-10 md:grid-cols-12 md:gap-x-12">
           <div className="min-w-0 md:col-span-7">
             <ContactForm />
           </div>
@@ -89,7 +89,7 @@ export default function ContactPage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="mt-10 border-t border-border pt-6">
+              <div className="mt-8 border-t border-border pt-6">
                 <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   {studioAddress.heading}
                 </h2>

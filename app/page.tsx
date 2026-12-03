@@ -11,7 +11,7 @@ import { TestimonialsSection } from '@/components/home/testimonials'
 import { FinalCta } from '@/components/home/final-cta'
 import { HomeArchitectureStage } from '@/components/home/home-architecture-stage'
 import { HomeContact } from '@/components/home/home-contact'
-import { getHomeWalkthroughs } from '@/lib/projects'
+import { getHomeWalkthroughs, getProject } from '@/lib/projects'
 
 export const metadata: Metadata = {
   title: {
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const walkthroughs = getHomeWalkthroughs()
-  const heroWalkthrough = walkthroughs[0]
+  const heroWalkthrough = getProject('aparna-synergy-park-residence')?.walkthrough
 
   return (
     <>

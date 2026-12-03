@@ -6,7 +6,7 @@ import { siteImages } from '@/lib/site-images'
 export function FinalCta() {
   return (
     <section className="relative overflow-hidden">
-      <div className="relative min-h-[70svh]">
+      <div className="relative">
         <Image
           src={siteImages.feature}
           alt=""
@@ -15,7 +15,7 @@ export function FinalCta() {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-espresso/55" />
-        <div className="relative mx-auto grid min-h-[70svh] max-w-7xl items-center gap-10 px-6 py-24 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 md:px-10">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16 md:px-10 md:py-20">
           <Reveal>
             <p className="mb-6 text-xs uppercase tracking-[0.3em] text-ivory/80">
               Work with us

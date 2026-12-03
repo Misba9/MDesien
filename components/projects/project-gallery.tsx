@@ -91,7 +91,7 @@ export function ProjectGallery({
             {heading}
           </h2>
         )}
-        <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 sm:gap-6">
+        <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-2 sm:gap-6">
           {items.map(({ image, showCategory }, index) => {
             const landscape = image.aspect === 'landscape'
             const lead = index === 0 && leadFirst
@@ -125,7 +125,7 @@ export function ProjectGallery({
                       src={image.src || '/placeholder.svg'}
                       alt={image.alt}
                       fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="object-contain"
                       sizes={
                         lead
                           ? '(min-width: 640px) 90vw, 100vw'

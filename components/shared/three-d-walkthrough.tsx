@@ -220,7 +220,7 @@ export function ThreeDWalkthrough({
   return (
     <section
       id={id}
-      className={`border-t border-border bg-sand/30 py-20 md:py-32 ${className}`}
+      className={`section-space-y border-t border-border bg-sand/30 ${className}`}
     >
       <div className="mx-auto w-full max-w-7xl min-w-0 px-6 md:px-10">
         <div className="max-w-3xl">
@@ -240,7 +240,7 @@ export function ThreeDWalkthrough({
         </div>
 
         {/* Video Player + Right-Side Playlist */}
-        <div className={`mt-10 w-full min-w-0 max-w-full ${hasMultiple ? 'grid gap-6 lg:grid-cols-12 lg:items-start' : ''}`}>
+        <div className={`mt-8 w-full min-w-0 max-w-full ${hasMultiple ? 'grid gap-6 lg:grid-cols-12 lg:items-start' : ''}`}>
           {/* Main Video Screen */}
           <div className={`min-w-0 max-w-full ${hasMultiple ? 'lg:col-span-8' : 'w-full'}`}>
             <div

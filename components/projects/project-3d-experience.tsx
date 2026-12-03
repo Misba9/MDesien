@@ -64,7 +64,7 @@ export function Project3DExperience({ project }: { project: Project }) {
   return (
     <section
       id="project-3d-experience"
-      className="border-t border-border bg-white/40 py-20 md:py-32"
+      className="section-space-y border-t border-border bg-white/40"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         {/* Section Header */}

@@ -49,14 +49,14 @@ export default async function ArticlePage({
 
   return (
     <article className="overflow-hidden">
-      <header className="mx-auto max-w-4xl px-6 pb-16 pt-32 text-center md:pb-24 md:pt-44">
+      <header className="mx-auto max-w-4xl px-6 pb-10 pt-24 text-center md:px-10 md:pb-14 md:pt-32">
         <p className="text-[0.68rem] font-sans uppercase tracking-[0.32em] text-bronze">
           {post.category} — {formatDate(post.date)}
         </p>
-        <h1 className="mt-7 font-serif text-5xl font-light leading-[0.95] text-espresso text-balance sm:text-6xl md:text-8xl">
+        <h1 className="mt-5 font-serif text-5xl font-light leading-[0.95] text-espresso text-balance sm:text-6xl md:text-8xl">
           {post.title}
         </h1>
-        <p className="mx-auto mt-8 max-w-2xl font-sans text-lg font-medium leading-relaxed text-espresso/80 md:text-xl">
+        <p className="mx-auto mt-6 max-w-2xl font-sans text-lg font-medium leading-relaxed text-espresso/80 md:text-xl">
           {post.excerpt}
         </p>
       </header>
@@ -75,8 +75,8 @@ export default async function ArticlePage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-2xl px-6 pb-32 pt-16 md:pb-40 md:pt-24">
-        <div className="mb-14 h-px w-16 bg-bronze/60" />
+      <section className="mx-auto max-w-2xl px-6 pb-16 pt-10 md:px-10 md:pb-20 md:pt-14">
+        <div className="mb-8 h-px w-16 bg-bronze/60" />
         <div className="font-sans text-[1.08rem] leading-[1.9] text-foreground/85 md:text-lg">
           {post.body.map((paragraph, index) => {
             const gallery = post.gallery?.filter(
@@ -101,7 +101,7 @@ export default async function ArticlePage({
                 {gallery?.map((image) => (
                   <div
                     key={image.src}
-                    className="my-14 -mx-6 md:-mx-6 lg:-mx-24"
+                    className="my-10 -mx-6 md:-mx-6 lg:-mx-24"
                   >
                     <Image
                       src={image.src}
@@ -118,7 +118,7 @@ export default async function ArticlePage({
           })}
         </div>
 
-        <div className="mt-12 border-t border-border pt-8">
+        <div className="mt-8 border-t border-border pt-6">
           <p className="mb-4 text-xs uppercase tracking-[0.2em] text-bronze">
             Keywords
           </p>
@@ -136,7 +136,7 @@ export default async function ArticlePage({
 
         <Link
           href="/blog"
-          className="mt-10 inline-flex text-xs uppercase tracking-[0.2em] text-bronze hover:underline"
+          className="mt-8 inline-flex text-xs uppercase tracking-[0.2em] text-bronze hover:underline"
         >
           &larr; Back to all articles
         </Link>

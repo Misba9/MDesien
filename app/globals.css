@@ -85,6 +85,12 @@
   .font-serif {
     font-family: var(--font-serif);
   }
+  .section-space-y {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+  .section-space-bottom {
+    padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  }
   /* Thin editorial rule */
   .hairline {
     border-color: var(--border);
@@ -197,7 +203,7 @@
   }
 
   .site-footer-inner {
-    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
 
   .project-filter-list {

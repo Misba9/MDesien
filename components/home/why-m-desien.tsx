@@ -26,9 +26,9 @@ const reasons = [
 
 export function WhyMDesien() {
   return (
-    <section className="border-t border-border bg-sand/20 py-24 md:py-36">
+    <section className="section-space-y border-t border-border bg-sand/20">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <div className="mb-16 max-w-2xl">
+        <div className="mb-10 max-w-2xl md:mb-12">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.3em] text-bronze">
               The M Desien Difference

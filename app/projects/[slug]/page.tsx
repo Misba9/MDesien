@@ -146,19 +146,28 @@ export default async function ProjectPage({
       {/* ─── HERO — full-screen looping video ──────────────────────── */}
       <Hero
         title={project.title}
-        category={project.subtitle ?? project.category}
         videoSrc={heroVideo}
         posterSrc={heroPoster}
         fallbackImage={project.image}
+        containFallbackImage={slug === 'hill-house-pinjore'}
       />
 
       {/* ─── PROJECT OVERVIEW ───────────────────────────────────────── */}
       <section
         id="overview"
-        className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24"
+        className="section-space-y mx-auto max-w-7xl px-6 md:px-10"
       >
-        <SectionHeading eyebrow="Overview" title="Project Overview" />
-        <div className="mt-10 grid gap-12 md:grid-cols-12">
+        <Reveal>
+          <div className="max-w-3xl">
+            <p className="text-xs uppercase tracking-[0.3em] text-bronze">
+              Overview
+            </p>
+            <h1 className="mt-3 font-serif text-4xl font-light text-espresso text-balance md:text-5xl">
+              {project.title}
+            </h1>
+          </div>
+        </Reveal>
+        <div className="mt-8 grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <Reveal>
               <p className="font-serif text-2xl font-light leading-snug text-espresso text-balance md:text-3xl">
@@ -179,7 +188,7 @@ export default async function ProjectPage({
 
         {/* Facts inline under overview */}
         {project.facts.length > 0 && (
-          <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-10 md:grid-cols-3 lg:grid-cols-4">
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-8 md:grid-cols-3 lg:grid-cols-4">
             {project.facts.map((fact) => (
               <div key={fact.label}>
                 <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -229,19 +238,6 @@ export default async function ProjectPage({
             </div>
           )}
 
-          {details.length > 0 && (
-            <div className="mx-auto max-w-7xl px-6 pt-10 pb-0 md:px-10 md:pt-14">
-              <Reveal>
-                <SectionLabel text="Architectural Details" />
-              </Reveal>
-              <ProjectGallery
-                images={details}
-                title={project.title}
-                sectionId="details-gallery"
-              />
-            </div>
-          )}
-
           {otherImages.length > 0 && (
             <div className="mx-auto max-w-7xl px-6 pt-10 pb-0 md:px-10 md:pt-14">
               <ProjectGallery
@@ -255,14 +251,27 @@ export default async function ProjectPage({
             </div>
           )}
 
-          <div className="pb-12 md:pb-16" />
+          {details.length > 0 && (
+            <div className="mx-auto max-w-7xl px-6 pt-10 pb-0 md:px-10 md:pt-14">
+              <Reveal>
+                <SectionLabel text="Architectural Details" />
+              </Reveal>
+              <ProjectGallery
+                images={details}
+                title={project.title}
+                sectionId="details-gallery"
+              />
+            </div>
+          )}
+
+          <div className="pb-8 md:pb-10" />
         </section>
       )}
 
       {/* ─── SITE WORKING IMAGES (small grid) ───────────────────────── */}
       {siteImages.length > 0 && (
         <section id="on-site" className="border-t border-border bg-white/40">
-          <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20">
+          <div className="section-space-y mx-auto max-w-7xl px-6 md:px-10">
             <Reveal>
               <SectionLabel text="On Site" />
               <h2 className="font-serif text-2xl font-light text-espresso md:text-3xl">
@@ -296,7 +305,7 @@ export default async function ProjectPage({
       {/* ─── REMAINING PROJECT INFO ─────────────────────────────────── */}
 
       {project.concept && (
-        <section id="concept" className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
+        <section id="concept" className="section-space-y mx-auto max-w-7xl px-6 md:px-10">
           <SectionHeading
             eyebrow="Intent"
             title={project.concept.title}
@@ -314,7 +323,7 @@ export default async function ProjectPage({
             </div>
           )}
           {project.concept.points && project.concept.points.length > 0 && (
-            <ul className="mt-12 grid gap-8 sm:grid-cols-2">
+            <ul className="mt-8 grid gap-8 sm:grid-cols-2">
               {project.concept.points.map((point, i) => (
                 <Reveal key={point} delay={(i % 2) * 0.05}>
                   <li className="border-t border-border pt-5">
@@ -333,9 +342,9 @@ export default async function ProjectPage({
       )}
 
       {project.features && project.features.length > 0 && (
-        <section id="features" className="border-t border-border mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
+        <section id="features" className="section-space-y border-t border-border mx-auto max-w-7xl px-6 md:px-10">
           <SectionHeading eyebrow="Character" title="Design Features" />
-          <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {project.features.map((feature, i) => (
               <Reveal key={feature.title} delay={(i % 3) * 0.05}>
                 <li className="border-t border-border pt-5">
@@ -352,34 +361,9 @@ export default async function ProjectPage({
         </section>
       )}
 
-      {project.process && project.process.length > 0 && (
-        <section id="process" className="border-t border-border bg-white/40 mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
-          <SectionHeading
-            eyebrow="Sequence"
-            title="Project Process"
-            lede={project.processNote}
-          />
-          <ol className="mt-12 grid gap-10 md:grid-cols-2">
-            {project.process.map((step, i) => (
-              <Reveal key={step.step} delay={(i % 2) * 0.05}>
-                <li className="border-t border-border pt-6">
-                  <p className="font-serif text-lg text-bronze">{step.step}</p>
-                  <h3 className="mt-3 font-serif text-2xl font-light text-espresso">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                    {step.description}
-                  </p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-        </section>
-      )}
-
       {project.outcome && (
         <section id="outcome" className="border-t border-border bg-white/40">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-12 md:px-10 md:py-24">
+          <div className="section-space-y mx-auto grid max-w-7xl items-center gap-10 px-6 md:grid-cols-12 md:px-10">
             {project.outcome.src && (
               <Reveal className="md:col-span-7">
                 <div className="relative aspect-[3/4] overflow-hidden bg-sand sm:aspect-[4/5]">
@@ -411,7 +395,7 @@ export default async function ProjectPage({
       )}
 
       {massing && (
-        <section className="border-t border-border mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
+        <section className="section-space-y border-t border-border mx-auto max-w-7xl px-6 md:px-10">
           <SectionHeading eyebrow="Model" title="Explore the massing" lede={massing.caption} />
           <div className="mt-10">
             <ProjectWalkthrough slug={slug} title={project.title} />
@@ -449,10 +433,10 @@ export default async function ProjectPage({
 
       {/* ─── RELATED PROJECTS ───────────────────────────────────────── */}
       <section id="related" className="border-t border-border">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
+        <div className="section-space-y mx-auto max-w-7xl px-6 md:px-10">
           <SectionHeading eyebrow="Continue" title="Related Projects" />
           {related.length > 0 ? (
-            <div className="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2">
+            <div className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2">
               {related.slice(0, 2).map((item) => (
                 <Reveal key={item.slug}>
                   <Link href={`/projects/${item.slug}`} className="group block">
@@ -495,7 +479,7 @@ export default async function ProjectPage({
 
       {/* ─── CONTACT BUTTONS ────────────────────────────────────────── */}
       <section id="start" className="border-t border-border bg-ivory">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
+        <div className="section-space-y mx-auto max-w-7xl px-6 md:px-10">
           <Reveal>
             <p className="text-xs uppercase tracking-[0.3em] text-bronze">
               Start your project
@@ -543,16 +527,16 @@ export default async function ProjectPage({
 /* ─── HERO COMPONENT ──────────────────────────────────────────────── */
 function Hero({
   title,
-  category,
   videoSrc,
   posterSrc,
   fallbackImage,
+  containFallbackImage,
 }: {
   title: string
-  category?: string
   videoSrc: string | null
   posterSrc: string
   fallbackImage: string
+  containFallbackImage: boolean
 }) {
   return (
     <section className="relative w-full overflow-hidden bg-espresso pt-[calc(env(safe-area-inset-top,0px)+4.75rem)] sm:pt-[calc(env(safe-area-inset-top,0px)+5.25rem)] md:h-[100svh] md:min-h-[500px] md:pt-0">
@@ -575,26 +559,15 @@ function Hero({
             alt={title}
             fill
             priority
-            className="object-cover object-top"
+            className={
+              containFallbackImage
+                ? 'object-contain'
+                : 'object-cover object-top'
+            }
             sizes="100vw"
           />
         </div>
       )}
-
-      {/* ── Gradient overlay — heavier at the top for the title ── */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/25 to-black/35" />
-
-      {/* ── Project title — top center, below the navbar ── */}
-      <div className="absolute inset-x-0 top-0 z-10 flex w-full min-w-0 flex-col items-center px-4 pt-[calc(env(safe-area-inset-top,0px)+5.5rem)] text-center sm:px-6 sm:pt-[calc(env(safe-area-inset-top,0px)+6rem)] md:pt-[calc(env(safe-area-inset-top,0px)+6.5rem)]">
-        {category && (
-          <p className="mb-3 text-[11px] uppercase tracking-[0.4em] text-ivory/80">
-            {category}
-          </p>
-        )}
-        <h1 className="max-w-full break-words font-serif text-[clamp(1.75rem,8vw,2.25rem)] font-light text-ivory text-balance drop-shadow-[0_2px_24px_rgba(0,0,0,0.55)] sm:text-4xl md:text-6xl lg:text-7xl">
-          {title}
-        </h1>
-      </div>
     </section>
   )
 }

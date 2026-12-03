@@ -21,9 +21,9 @@ const principles = [
 
 export function DesignApproach() {
   return (
-    <section className="border-t border-border bg-ivory py-24 md:py-36">
+    <section className="section-space-y border-t border-border bg-ivory">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <div className="mb-14 flex flex-col md:flex-row md:items-end md:justify-between">
+        <div className="mb-10 flex flex-col md:mb-12 md:flex-row md:items-end md:justify-between">
           <div>
             <Reveal>
               <p className="text-xs uppercase tracking-[0.3em] text-bronze">

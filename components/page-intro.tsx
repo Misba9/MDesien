@@ -8,9 +8,9 @@ type PageIntroProps = {
 
 export function PageIntro({ eyebrow, title, description }: PageIntroProps) {
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-16 pt-32 md:px-10 md:pb-24 md:pt-44">
+    <section className="mx-auto max-w-7xl px-6 pb-10 pt-24 md:px-10 md:pb-14 md:pt-32">
       <Reveal>
-        <p className="mb-6 text-xs uppercase tracking-[0.3em] text-bronze">
+        <p className="mb-4 text-xs uppercase tracking-[0.3em] text-bronze">
           {eyebrow}
         </p>
       </Reveal>
@@ -21,7 +21,7 @@ export function PageIntro({ eyebrow, title, description }: PageIntroProps) {
       </Reveal>
       {description && (
         <Reveal delay={0.1}>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
             {description}
           </p>
         </Reveal>

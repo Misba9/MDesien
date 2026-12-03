@@ -24,7 +24,7 @@ export function Capabilities() {
                   src={s.image}
                   alt=""
                   fill
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="object-contain"
                   sizes="(min-width: 768px) 28vw, 100vw"
                 />
               </div>

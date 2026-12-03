@@ -54,7 +54,7 @@ export default function ServicesPage() {
                     alt={s.title}
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="object-contain"
                   />
                   <div className="absolute inset-0 bg-espresso/20 transition-opacity group-hover:opacity-10" />
                   <span className="absolute top-4 left-4 border border-ivory/40 bg-espresso/75 px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-ivory backdrop-blur-sm">

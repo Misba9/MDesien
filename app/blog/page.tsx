@@ -52,7 +52,7 @@ export default function BlogPage() {
                     src={post.image}
                     alt={post.title}
                     fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="object-contain"
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />
                 </div>

@@ -149,7 +149,6 @@ export default async function ProjectPage({
         videoSrc={heroVideo}
         posterSrc={heroPoster}
         fallbackImage={project.image}
-        containFallbackImage={slug === 'hill-house-pinjore'}
       />
 
       {/* ─── PROJECT OVERVIEW ───────────────────────────────────────── */}
@@ -286,7 +285,7 @@ export default async function ProjectPage({
                       src={img.src || '/placeholder.svg'}
                       alt={img.alt}
                       fill
-                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      className="object-contain"
                       sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
                     />
                   </div>
@@ -371,7 +370,7 @@ export default async function ProjectPage({
                     src={project.outcome.src}
                     alt={project.outcome.alt || project.outcome.title}
                     fill
-                    className="object-cover"
+                    className="object-contain"
                     sizes="(min-width: 768px) 55vw, 100vw"
                   />
                 </div>
@@ -445,7 +444,7 @@ export default async function ProjectPage({
                         src={item.image || '/placeholder.svg'}
                         alt={item.title}
                         fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        className="object-contain"
                         sizes="(min-width: 768px) 50vw, 100vw"
                       />
                     </div>
@@ -530,13 +529,11 @@ function Hero({
   videoSrc,
   posterSrc,
   fallbackImage,
-  containFallbackImage,
 }: {
   title: string
   videoSrc: string | null
   posterSrc: string
   fallbackImage: string
-  containFallbackImage: boolean
 }) {
   return (
     <section className="relative w-full overflow-hidden bg-espresso pt-[calc(env(safe-area-inset-top,0px)+4.75rem)] sm:pt-[calc(env(safe-area-inset-top,0px)+5.25rem)] md:h-[100svh] md:min-h-[500px] md:pt-0">
@@ -549,7 +546,7 @@ function Hero({
           muted
           loop
           playsInline
-          className="block h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-cover md:object-top"
+          className="block h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-contain md:object-center"
           aria-hidden="true"
         />
       ) : (
@@ -559,11 +556,7 @@ function Hero({
             alt={title}
             fill
             priority
-            className={
-              containFallbackImage
-                ? 'object-contain'
-                : 'object-cover object-top'
-            }
+            className="object-contain"
             sizes="100vw"
           />
         </div>

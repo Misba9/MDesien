@@ -26,7 +26,7 @@ function ProjectCard({ project }: { project: Project }) {
           src={project.image || '/placeholder.svg'}
           alt={project.title}
           fill
-          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="object-contain"
           sizes="(min-width: 768px) 50vw, 100vw"
         />
         <div className="pointer-events-none absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/20" />
@@ -66,7 +66,7 @@ function FeaturedProject({ project }: { project: Project }) {
             alt={project.title}
             fill
             priority
-            className="object-cover object-[center_45%] transition-transform duration-[650ms] ease-out group-hover:scale-[1.03]"
+            className="object-contain"
             sizes="(min-width: 1024px) 65vw, 100vw"
           />
           <div className="pointer-events-none absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/25" />

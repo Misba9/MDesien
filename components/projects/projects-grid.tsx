@@ -90,7 +90,7 @@ export function ProjectsGrid() {
                       src={project.image || '/placeholder.svg'}
                       alt={project.title}
                       fill
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="object-contain"
                       sizes="(min-width: 768px) 50vw, 100vw"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/20" />

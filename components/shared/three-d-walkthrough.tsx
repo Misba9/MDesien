@@ -253,7 +253,7 @@ export function ThreeDWalkthrough({
                   src={current?.poster || '/images/hero-home.png'}
                   alt={current?.posterAlt || current?.title || 'Walkthrough'}
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   sizes="(min-width: 1280px) 1200px, 100vw"
                 />
               )}
@@ -486,7 +486,7 @@ export function ThreeDWalkthrough({
                             alt={item.posterAlt || item.title}
                             fill
                             sizes="120px"
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="object-contain"
                           />
                           <span className="absolute bottom-1 right-1 z-10 whitespace-nowrap bg-espresso/85 px-1 py-0.5 text-[9px] font-mono tracking-wider text-ivory">
                             {item.duration || `0${idx + 1}`}

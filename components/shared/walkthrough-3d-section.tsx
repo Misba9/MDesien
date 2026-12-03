@@ -134,7 +134,7 @@ export function Walkthrough3DSection({
                     controls
                     autoPlay
                     playsInline
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                     onEnded={() => setIsPlayingVideo(false)}
                   />
                   <button
@@ -155,7 +155,7 @@ export function Walkthrough3DSection({
                     alt={activeRender.title}
                     fill
                     sizes="(min-width: 1024px) 75vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="object-contain"
                     priority={false}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-95" />
@@ -255,7 +255,7 @@ export function Walkthrough3DSection({
                         alt={item.title}
                         fill
                         sizes="64px"
-                        className="object-cover"
+                        className="object-contain"
                       />
                     </div>
                     <div className="min-w-0 flex-1">

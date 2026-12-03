@@ -61,7 +61,7 @@ export function ContactFloat() {
   return (
     <div
       ref={rootRef}
-      className="contact-float-root pointer-events-none fixed bottom-5 right-4 z-[70] flex flex-col items-end gap-3 sm:bottom-8 sm:right-6"
+      className="contact-float-root pointer-events-none relative mx-auto flex w-full max-w-7xl flex-col items-center gap-3 px-4 py-6 lg:fixed lg:bottom-8 lg:right-6 lg:z-[70] lg:mx-0 lg:w-auto lg:max-w-none lg:items-end lg:px-0 lg:py-0"
     >
       {phoneOpen && (
         <div

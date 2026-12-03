@@ -54,7 +54,7 @@ function HeroMedia({
   return (
     <video
       ref={videoRef}
-      className="block h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-contain md:object-center"
+    className="block h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-contain md:object-center"
       autoPlay
       loop
       muted

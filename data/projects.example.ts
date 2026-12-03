@@ -398,12 +398,6 @@ export const exampleProjects: Project[] = [
         aspect: 'landscape',
         alt: 'Guest bedroom with calm finishes and built-in storage',
       },
-      {
-        src: synergy('11Guest bed.jpg'),
-        category: 'Guest bedroom',
-        aspect: 'portrait',
-        alt: 'Second guest bedroom',
-      },
     ],
     facts: [
       { label: 'Location', value: 'Aparna Synergy Park, Hyderabad' },
@@ -612,22 +606,10 @@ export const exampleProjects: Project[] = [
         alt: 'Master bedroom suite',
       },
       {
-        src: sumit('10 Bathroom MB.jpeg'),
-        category: 'Bathroom',
-        aspect: 'portrait',
-        alt: 'Master bathroom',
-      },
-      {
         src: sumit('10.1 Bathroom MB.jpeg'),
         category: 'Bathroom',
         aspect: 'landscape',
         alt: 'Second view of the master bathroom',
-      },
-      {
-        src: sumit('13 Bathroom kids.jpeg'),
-        category: 'Bathroom',
-        aspect: 'portrait',
-        alt: 'Kids bathroom',
       },
       {
         src: sumit('13.1 Mirror Details.jpeg'),
@@ -658,12 +640,6 @@ export const exampleProjects: Project[] = [
         category: 'Wardrobe',
         aspect: 'portrait',
         alt: 'Walk-in wardrobe',
-      },
-      {
-        src: sumit('16.1 Walkin Wardrobe 2.jpeg'),
-        category: 'Wardrobe',
-        aspect: 'portrait',
-        alt: 'Second view of the walk-in wardrobe',
       },
       {
         src: sumit('Light fixture 1.jpeg'),
@@ -851,12 +827,6 @@ export const exampleProjects: Project[] = [
         alt: 'Motivation wall facing the open office',
       },
       {
-        src: tdca('6 Motivation Wall looking in to workstation.jpeg'),
-        category: 'Work floor',
-        aspect: 'portrait',
-        alt: 'Motivation wall looking into the workstation floor',
-      },
-      {
         src: tdcaWorkstation,
         category: 'Workstations',
         aspect: 'portrait',
@@ -867,12 +837,6 @@ export const exampleProjects: Project[] = [
         category: 'Cabins',
         aspect: 'landscape',
         alt: 'Glazed MD cabin with frosted privacy band',
-      },
-      {
-        src: tdca('9  MD cabin 1.jpeg'),
-        category: 'Cabins',
-        aspect: 'landscape',
-        alt: 'Second view of the MD cabin',
       },
       {
         src: tdca('10 Conference.jpeg'),

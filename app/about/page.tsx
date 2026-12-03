@@ -112,7 +112,7 @@ export default function AboutPage() {
               src={siteImages.about}
               alt="Living room with a blue sofa, plants and a dark wall"
               fill
-              className="object-cover"
+              className="object-contain"
               sizes="(min-width: 1024px) 1200px, 100vw"
               priority
             />

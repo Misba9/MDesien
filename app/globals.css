@@ -180,30 +180,27 @@
 }
 
 @media (max-width: 1023px) {
-  .contact-float-root {
-    right: calc(env(safe-area-inset-right, 0px) + 0.75rem);
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
-  }
-
   .contact-float-actions {
     flex-direction: row;
     gap: 0.5rem;
+    width: min(100%, 28rem);
   }
 
   .contact-float-action {
-    width: 3rem;
+    flex: 1;
+    width: auto;
     min-height: 3rem;
     justify-content: center;
-    gap: 0;
-    padding: 0;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
   }
 
   .contact-float-label {
-    display: none;
+    display: flex;
   }
 
   .site-footer-inner {
-    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   }
 
   .project-filter-list {

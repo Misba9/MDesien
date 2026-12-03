@@ -348,7 +348,7 @@ export function PanoramaViewer({ project }: { project: Project }) {
               src={project.image || '/placeholder.svg'}
               alt={project.title}
               fill
-              className="object-cover"
+              className="object-contain"
               sizes="(min-width: 1200px) 1100px, 100vw"
             />
             <div className="absolute inset-0 bg-espresso/50 backdrop-blur-[2px] transition-opacity hover:bg-espresso/40" />

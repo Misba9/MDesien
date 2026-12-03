@@ -36,7 +36,7 @@ export function HomeCarousel() {
               fill
               priority={i === 0}
               aria-hidden={i !== index}
-              className={`object-cover transition-opacity duration-700 ${
+              className={`object-contain transition-opacity duration-700 ${
                 i === index ? 'opacity-100' : 'pointer-events-none opacity-0'
               }`}
               sizes="(min-width: 1280px) 1120px, 100vw"

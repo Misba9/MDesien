@@ -181,7 +181,7 @@ export function WalkthroughVideo({ project }: { project: Project }) {
               setShowControls(true)
             }}
             onClick={togglePlay}
-            className="h-full w-full max-w-full object-cover cursor-pointer"
+            className="h-full w-full max-w-full object-contain cursor-pointer"
           />
         )}
 
@@ -196,7 +196,7 @@ export function WalkthroughVideo({ project }: { project: Project }) {
               alt={project.title}
               fill
               priority={false}
-              className="object-cover"
+              className="object-contain"
               sizes="(min-width: 1200px) 1100px, 100vw"
             />
             <div className="absolute inset-0 bg-espresso/45 backdrop-blur-[2px] transition-opacity hover:bg-espresso/35" />

@@ -194,7 +194,7 @@ export default async function ProjectPage({
                   {fact.label}
                 </dt>
                 <dd
-                  className={`mt-2 font-serif text-xl md:text-2xl ${
+                  className={`mt-2 whitespace-pre-line font-serif text-xl md:text-2xl ${
                     fact.pending ? 'text-muted-foreground' : 'text-espresso'
                   }`}
                 >
@@ -365,12 +365,13 @@ export default async function ProjectPage({
           <div className="section-space-y mx-auto grid max-w-7xl items-center gap-10 px-6 md:grid-cols-12 md:px-10">
             {project.outcome.src && (
               <Reveal className="md:col-span-7">
-                <div className="relative aspect-[3/4] overflow-hidden bg-sand sm:aspect-[4/5]">
+                <div className="overflow-hidden">
                   <Image
                     src={project.outcome.src}
                     alt={project.outcome.alt || project.outcome.title}
-                    fill
-                    className="object-contain"
+                    width={1600}
+                    height={1067}
+                    className="h-auto w-full object-contain"
                     sizes="(min-width: 768px) 55vw, 100vw"
                   />
                 </div>

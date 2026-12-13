@@ -75,7 +75,7 @@ export const exampleProjects: Project[] = [
     subtitle: 'Residence for Mr. Partha',
     location: 'Aparna Serene Park, Hyderabad',
     area: '2,000 sq ft',
-    year: '2026',
+    year: '2025',
     status: 'Completed',
     image: sereneLivingDay,
     summary:
@@ -178,11 +178,8 @@ export const exampleProjects: Project[] = [
     concept: {
       title: 'Design Concept',
       description:
-        'One timber living room, storage built into the walls, and light held in the shelves.',
+        'The design was envisioned to create a warm, cohesive home where contemporary detailing blends with natural materials and thoughtful functionality. The living room was planned around a seamless timber composition, with open display niches and illuminated shelving, while a decorative slatted screen subtly defines the seating area without compromising openness. The kitchen was planned for efficiency with a U-shaped layout, while the master bedroom and second lounge were designed as comfortable, individually distinctive spaces, incorporating refined finishes and integrated storage.',
       body: [
-        'The apartment is organised around the living room. Timber runs from the television wall across a slatted screen and into the door frames, so the seating, display, and kitchen read as one sequence rather than separate rooms.',
-        'The screen does the work of a wall without shutting the light off. Vertical slats keep a view through to the window, and a box shelf in the middle of the screen is for objects that stay in view from both sides.',
-        'Storage is built in: a wardrobe with hanging, drawers, and shelves, and a kitchen of base cabinets, wall cabinets, and open shelves. The family lounge is a separate wall of marble, a floating console, and lit timber shelves beside the glazing.',
       ],
     },
     materials: [
@@ -271,8 +268,8 @@ export const exampleProjects: Project[] = [
       },
     ],
     outcome: {
-      title: 'A timber living room, with the carpentry still open.',
-      body: 'The films show the living room and the family television wall as proposed, including a pass from the site photograph to the finished room. On site, the screen, storage, and kitchen carcasses are in place, and some finished faces are not yet on.',
+      title: '',
+      body: 'The home has evolved into a warm, contemporary living environment where timber, marble and thoughtfully layered lighting come together to create a cohesive design language. From the elegant living room and serene pooja space to the functional kitchen, refined master bedroom and inviting second lounge, every space balances aesthetics with everyday comfort. The result is a home that feels welcoming, distinctive and beautifully connected.',
       src: sereneLivingDay,
       alt: 'Daylight view of the Aparna Serene Park living room',
     },
@@ -327,7 +324,7 @@ export const exampleProjects: Project[] = [
     subtitle: 'Apartment interior',
     location: 'Aparna Synergy Park, Hyderabad',
     area: '2,200 sq ft',
-    year: '2025',
+    year: '2026-2027',
     status: 'Upcoming',
     image: synergyLiving,
     summary:
@@ -402,19 +399,16 @@ export const exampleProjects: Project[] = [
     facts: [
       { label: 'Location', value: 'Aparna Synergy Park, Hyderabad' },
       { label: 'Project Type', value: 'Residential Interior' },
-      { label: 'Scope', value: 'Interior design and execution' },
+      { label: 'Scope', value: 'Interior design and\nexecution' },
       { label: 'Style', value: 'Contemporary Modern Luxury' },
       { label: 'Status', value: 'Upcoming' },
       { label: 'Year', value: '2026-27' },
     ],
     concept: {
-      title: 'Design Concept',
+      title: 'Design Concept – A Home of Elegance, Warmth & Connection',
       description:
-        'One open living floor, warm timber and marble, and light held in the shelves and coves.',
+        'Designed as a home where elegance meets everyday living, the spaces unfold in a seamless journey from the expansive living and dining areas to the intimate family lounge and private retreats. Warm timber, marble accents, champagne finishes and thoughtfully layered lighting create a sense of understated luxury. Each space has its own identity, yet feels connected through a consistent design language. The result is a home that feels graceful and welcoming, with every detail contributing to a story of comfort, connection and timeless living.',
       body: [
-        'The apartment is organised around the living-dining volume. Timber, marble, and cove lighting run from the dining table through the family lounge so the public rooms read as one sequence.',
-        'Private rooms keep the same materials at a quieter scale: channelled headboards, glass wardrobes, and backlit mirrors in the master suite, with dedicated rooms for study, kids, guests, and pooja.',
-        'Storage is built in throughout — display cabinets, kitchen runs, and bedroom wardrobes — so furniture can stay light against the polished floor.',
       ],
     },
     materials: [
@@ -495,8 +489,8 @@ export const exampleProjects: Project[] = [
       },
     ],
     outcome: {
-      title: 'One warm apartment floor, from dining to master suite.',
-      body: 'The visualizations show the living-dining, family lounge, kitchen, and bedrooms as finished. The films walk the same rooms and the site sequence.',
+      title: 'A Home Brought to Life',
+      body: 'The vision comes together in a home that feels both grand and welcoming. The open living and dining spaces flow effortlessly into the family lounge, with marble, warm timber and champagne finishes creating an understated sense of luxury. Thoughtful lighting and bespoke detailing add character, while the private spaces offer comfort and individuality. Every corner reflects a balance of elegance, functionality and warmth, bringing the home together as a cohesive and inviting whole.',
       src: synergyLiving,
       alt: 'Living dining at Aparna Synergy Park',
     },
@@ -541,7 +535,7 @@ export const exampleProjects: Project[] = [
     location: 'Private residence',
     area: '3,000 sq ft',
     year: '2025',
-    status: 'Completed',
+    status: 'Ongoing',
     image: sumitLiving,
     summary:
       'A bespoke full-home interior for Mr. Sumit, spanning the entrance porch, formal living and dining areas, kitchen, bedrooms, bathrooms, study and an impressive double-height space, bringing together a cohesive design language across the home.',
@@ -656,7 +650,7 @@ export const exampleProjects: Project[] = [
     ],
     facts: [
       { label: 'Location', value: 'Pinjore, Haryana' },
-      { label: 'Client', value: 'Mr. sumit' },
+      { label: 'Client', value: 'Mr. Sumit' },
       { label: 'Project Type', value: 'Residential Interior' },
       { label: 'Scope', value: 'Interiordesign and execution' },
       { label: 'Style', value: 'Contemporary Luxury' },
@@ -664,13 +658,11 @@ export const exampleProjects: Project[] = [
       { label: 'Year', value: '2026-27' },
     ],
     concept: {
-      title: 'Design Concept',
+      title: 'Design Concept – A Home of Elegance & Warmth',
       description:
-        'A calm formal sequence at the front of the house, with kitchen, bedrooms, and a double-height volume behind.',
+        '',
       body: [
-        'The house opens at the porch and moves into a formal living room of cream seating, gold-toned wallpaper, and picture lights. Dining and the picture wall continue that quiet public register.',
-        'The kitchen is a parallel run with glass display cabinets and a geometric timber screen that closes the view without shutting light off. Bathrooms and the walk-in wardrobe keep the same neutral materials at a closer scale.',
-        'A double-height volume and the study rooms give the house height and a place for work, so the formal rooms are not asked to do every job.',
+        'The clients wished for a home that would feel gracious and welcoming, with elegant spaces for entertaining and comfortable corners for everyday family life. The vision was to create a natural flow from the entrance porch into the formal living and dining areas, leading to a warm, functional kitchen and thoughtfully planned private spaces. The double-height volume was envisioned as the heart of the home\'s openness, bringing a sense of grandeur while making the spaces feel connected, light-filled and inviting.',
       ],
     },
     materials: [
@@ -750,8 +742,8 @@ export const exampleProjects: Project[] = [
       },
     ],
     outcome: {
-      title: 'A full house interior, from porch to double height.',
-      body: 'The photographs cover the entrance, formal rooms, kitchen, bedrooms, bathrooms, and study spaces. The walkthrough ties those rooms into one sequence.',
+      title: 'Elegance in Every Detail',
+      body: 'The home comes together as a warm and elegant expression of contemporary living. Refined finishes, thoughtful detailing and inviting spaces create a seamless flow from the formal living areas to the private retreats. The double-height volume adds a striking sense of openness, bringing character, light and grandeur to the home while keeping it welcoming and functional',
       src: sumitLiving,
       alt: 'Formal living room at Sumit Residence',
     },
@@ -867,13 +859,10 @@ export const exampleProjects: Project[] = [
       { label: 'Year', value: '2024' },
     ],
     concept: {
-      title: 'Design Concept',
+      title: 'Design Concept – An Open & Connected Workplace',
       description:
-        'A clear arrival, an open work floor, and glazed cabins that keep daylight in the plan.',
+        'The design is centred on creating a contemporary workplace that feels open, organised and welcoming. A clear arrival sequence leads visitors from the entrance to a dual-branded reception, establishing the identity of both practices. The open work floor encourages interaction, while chevron-patterned metal screens define spaces without restricting visual flow. Glazed MD cabins with frosted privacy bands allow natural light to filter through while maintaining discretion. Conference, café and support spaces are thoughtfully positioned to keep the workspace functional and uncluttered.',
       body: [
-        'The office is organised as a short arrival sequence — door, reception, screen — then an open floor of workstations. Signage for both practices sits on one wall so visitors understand the shared floor immediately.',
-        'Chevron metal screens do the work of partitions without closing the rooms. Glazed MD cabins use frosted bands at seated height so privacy and daylight can coexist.',
-        'Conference, cafe, and service rooms sit at the edge of the plan so the work floor stays clear.',
       ],
     },
     materials: [
@@ -955,8 +944,8 @@ export const exampleProjects: Project[] = [
       },
     ],
     outcome: {
-      title: 'A clear corporate floor for two practices under one roof.',
-      body: 'The photographs cover the door, reception, workstations, cabins, and amenity rooms. The films walk the same plan from arrival to the open floor.',
+      title: 'A Workplace That Connects',
+      body: 'The office has evolved into a contemporary, well-connected workspace that balances openness with privacy. Dual-branding, chevron screens and glazed cabins create a distinct visual identity, while the open work floor encourages collaboration and natural interaction. Thoughtfully integrated conference and café spaces complete a functional, welcoming environment designed for the everyday needs of both practices.',
       src: tdcaReception,
       alt: 'TDCA reception looking into the workstation floor',
     },
@@ -1000,7 +989,7 @@ export const exampleProjects: Project[] = [
     subtitle: 'Residential architecture',
     location: 'Pinjore',
     year: '2026',
-    status: 'In progress',
+    status: 'Completed',
     image: hillExterior,
     summary:
       'A contemporary  residence in Pinjore, set against a scenic hillside backdrop, featuring clean architectural lines, layered façade detailing, timber accents and expansive glass openings. a striking combination of textured exterior finishes and warm ambient lighting, creating a distinctive modern home.',
@@ -1104,13 +1093,11 @@ export const exampleProjects: Project[] = [
       { label: 'Area', value: '200 sq yards' },
     ],
     concept: {
-      title: 'Design Concept',
+      title: 'Design Concept – Contemporary Forms & Natural Warmth',
       description:
-        'Stacked volumes, warm timber under the overhangs, and glass balconies that hold the night light.',
+        '',
       body: [
-        'The house is organised as recessed and projecting volumes so the porch, balcony, and side wing each keep their own depth. Timber ceilings under the overhangs warm the grey and white facade.',
-        'Glass railings keep the upper floor open to the view without a heavy balustrade. The gate and stone pillars set a clear arrival before the timber porch.',
-        'Inside, a skylit corridor and a coffered ceiling prepare the rooms for light and proportion while finishes continue.',
+        'The design explores a play of stacked architectural volumes, with recessed and projecting forms defining the porch, balcony and side wing. A strong sense of arrival is created through stone-clad pillars, a bold entrance gate and a welcoming timber-lined porch. Warm timber ceilings soften the grey and white façade, while glass railings preserve openness and views. Inside, a skylit corridor and coffered ceiling carry the architectural language forward, bringing light, proportion and warmth into the home.',
       ],
     },
     materials: [
@@ -1191,8 +1178,8 @@ export const exampleProjects: Project[] = [
       },
     ],
     outcome: {
-      title: 'A finished night facade, with the rooms still open.',
-      body: 'The elevations show the timber porch and glass balcony complete. On site, ceilings and corridors are set while finishes continue inside.',
+      title: 'A Contemporary Home with Character',
+      body: 'The home emerges as a striking composition of layered volumes, warm timber accents and refined exterior finishes. The stone-clad entrance and timber-lined porch create a welcoming arrival, while glass balconies lend openness and lightness to the façade. Inside, the skylit corridor, coffered ceiling and carefully coordinated finishes bring the vision together, transforming the house into a place that feels warm, personal and welcoming — a home where everyday moments become lasting memories.',
       src: hillExterior,
       alt: 'Hill House Pinjore at night',
     },

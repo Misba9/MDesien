@@ -55,7 +55,7 @@ export type Project = {
   facts: ProjectFact[]
   concept?: {
     title: string
-    description: string
+    description?: string
     points?: string[]
     body?: string[]
   }

@@ -1264,13 +1264,9 @@ export const exampleProjects: Project[] = [
       { label: 'Status', value: 'Completed' },
     ],
     concept: {
-      title: 'Design Concept',
-      description:
-        'A bright glazed lobby, a tall reception, and guest rooms that stay quiet against warm accents.',
+      title: 'Design Concept – Contemporary Comfort & Hospitality',
       body: [
-        'The public floor is organised around glass — the entrance wall, the restaurant partition, and the overlook above reception — so daylight and views do the work of decoration.',
-        'Reception is a double-height pause with dark stone, tall drapes, and pendant light. Lounge seating softens the edge between lobby and dining.',
-        'Guest rooms share one language of grey headboards, dark floors, and a single warm textile accent so the rooms feel related without looking identical.',
+        'The design aims to create a welcoming and comfortable three-star hotel experience, balancing contemporary aesthetics with practical functionality. A bright, glass-led lobby connects the entrance, restaurant and reception, allowing natural light to shape the public spaces. The double-height reception creates a sense of arrival, enhanced by dark stone finishes, elegant drapery and statement pendant lighting. Guest rooms follow a calm, consistent design language with grey upholstered headboards, dark flooring and warm accents, offering guests a relaxed and comfortable stay.',
       ],
     },
     materials: [
@@ -1351,8 +1347,8 @@ export const exampleProjects: Project[] = [
       },
     ],
     outcome: {
-      title: 'A calm hospitality floor, from lobby to guest room.',
-      body: 'The photographs cover the glazed lobby, reception, restaurant edge, guest rooms, and the night facade as finished.',
+      title: 'Contemporary Comfort',
+      body: 'A welcoming hotel experience, where thoughtfully designed public spaces, comfortable guest rooms and a well-defined façade come together in a cohesive, contemporary setting.',
       src: hospitalityLobby,
       alt: 'Hospitality reception and restaurant',
     },
@@ -1455,13 +1451,11 @@ export const exampleProjects: Project[] = [
       { label: 'Status', value: 'Completed' },
     ],
     concept: {
-      title: 'Design Concept',
+      title: 'Design Concept – A Contemporary Office',
       description:
-        'A clear branded arrival, a quiet lounge at the glass, and meeting rooms that stay formal.',
+        '',
       body: [
-        'The office announces itself on the street with stone, the lotus mark, and the Oasis wordmark, then settles into a dark marble desk against a bright logo wall.',
-        'Lounge seating behind glass keeps waiting close to daylight without interrupting the desk. A directory plaque gathers the related brands in one place.',
-        'The conference room is a long formal table under linear light, with art and doors at the far end so meetings feel separate from the work floor.',
+        'The design brings together a clear branded entrance, a refined marble reception and a naturally lit lounge. A formal conference room, defined by a long meeting table and linear lighting, offers a sense of privacy and focus.',
       ],
     },
     materials: [
@@ -1542,8 +1536,8 @@ export const exampleProjects: Project[] = [
       },
     ],
     outcome: {
-      title: 'A branded healthcare office with a clear arrival.',
-      body: 'The photographs cover the Oasis facade, reception, lounge, conference room, and supporting work spaces as finished.',
+      title: 'A Professional, Connected Workplace',
+      body: 'A contemporary office brought together through a distinctive façade, refined reception, welcoming lounge and thoughtfully designed workspaces.',
       src: oasisReception,
       alt: 'Oasis corporate reception',
     },
@@ -1621,13 +1615,11 @@ export const exampleProjects: Project[] = [
       { label: 'Style', value: 'Modern' },
     ],
     concept: {
-      title: 'Design Concept',
+      title: 'Design Concept – Seamless Indoor-Outdoor Living',
       description:
-        'A villa that opens to the pool, with interiors of stone, timber, and quiet seating.',
+        '',
       body: [
-        'Outside, the house turns around the pool and an outdoor cinema wall so evenings can move between water, terrace, and screen.',
-        'Living rooms keep a stone wall, a linear fire, and soft seating as the quiet centre. Sheer curtains hold the garden light without glare.',
-        'The kitchen island becomes a dining table under a single strong pendant, so cooking and gathering share one run looking out to the pool.',
+        'The design centres on a villa that opens towards the pool, with warm stone and timber finishes throughout. The living spaces feature soft seating, a stone backdrop and a linear fireplace, while the open kitchen and dining island overlook the water, creating a natural setting for everyday living and gathering.',
       ],
     },
     materials: [
@@ -1708,8 +1700,8 @@ export const exampleProjects: Project[] = [
       },
     ],
     outcome: {
-      title: 'A farm house that opens to pool and garden.',
-      body: 'The visualizations show the villa exterior, site plan, living rooms, kitchen, and master suite as a finished contemporary retreat.',
+      title: 'A Contemporary Retreat',
+      body: 'A thoughtfully designed farmhouse where indoor spaces connect effortlessly with the pool and garden, creating a relaxed and inviting retreat.',
       src: farmExterior,
       alt: 'Farm house villa exterior',
     },

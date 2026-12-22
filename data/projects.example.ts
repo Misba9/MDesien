@@ -1201,7 +1201,14 @@ export const exampleProjects: Project[] = [
       'The lobby opens onto a landscaped courtyard through full-height glazing, with polished flooring, sculptural topiary planters and a glass-fronted dining space. The double-height reception, highlighted by a curtain wall and statement teardrop pendants, connects seamlessly with the lounge and restaurant.',
       'Guest rooms feature a calming palette of grey upholstered headboards, dark flooring and warm accent textiles, with twin and queen configurations and dedicated workspaces for added comfort.',
     ],
+    continuousGallery: true,
     gallery: [
+      {
+        src: hospitalityFacade,
+        category: 'Exterior',
+        aspect: 'landscape',
+        alt: 'Hotel facade illuminated at dusk',
+      },
       {
         src: hospitality('2.jpg'),
         category: 'Lobby',
@@ -1213,12 +1220,6 @@ export const exampleProjects: Project[] = [
         category: 'Reception',
         aspect: 'landscape',
         alt: 'Double-height reception desk with restaurant beyond the glass partition',
-      },
-      {
-        src: hospitalityFacade,
-        category: 'Exterior',
-        aspect: 'landscape',
-        alt: 'Hotel facade illuminated at dusk',
       },
       {
         src: hospitalityTwin,
@@ -1368,24 +1369,13 @@ export const exampleProjects: Project[] = [
     description: [
       'The corporate office, features a branded façade, a refined marble reception, a street-facing lounge, contemporary conference rooms and a functional open-plan workspace. The design brings together distinctive brand identities within a cohesive professional environment.',
     ],
+    continuousGallery: true,
     gallery: [
       {
         src: oasisFacade,
         category: 'Exterior',
         aspect: 'landscape',
         alt: 'Oasis and Sadguru Healthcare facade with stone feature wall',
-      },
-      {
-        src: oasisReception,
-        category: 'Reception',
-        aspect: 'landscape',
-        alt: 'Black marble reception desk with Sadguru Healthcare logo wall',
-      },
-      {
-        src: oasis('2.jpg'),
-        category: 'Reception',
-        aspect: 'landscape',
-        alt: 'Reception desk looking out to the glazed lounge',
       },
       {
         src: oasis('8.jpg'),

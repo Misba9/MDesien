@@ -110,22 +110,15 @@ export function ProjectGallery({
                   onClick={() => setActive(index)}
                   aria-label={`Open gallery: ${image.alt}`}
                   data-cursor="hover"
-                  className="group relative block w-full overflow-hidden bg-sand outline-none focus-visible:ring-1 focus-visible:ring-bronze focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+                  className="group relative block w-full overflow-hidden outline-none focus-visible:ring-1 focus-visible:ring-bronze focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
                 >
-                  <div
-                    className={`relative overflow-hidden ${
-                      lead
-                        ? 'aspect-[16/10]'
-                        : landscape
-                          ? 'aspect-[4/3]'
-                          : 'aspect-[3/4]'
-                    }`}
-                  >
+                  <div className="relative overflow-hidden">
                     <Image
                       src={image.src || '/placeholder.svg'}
                       alt={image.alt}
-                      fill
-                      className="object-contain"
+                      width={1200}
+                      height={900}
+                      className="h-auto w-full object-cover"
                       sizes={
                         lead
                           ? '(min-width: 640px) 90vw, 100vw'

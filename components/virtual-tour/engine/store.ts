@@ -1,0 +1,146 @@
+import { create } from 'zustand'
+
+export type Quality = 'low' | 'medium' | 'high'
+export type Phase = 'loading' | 'ready' | 'arriving' | 'exploring' | 'error'
+export type Panel = 'rooms' | 'settings' | 'help' | null
+
+export const QUALITY: Record<
+  Quality,
+  { dpr: number; shadow: number; probe: number; detail: number; anisotropy: number }
+> = {
+  low: { dpr: 1, shadow: 1024, probe: 64, detail: 5.5, anisotropy: 2 },
+  medium: { dpr: 1.5, shadow: 2048, probe: 128, detail: 10, anisotropy: 4 },
+  high: { dpr: 2, shadow: 4096, probe: 256, detail: 40, anisotropy: 8 },
+}
+
+/** Values that change every frame live here, outside React. */
+export const live = {
+  keys: new Set<string>(),
+  stick: { x: 0, y: 0 },
+  /** Look stick on touch screens: -1..1, right and up are positive. */
+  turn: { x: 0, y: 0 },
+  /** Accumulated look delta in pixels since the last frame. */
+  look: { x: 0, y: 0 },
+  position: { x: 0, y: 0, z: 0 },
+  yaw: 0,
+  /** The touch hint has been shown in this visit. */
+  hinted: false,
+  pointer: { x: 0, y: 0, inside: false },
+  /** Hotspot under the crosshair or the mouse. */
+  aim: null as string | null,
+  /** Hotspot marker elements, positioned by the render loop. */
+  markers: new Map<string, HTMLElement>(),
+  /** Hotspot at a screen position (-1..1), set while a scene is mounted. */
+  pick: null as ((x: number, y: number) => string | null) | null,
+}
+
+export function resetLive() {
+  live.keys.clear()
+  live.stick.x = live.stick.y = live.turn.x = live.turn.y = live.look.x = live.look.y = 0
+  live.aim = null
+  live.hinted = false
+}
+
+type TourState = {
+  phase: Phase
+  progress: number
+  stage: string
+  error: string | null
+  mode: string
+  switchingMode: boolean
+  quality: Quality
+  autoQuality: boolean
+  sensitivity: number
+  speed: number
+  room: string | null
+  panel: Panel
+  minimap: boolean
+  hotspots: boolean
+  hotspot: string | null
+  roomInfo: boolean
+  locked: boolean
+  touch: boolean
+  fading: boolean
+  teleport: { room: string; n: number } | null
+  finishes: Record<string, { color: string; roughness?: number; label: string }>
+  set: (patch: Partial<Omit<TourState, 'set'>>) => void
+  goTo: (room: string) => void
+  setFinish: (hotspot: string, f: { color: string; roughness?: number; label: string }) => void
+  savePrefs: (patch: Partial<Pick<TourState, 'sensitivity' | 'speed' | 'quality' | 'autoQuality'>>) => void
+  reset: (mode: string) => void
+}
+
+const PREFS = 'mdesien-tour-prefs'
+
+export function detectQuality(): Quality {
+  if (typeof window === 'undefined') return 'medium'
+  const nav = navigator as Navigator & { deviceMemory?: number }
+  const touch = window.matchMedia('(pointer: coarse)').matches
+  const cores = nav.hardwareConcurrency ?? 4
+  const memory = nav.deviceMemory ?? 8
+  if (touch) return cores >= 6 && memory >= 6 ? 'medium' : 'low'
+  return cores >= 8 && memory >= 8 ? 'high' : 'medium'
+}
+
+function loadPrefs() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PREFS) ?? '{}')
+    const out: Partial<Pick<TourState, 'sensitivity' | 'speed' | 'quality' | 'autoQuality'>> = {}
+    if (typeof p.sensitivity === 'number') out.sensitivity = Math.min(2, Math.max(0.3, p.sensitivity))
+    if (typeof p.speed === 'number') out.speed = Math.min(2, Math.max(0.5, p.speed))
+    if (p.autoQuality === false && p.quality in QUALITY) {
+      out.quality = p.quality
+      out.autoQuality = false
+    }
+    return out
+  } catch {
+    return {}
+  }
+}
+
+const session = {
+  phase: 'loading' as Phase,
+  progress: 0,
+  stage: 'Preparing',
+  error: null,
+  switchingMode: false,
+  room: null,
+  panel: null as Panel,
+  hotspots: true,
+  hotspot: null,
+  roomInfo: false,
+  locked: false,
+  fading: false,
+  teleport: null,
+  finishes: {},
+}
+
+export const useTour = create<TourState>((set, get) => ({
+  ...session,
+  mode: 'day',
+  quality: 'medium',
+  autoQuality: true,
+  sensitivity: 1,
+  speed: 1,
+  minimap: true,
+  touch: false,
+  set: (patch) => set(patch),
+  goTo: (room) => {
+    set((s) => ({ teleport: { room, n: (s.teleport?.n ?? 0) + 1 }, panel: null, hotspot: null, roomInfo: false }))
+  },
+  setFinish: (hotspot, f) => set((s) => ({ finishes: { ...s.finishes, [hotspot]: f } })),
+  savePrefs: (patch) => {
+    set(patch)
+    const { sensitivity, speed, quality, autoQuality } = get()
+    try {
+      localStorage.setItem(PREFS, JSON.stringify({ sensitivity, speed, quality, autoQuality }))
+    } catch {
+      // Private browsing: settings simply last for this visit.
+    }
+  },
+  reset: (mode) => {
+    resetLive()
+    const touch = window.matchMedia('(pointer: coarse)').matches
+    set({ ...session, mode, touch, minimap: window.innerWidth >= 900, quality: detectQuality(), autoQuality: true, ...loadPrefs() })
+  },
+}))

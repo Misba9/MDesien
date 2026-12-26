@@ -8,7 +8,9 @@ import { Reveal } from '@/components/reveal'
 import { ProjectGallery } from '@/components/projects/project-gallery'
 import { ProjectWalkthrough } from '@/components/projects/project-walkthrough'
 import { ThreeDWalkthrough } from '@/components/shared/three-d-walkthrough'
+import { TourLink } from '@/components/virtual-tour/tour-link'
 import { getMassing } from '@/lib/massing'
+import { getTourForSlug } from '@/lib/virtual-tour/registry'
 import { email, phones, whatsapp } from '@/lib/site'
 
 export function generateStaticParams() {
@@ -105,6 +107,7 @@ export default async function ProjectPage({
 
   const related = projects.filter((p) => p.slug !== slug)
   const massing = getMassing(slug)
+  const tour = getTourForSlug(slug)
   const gallery = normalizeGallery(project.gallery, project.title)
 
   // Split site/on-site working images from main gallery images
@@ -205,6 +208,9 @@ export default async function ProjectPage({
           </dl>
         )}
       </section>
+
+      {/* ─── INTERACTIVE 3D WALKTHROUGH ─────────────────────────────── */}
+      {tour && <TourLink slug={slug} config={tour} />}
 
       {/* ─── PROJECT IMAGES (continuous, no empty spaces) ───────────── */}
       {mainGallery.length > 0 && (

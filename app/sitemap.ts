@@ -3,6 +3,7 @@ import { projects } from '@/lib/projects'
 import { posts } from '@/lib/journal'
 import { services } from '@/lib/services'
 import { siteUrl } from '@/lib/site'
+import { canonicalTourSlugs } from '@/lib/virtual-tour/registry'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -33,6 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
+  const tourRoutes = canonicalTourSlugs.map((slug) => ({
+    url: `${siteUrl}/projects/${slug}/virtual-tour`,
+    lastModified: new Date(),
+    changeFrequency: 'yearly' as const,
+    priority: 0.6,
+  }))
+
   const blogRoutes = posts.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
     lastModified: new Date(post.date),
@@ -44,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticRoutes,
     ...serviceRoutes,
     ...projectRoutes,
+    ...tourRoutes,
     ...blogRoutes,
   ]
 }

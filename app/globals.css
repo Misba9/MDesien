@@ -235,3 +235,15 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Virtual tour: the site's custom cursor sits below the viewer, so show the native one. */
+.tour-root,
+.tour-root *:not(button):not([role='button']):not(input):not(label) {
+  cursor: default;
+}
+.tour-root button,
+.tour-root [role='button'],
+.tour-root input,
+.tour-root label {
+  cursor: pointer;
+}

@@ -117,15 +117,43 @@ export function ContactForm() {
     })
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!validate()) return
 
     setIsSubmitting(true)
-    setTimeout(() => {
+    try {
+      const payload = new FormData()
+      payload.append('access_key', '29233dd5-495d-45b0-9706-954ed25f2010')
+      payload.append('name', formData.name)
+      payload.append('phone', formData.phone)
+      payload.append('email', formData.email)
+      payload.append('projectType', formData.projectType)
+      if (formData.location) payload.append('location', formData.location)
+      if (formData.budget) payload.append('budget', formData.budget)
+      payload.append('message', formData.message)
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: payload,
+      })
+      const data = await response.json()
+      if (data.success) {
+        setSubmitted(true)
+      } else {
+        setErrors((prev) => ({
+          ...prev,
+          submit: data.message || 'Something went wrong. Please try again.',
+        }))
+      }
+    } catch {
+      setErrors((prev) => ({
+        ...prev,
+        submit: 'Network error. Please try again.',
+      }))
+    } finally {
       setIsSubmitting(false)
-      setSubmitted(true)
-    }, 600)
+    }
   }
 
   const resetForm = () => {

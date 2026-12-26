@@ -1,0 +1,1390 @@
+{
+  "id": "luxury-apartment",
+  "kind": "demo",
+  "title": "The Walnut Apartment",
+  "tagline": "A 2 BHK concept home by M Desien",
+  "description": "Walk through a complete two-bedroom concept apartment in the warm walnut, marble and brass palette we often work with. Come in through the main door, cross the slatted screen into the living room, and explore every room at your own pace.",
+  "disclaimer": "This is a computer-generated concept apartment made to demonstrate the walkthrough. It is not a model of a client property.",
+  "poster": "/walkthroughs/luxury-apartment/poster.webp",
+  "metadata": [
+    {
+      "label": "Type",
+      "value": "2 BHK concept apartment"
+    },
+    {
+      "label": "Interior area",
+      "value": "Approx. 1,350 sq ft"
+    },
+    {
+      "label": "Ceiling height",
+      "value": "2.8 m, 2.6 m at trays"
+    },
+    {
+      "label": "Palette",
+      "value": "Walnut, marble, brass"
+    }
+  ],
+  "model": {
+    "src": "/walkthroughs/luxury-apartment/scene.glb"
+  },
+  "collision": {
+    "node": "COLLIDER",
+    "radius": 0.22,
+    "height": 1.7,
+    "gravity": 9.8
+  },
+  "player": {
+    "start": {
+      "position": [
+        6.4,
+        0,
+        8.35
+      ],
+      "yaw": 14,
+      "pitch": -3
+    },
+    "arrival": {
+      "position": [
+        6.4,
+        0,
+        11
+      ],
+      "yaw": 0,
+      "door": {
+        "node": "door_main",
+        "openAngle": 92
+      }
+    },
+    "eyeHeight": 1.58,
+    "speed": 1.9,
+    "fov": 64
+  },
+  "lighting": {
+    "lightmapRange": 4,
+    "defaultMode": "day",
+    "modes": {
+      "day": {
+        "label": "Day",
+        "lightmap": "/walkthroughs/luxury-apartment/lightmap-day.webp",
+        "lightmapLow": "/walkthroughs/luxury-apartment/lightmap-day-1k.webp",
+        "backdrop": "/walkthroughs/luxury-apartment/backdrop-day.webp",
+        "backdropIntensity": 1.25,
+        "exposure": 1.04,
+        "sun": {
+          "direction": [
+            -0.42,
+            0.66,
+            -0.72
+          ],
+          "color": "#ffe9c9",
+          "intensity": 12
+        }
+      },
+      "evening": {
+        "label": "Evening",
+        "lightmap": "/walkthroughs/luxury-apartment/lightmap-evening.webp",
+        "lightmapLow": "/walkthroughs/luxury-apartment/lightmap-evening-1k.webp",
+        "backdrop": "/walkthroughs/luxury-apartment/backdrop-evening.webp",
+        "backdropIntensity": 0.55,
+        "exposure": 1.2
+      }
+    }
+  },
+  "rooms": [
+    {
+      "id": "dining",
+      "label": "Dining & Entrance",
+      "bounds": [
+        3.6,
+        4.6,
+        7.2,
+        9.4
+      ],
+      "height": 2.8,
+      "spawn": {
+        "position": [
+          6.35,
+          8.35
+        ],
+        "yaw": 18
+      }
+    },
+    {
+      "id": "living",
+      "label": "Living Room",
+      "bounds": [
+        0,
+        0,
+        7.2,
+        4.6
+      ],
+      "height": 2.8,
+      "spawn": {
+        "position": [
+          1.75,
+          3.35
+        ],
+        "yaw": -68
+      }
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "bounds": [
+        0,
+        4.6,
+        3.6,
+        9.4
+      ],
+      "height": 2.8,
+      "spawn": {
+        "position": [
+          2.35,
+          5.75
+        ],
+        "yaw": 166
+      }
+    },
+    {
+      "id": "hallway",
+      "label": "Hallway",
+      "bounds": [
+        7.2,
+        4.6,
+        11.8,
+        6
+      ],
+      "height": 2.6,
+      "spawn": {
+        "position": [
+          7.75,
+          5.3
+        ],
+        "yaw": -90
+      }
+    },
+    {
+      "id": "pooja",
+      "label": "Pooja Room",
+      "bounds": [
+        11.8,
+        4.6,
+        13.4,
+        6
+      ],
+      "height": 2.6,
+      "spawn": {
+        "position": [
+          12.15,
+          5.3
+        ],
+        "yaw": -90
+      }
+    },
+    {
+      "id": "master",
+      "label": "Master Bedroom",
+      "bounds": [
+        7.2,
+        0,
+        13.4,
+        4.6
+      ],
+      "height": 2.8,
+      "spawn": {
+        "position": [
+          11.1,
+          3.95
+        ],
+        "yaw": 32
+      }
+    },
+    {
+      "id": "bedroom2",
+      "label": "Bedroom 2",
+      "bounds": [
+        9.6,
+        6,
+        13.4,
+        9.4
+      ],
+      "height": 2.6,
+      "spawn": {
+        "position": [
+          10.65,
+          6.75
+        ],
+        "yaw": -142
+      }
+    },
+    {
+      "id": "bathroom",
+      "label": "Bathroom",
+      "bounds": [
+        7.2,
+        6,
+        9.6,
+        9.4
+      ],
+      "height": 2.45,
+      "spawn": {
+        "position": [
+          8.35,
+          6.55
+        ],
+        "yaw": 172
+      }
+    },
+    {
+      "id": "balcony",
+      "label": "Balcony",
+      "bounds": [
+        1.6,
+        -2,
+        6.4,
+        0
+      ],
+      "height": 2.7,
+      "spawn": {
+        "position": [
+          5.35,
+          -0.72
+        ],
+        "yaw": 76
+      }
+    },
+    {
+      "id": "lobby",
+      "label": "Lift Lobby",
+      "bounds": [
+        5,
+        9.4,
+        7.8,
+        11.8
+      ],
+      "height": 2.6,
+      "spawn": {
+        "position": [
+          6.4,
+          10.9
+        ],
+        "yaw": 0
+      },
+      "hidden": true
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "slat-screen",
+      "room": "dining",
+      "title": "Slatted Screen",
+      "category": "Joinery",
+      "position": [
+        4.7,
+        1.42,
+        4.78
+      ],
+      "bounds": [
+        [
+          3.6,
+          0,
+          4.45
+        ],
+        [
+          5.72,
+          2.44,
+          4.76
+        ]
+      ],
+      "description": "Vertical slats divide the entrance from the seating without closing either off. The lit display box at waist height gives the screen a purpose from both sides.",
+      "specs": [
+        {
+          "label": "Finish",
+          "value": "Walnut veneer, matt PU"
+        },
+        {
+          "label": "Slats",
+          "value": "45 × 50 mm at 175 mm centres"
+        },
+        {
+          "label": "Lighting",
+          "value": "2700 K concealed LED"
+        }
+      ]
+    },
+    {
+      "id": "dining-table",
+      "room": "dining",
+      "title": "Dining Table",
+      "category": "Furniture",
+      "position": [
+        4.86,
+        0.95,
+        7.05
+      ],
+      "bounds": [
+        [
+          4,
+          0,
+          6.75
+        ],
+        [
+          5.75,
+          1.15,
+          8.75
+        ]
+      ],
+      "description": "A six-seater with a honed marble top on two walnut slab legs, kept narrow so the walk from the entrance stays clear.",
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1960 × 960 × 765 mm"
+        },
+        {
+          "label": "Top",
+          "value": "20 mm marble"
+        },
+        {
+          "label": "Seats",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "id": "pendant",
+      "room": "dining",
+      "title": "Linear Pendant",
+      "category": "Lighting",
+      "position": [
+        4.86,
+        1.78,
+        7.75
+      ],
+      "bounds": [
+        [
+          4.7,
+          1.65,
+          7
+        ],
+        [
+          5.02,
+          2,
+          8.5
+        ]
+      ],
+      "description": "Four opal globes on a slim brass rail, hung low enough to light the table and not the room.",
+      "specs": [
+        {
+          "label": "Finish",
+          "value": "Brushed brass, opal glass"
+        },
+        {
+          "label": "Colour",
+          "value": "2700 K, dimmable"
+        }
+      ]
+    },
+    {
+      "id": "living-wall",
+      "room": "living",
+      "title": "Wall Paint",
+      "category": "Finish",
+      "position": [
+        0.04,
+        1.75,
+        3.55
+      ],
+      "description": "Preview wall colours in this light. Compare them in Day and Evening before deciding.",
+      "specs": [
+        {
+          "label": "Finish",
+          "value": "Low-VOC matt emulsion"
+        }
+      ],
+      "finishes": {
+        "materials": [
+          "paint_living",
+          "paint_dining"
+        ],
+        "options": [
+          {
+            "label": "Warm ivory",
+            "color": "#f3eadb"
+          },
+          {
+            "label": "Limewash sand",
+            "color": "#dccbb0"
+          },
+          {
+            "label": "Soft sage",
+            "color": "#c3c9b3"
+          },
+          {
+            "label": "Clay blush",
+            "color": "#dcb9a2"
+          },
+          {
+            "label": "Mist grey",
+            "color": "#d3d5d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tv-wall",
+      "room": "living",
+      "title": "Media Wall",
+      "category": "Joinery",
+      "position": [
+        7.02,
+        2.05,
+        2.05
+      ],
+      "bounds": [
+        [
+          6.7,
+          0,
+          0.05
+        ],
+        [
+          7.14,
+          2.6,
+          3.85
+        ]
+      ],
+      "description": "Full-height walnut panelling with fine shadow gaps, a fluted band above the screen and two floating consoles that keep the floor visible.",
+      "specs": [
+        {
+          "label": "Panels",
+          "value": "315 mm bays, 4 mm shadow gap"
+        },
+        {
+          "label": "Console",
+          "value": "2250 × 390 mm, floating"
+        },
+        {
+          "label": "Lighting",
+          "value": "Concealed 2700 K LED"
+        }
+      ]
+    },
+    {
+      "id": "sofa",
+      "room": "living",
+      "title": "Chaise Sofa",
+      "category": "Furniture",
+      "position": [
+        3.2,
+        0.75,
+        2.55
+      ],
+      "bounds": [
+        [
+          2.45,
+          0,
+          1
+        ],
+        [
+          4.05,
+          0.85,
+          3.75
+        ]
+      ],
+      "description": "A low, deep three-seater with a chaise, set to face the media wall with the balcony light from one side.",
+      "specs": [
+        {
+          "label": "Size",
+          "value": "2700 × 920 mm, chaise 1520 mm"
+        },
+        {
+          "label": "Legs",
+          "value": "Turned walnut"
+        }
+      ],
+      "finishes": {
+        "materials": [
+          "sofa_fabric"
+        ],
+        "options": [
+          {
+            "label": "Stone weave",
+            "color": "#a79f94"
+          },
+          {
+            "label": "Oat linen",
+            "color": "#d8cab4"
+          },
+          {
+            "label": "Olive",
+            "color": "#7d7f5f"
+          },
+          {
+            "label": "Terracotta",
+            "color": "#b0694a"
+          },
+          {
+            "label": "Slate blue",
+            "color": "#667584"
+          }
+        ]
+      }
+    },
+    {
+      "id": "floor",
+      "room": "living",
+      "title": "Vitrified Floor",
+      "category": "Material",
+      "position": [
+        5.95,
+        0.04,
+        2.7
+      ],
+      "description": "Large polished tiles with a soft stone vein. The light surface carries daylight from the balcony deep into the plan.",
+      "specs": [
+        {
+          "label": "Format",
+          "value": "800 × 800 mm"
+        },
+        {
+          "label": "Finish",
+          "value": "Polished"
+        },
+        {
+          "label": "Joint",
+          "value": "2 mm, colour-matched"
+        }
+      ]
+    },
+    {
+      "id": "kitchen-cabinets",
+      "room": "kitchen",
+      "title": "Kitchen Cabinets",
+      "category": "Finish",
+      "position": [
+        1.55,
+        0.62,
+        8.8
+      ],
+      "bounds": [
+        [
+          0,
+          0.1,
+          5.52
+        ],
+        [
+          3.54,
+          0.84,
+          9.4
+        ]
+      ],
+      "description": "Handle-less base drawers with a continuous finger channel, under a white quartz top.",
+      "specs": [
+        {
+          "label": "Carcass",
+          "value": "BWP ply"
+        },
+        {
+          "label": "Shutters",
+          "value": "Wood-grain laminate"
+        },
+        {
+          "label": "Counter height",
+          "value": "880 mm"
+        }
+      ],
+      "finishes": {
+        "materials": [
+          "kitchen_base"
+        ],
+        "options": [
+          {
+            "label": "Smoked oak",
+            "color": "#8d8379"
+          },
+          {
+            "label": "Walnut",
+            "color": "#a87a55"
+          },
+          {
+            "label": "Natural oak",
+            "color": "#dcbd95"
+          },
+          {
+            "label": "Charcoal",
+            "color": "#55524f"
+          },
+          {
+            "label": "Forest green",
+            "color": "#5f6f5c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "backsplash",
+      "room": "kitchen",
+      "title": "Glass Backsplash",
+      "category": "Finish",
+      "position": [
+        3.5,
+        1.25,
+        8.55
+      ],
+      "bounds": [
+        [
+          3.4,
+          0.9,
+          6.9
+        ],
+        [
+          3.54,
+          1.45,
+          9.4
+        ]
+      ],
+      "description": "Back-painted glass in one piece per wall, so there are no joints to clean behind the hob.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "8 mm toughened glass"
+        }
+      ],
+      "finishes": {
+        "materials": [
+          "backsplash"
+        ],
+        "options": [
+          {
+            "label": "Ink blue",
+            "color": "#40566a"
+          },
+          {
+            "label": "Bottle green",
+            "color": "#2f4438"
+          },
+          {
+            "label": "Mocha",
+            "color": "#5a463a"
+          },
+          {
+            "label": "Pearl",
+            "color": "#ddd6c9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pooja-arch",
+      "room": "pooja",
+      "title": "Carved Arch",
+      "category": "Feature",
+      "position": [
+        13.2,
+        1.85,
+        5.3
+      ],
+      "bounds": [
+        [
+          12.85,
+          0.75,
+          4.7
+        ],
+        [
+          13.4,
+          2.5,
+          5.9
+        ]
+      ],
+      "description": "A multifoil arch in a carved floral lattice, lit from within, with a brass bell on the centre line of the hallway.",
+      "specs": [
+        {
+          "label": "Panel",
+          "value": "CNC-carved marble"
+        },
+        {
+          "label": "Metalwork",
+          "value": "Solid brass"
+        }
+      ]
+    },
+    {
+      "id": "wardrobe",
+      "room": "master",
+      "title": "Wardrobe",
+      "category": "Finish",
+      "position": [
+        9,
+        1.5,
+        0.68
+      ],
+      "bounds": [
+        [
+          7.3,
+          0,
+          0
+        ],
+        [
+          10.55,
+          2.6,
+          0.66
+        ]
+      ],
+      "description": "Four floor-to-ceiling gloss shutters in a walnut frame. The surface reflects the window and makes the room feel wider.",
+      "specs": [
+        {
+          "label": "Size",
+          "value": "3250 × 2600 × 630 mm"
+        },
+        {
+          "label": "Opening",
+          "value": "Profile handle"
+        }
+      ],
+      "finishes": {
+        "materials": [
+          "lacquer_taupe"
+        ],
+        "options": [
+          {
+            "label": "Taupe gloss",
+            "color": "#a59382"
+          },
+          {
+            "label": "Ivory gloss",
+            "color": "#e8dfd0"
+          },
+          {
+            "label": "Sage gloss",
+            "color": "#98a08c"
+          },
+          {
+            "label": "Espresso gloss",
+            "color": "#4a3a30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bed",
+      "room": "master",
+      "title": "Upholstered Bed",
+      "category": "Furniture",
+      "position": [
+        8.6,
+        0.75,
+        2.6
+      ],
+      "bounds": [
+        [
+          7.3,
+          0,
+          1.6
+        ],
+        [
+          9.5,
+          0.95,
+          3.6
+        ]
+      ],
+      "description": "A king-size bed against full-height upholstered panels, edged with a soft vertical light line.",
+      "specs": [
+        {
+          "label": "Mattress",
+          "value": "1830 × 1980 mm"
+        },
+        {
+          "label": "Panels",
+          "value": "Leatherette over ply"
+        }
+      ],
+      "finishes": {
+        "materials": [
+          "leatherette"
+        ],
+        "options": [
+          {
+            "label": "Taupe",
+            "color": "#a89684"
+          },
+          {
+            "label": "Sand",
+            "color": "#d2c1a8"
+          },
+          {
+            "label": "Moss",
+            "color": "#7c7f66"
+          },
+          {
+            "label": "Cocoa",
+            "color": "#6b5243"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oak-floor",
+      "room": "master",
+      "title": "Oak Floor",
+      "category": "Material",
+      "position": [
+        11.6,
+        0.04,
+        2.6
+      ],
+      "description": "Warm oak planks in the bedrooms, for a softer step than the tiled living spaces.",
+      "specs": [
+        {
+          "label": "Plank",
+          "value": "180 × 1100 mm"
+        },
+        {
+          "label": "Finish",
+          "value": "Brushed, matt"
+        }
+      ]
+    },
+    {
+      "id": "wallpaper",
+      "room": "bedroom2",
+      "title": "Frond Wallpaper",
+      "category": "Finish",
+      "position": [
+        13.35,
+        1.75,
+        7.95
+      ],
+      "description": "A quiet palm-frond print in cream and gold behind the bed. The other walls stay plain.",
+      "specs": [
+        {
+          "label": "Type",
+          "value": "Non-woven, wipeable"
+        }
+      ],
+      "finishes": {
+        "materials": [
+          "wallpaper"
+        ],
+        "options": [
+          {
+            "label": "Cream",
+            "color": "#ffffff"
+          },
+          {
+            "label": "Pistachio",
+            "color": "#d5e0c4"
+          },
+          {
+            "label": "Blush",
+            "color": "#f3d3c2"
+          },
+          {
+            "label": "Powder blue",
+            "color": "#c9dbe6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vanity",
+      "room": "bathroom",
+      "title": "Floating Vanity",
+      "category": "Joinery",
+      "position": [
+        7.75,
+        0.9,
+        7.15
+      ],
+      "bounds": [
+        [
+          7.26,
+          0.4,
+          6.9
+        ],
+        [
+          7.76,
+          2.15,
+          8.1
+        ]
+      ],
+      "description": "A walnut vanity with a stone top and vessel basin, with the mirror lit from above.",
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1200 × 460 mm"
+        },
+        {
+          "label": "Fittings",
+          "value": "Brushed brass"
+        }
+      ]
+    },
+    {
+      "id": "balcony-deck",
+      "room": "balcony",
+      "title": "Morning Corner",
+      "category": "Feature",
+      "position": [
+        2.85,
+        0.65,
+        -1.5
+      ],
+      "bounds": [
+        [
+          1.7,
+          0,
+          -1.95
+        ],
+        [
+          3.95,
+          0.9,
+          -0.75
+        ]
+      ],
+      "description": "Two lounge chairs under an open walnut pergola, with a clear glass railing so the view stays open when seated.",
+      "specs": [
+        {
+          "label": "Depth",
+          "value": "1.8 m"
+        },
+        {
+          "label": "Railing",
+          "value": "Toughened glass, 1.1 m"
+        }
+      ]
+    }
+  ],
+  "animations": [
+    {
+      "node": "fan_living",
+      "type": "spin",
+      "speed": 2.6
+    },
+    {
+      "node": "fan_master",
+      "type": "spin",
+      "speed": 2.2
+    }
+  ],
+  "floorplan": {
+    "walls": [
+      [
+        -0.2,
+        -0.2,
+        2.2,
+        -0.1
+      ],
+      [
+        -0.2,
+        -0.1,
+        2.2,
+        0
+      ],
+      [
+        5.6,
+        -0.2,
+        7.2,
+        -0.1
+      ],
+      [
+        5.6,
+        -0.1,
+        7.2,
+        0
+      ],
+      [
+        7.2,
+        -0.2,
+        11,
+        -0.1
+      ],
+      [
+        7.2,
+        -0.1,
+        11,
+        0
+      ],
+      [
+        12.9,
+        -0.2,
+        13.6,
+        -0.1
+      ],
+      [
+        12.9,
+        -0.1,
+        13.6,
+        0
+      ],
+      [
+        -0.2,
+        9.4,
+        0.9,
+        9.5
+      ],
+      [
+        -0.2,
+        9.5,
+        0.9,
+        9.6
+      ],
+      [
+        2.1,
+        9.4,
+        3.6,
+        9.5
+      ],
+      [
+        2.1,
+        9.5,
+        3.6,
+        9.6
+      ],
+      [
+        3.6,
+        9.4,
+        5.9,
+        9.5
+      ],
+      [
+        3.6,
+        9.5,
+        5.9,
+        9.6
+      ],
+      [
+        6.9,
+        9.4,
+        7.2,
+        9.5
+      ],
+      [
+        6.9,
+        9.5,
+        7.2,
+        9.6
+      ],
+      [
+        7.2,
+        9.4,
+        7.9,
+        9.5
+      ],
+      [
+        7.2,
+        9.5,
+        7.9,
+        9.6
+      ],
+      [
+        8.9,
+        9.4,
+        9.6,
+        9.5
+      ],
+      [
+        8.9,
+        9.5,
+        9.6,
+        9.6
+      ],
+      [
+        9.6,
+        9.4,
+        10.6,
+        9.5
+      ],
+      [
+        9.6,
+        9.5,
+        10.6,
+        9.6
+      ],
+      [
+        12.2,
+        9.4,
+        13.6,
+        9.5
+      ],
+      [
+        12.2,
+        9.5,
+        13.6,
+        9.6
+      ],
+      [
+        -0.2,
+        0,
+        -0.1,
+        1
+      ],
+      [
+        -0.1,
+        0,
+        0,
+        1
+      ],
+      [
+        -0.2,
+        2.9,
+        -0.1,
+        4.6
+      ],
+      [
+        -0.1,
+        2.9,
+        0,
+        4.6
+      ],
+      [
+        -0.2,
+        4.6,
+        -0.1,
+        9.4
+      ],
+      [
+        -0.1,
+        4.6,
+        0,
+        9.4
+      ],
+      [
+        13.4,
+        0,
+        13.5,
+        4.6
+      ],
+      [
+        13.5,
+        0,
+        13.6,
+        4.6
+      ],
+      [
+        13.4,
+        4.6,
+        13.5,
+        6
+      ],
+      [
+        13.5,
+        4.6,
+        13.6,
+        6
+      ],
+      [
+        13.4,
+        6,
+        13.5,
+        9.4
+      ],
+      [
+        13.5,
+        6,
+        13.6,
+        9.4
+      ],
+      [
+        0,
+        4.54,
+        3.6,
+        4.6
+      ],
+      [
+        0,
+        4.6,
+        3.6,
+        4.66
+      ],
+      [
+        7.2,
+        4.54,
+        10.6,
+        4.6
+      ],
+      [
+        7.2,
+        4.6,
+        10.6,
+        4.66
+      ],
+      [
+        11.5,
+        4.54,
+        11.8,
+        4.6
+      ],
+      [
+        11.5,
+        4.6,
+        11.8,
+        4.66
+      ],
+      [
+        11.8,
+        4.54,
+        13.4,
+        4.6
+      ],
+      [
+        11.8,
+        4.6,
+        13.4,
+        4.66
+      ],
+      [
+        7.2,
+        5.94,
+        8,
+        6
+      ],
+      [
+        7.2,
+        6,
+        8,
+        6.06
+      ],
+      [
+        8.8,
+        5.94,
+        9.6,
+        6
+      ],
+      [
+        8.8,
+        6,
+        9.6,
+        6.06
+      ],
+      [
+        9.6,
+        5.94,
+        9.9,
+        6
+      ],
+      [
+        9.6,
+        6,
+        9.9,
+        6.06
+      ],
+      [
+        10.8,
+        5.94,
+        11.8,
+        6
+      ],
+      [
+        10.8,
+        6,
+        11.8,
+        6.06
+      ],
+      [
+        11.8,
+        5.94,
+        13.4,
+        6
+      ],
+      [
+        11.8,
+        6,
+        13.4,
+        6.06
+      ],
+      [
+        3.54,
+        4.6,
+        3.6,
+        5.2
+      ],
+      [
+        3.6,
+        4.6,
+        3.66,
+        5.2
+      ],
+      [
+        3.54,
+        6.6,
+        3.6,
+        9.4
+      ],
+      [
+        3.6,
+        6.6,
+        3.66,
+        9.4
+      ],
+      [
+        7.14,
+        0,
+        7.2,
+        4.6
+      ],
+      [
+        7.2,
+        0,
+        7.26,
+        4.6
+      ],
+      [
+        7.14,
+        6,
+        7.2,
+        9.4
+      ],
+      [
+        7.2,
+        6,
+        7.26,
+        9.4
+      ],
+      [
+        9.54,
+        6,
+        9.6,
+        9.4
+      ],
+      [
+        9.6,
+        6,
+        9.66,
+        9.4
+      ],
+      [
+        4.9,
+        9.6,
+        5,
+        11.9
+      ],
+      [
+        7.8,
+        9.6,
+        7.9,
+        11.9
+      ]
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/projects/Aparna serene park Interior/Day View Living room.jpg",
+      "alt": "Living room with a walnut slatted screen and lit shelving"
+    },
+    {
+      "src": "/projects/Aparna serene park Interior/Family area.jpg",
+      "alt": "Family lounge with a marble television wall"
+    },
+    {
+      "src": "/projects/Aparna serene park Interior/Kitchen Complete.jpg",
+      "alt": "U-shaped modular kitchen with wood-grain drawers"
+    },
+    {
+      "src": "/projects/Aparna serene park Interior/Puja.jpg",
+      "alt": "Pooja room with a carved marble arch"
+    },
+    {
+      "src": "/projects/Aparna serene park Interior/Night View Living Room.jpg",
+      "alt": "Living room in the evening"
+    }
+  ]
+}

@@ -348,16 +348,16 @@ export const exampleProjects: Project[] = [
         alt: 'Family lounge with a marble television wall, timber slats, and dining beyond',
       },
       {
-        src: synergy('3 Study Room.jpg'),
-        category: 'Study',
-        aspect: 'landscape',
-        alt: 'Study room with built-in timber work surface and shelving',
-      },
-      {
         src: synergyKitchen,
         category: 'Kitchen',
         aspect: 'portrait',
         alt: 'Handle-less kitchen in champagne laminate with under-cabinet and toe-kick lighting',
+      },
+      {
+        src: synergy('3 Study Room.jpg'),
+        category: 'Study',
+        aspect: 'landscape',
+        alt: 'Study room with built-in timber work surface and shelving',
       },
       {
         src: synergy('5 Puja.jpg'),

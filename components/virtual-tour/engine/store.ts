@@ -1,16 +1,28 @@
 import { create } from 'zustand'
 
-export type Quality = 'low' | 'medium' | 'high'
+export type Quality = 'low' | 'medium' | 'high' | 'ultra'
+export type Lamp = 'warm' | 'neutral' | 'cool'
 export type Phase = 'loading' | 'ready' | 'arriving' | 'exploring' | 'error'
 export type Panel = 'rooms' | 'settings' | 'help' | null
 
+/** `supersample` is the lowest pixel ratio used, so ordinary monitors get smoother edges on Ultra. */
 export const QUALITY: Record<
   Quality,
-  { dpr: number; shadow: number; probe: number; detail: number; anisotropy: number }
+  { dpr: number; shadow: number; probe: number; detail: number; anisotropy: number; maps: 'low' | 'medium' | 'high'; supersample: number }
 > = {
-  low: { dpr: 1, shadow: 1024, probe: 64, detail: 5.5, anisotropy: 2 },
-  medium: { dpr: 1.5, shadow: 2048, probe: 128, detail: 10, anisotropy: 4 },
-  high: { dpr: 2, shadow: 4096, probe: 256, detail: 40, anisotropy: 8 },
+  low: { dpr: 1, shadow: 1024, probe: 64, detail: 5.5, anisotropy: 2, maps: 'low', supersample: 1 },
+  medium: { dpr: 1.5, shadow: 2048, probe: 128, detail: 10, anisotropy: 4, maps: 'medium', supersample: 1 },
+  high: { dpr: 2, shadow: 4096, probe: 256, detail: 40, anisotropy: 8, maps: 'high', supersample: 1 },
+  ultra: { dpr: 2, shadow: 6144, probe: 512, detail: 40, anisotropy: 16, maps: 'high', supersample: 1.5 },
+}
+
+export const pixelRatio = (q: Quality) => Math.min(Math.max(window.devicePixelRatio, QUALITY[q].supersample), QUALITY[q].dpr)
+
+/** Lamp colour relative to the baked 3000 K light. */
+export const LAMPS: Record<Lamp, { label: string; tint: [number, number, number] }> = {
+  warm: { label: 'Warm', tint: [1, 1, 1] },
+  neutral: { label: 'Neutral', tint: [0.93, 1.01, 1.24] },
+  cool: { label: 'Cool', tint: [0.87, 1.02, 1.5] },
 }
 
 /** Values that change every frame live here, outside React. */
@@ -32,11 +44,17 @@ export const live = {
   markers: new Map<string, HTMLElement>(),
   /** Hotspot at a screen position (-1..1), set while a scene is mounted. */
   pick: null as ((x: number, y: number) => string | null) | null,
+  /** Room name elements in the overview, positioned by the render loop. */
+  labels: new Map<string, HTMLElement>(),
+  /** Zoom steps since the last frame in the overview; positive moves away. */
+  zoom: 0,
+  /** Hurry the entrance along. */
+  skip: false,
 }
 
 export function resetLive() {
   live.keys.clear()
-  live.stick.x = live.stick.y = live.turn.x = live.turn.y = live.look.x = live.look.y = 0
+  live.stick.x = live.stick.y = live.turn.x = live.turn.y = live.look.x = live.look.y = live.zoom = 0
   live.aim = null
   live.hinted = false
 }
@@ -47,6 +65,8 @@ type TourState = {
   stage: string
   error: string | null
   mode: string
+  view: 'walk' | 'overview'
+  lamp: Lamp
   switchingMode: boolean
   quality: Quality
   autoQuality: boolean
@@ -98,7 +118,7 @@ function loadPrefs() {
   }
 }
 
-const session = {
+const session: Partial<TourState> & Pick<TourState, 'phase' | 'progress' | 'stage' | 'error' | 'view' | 'lamp' | 'switchingMode' | 'room' | 'panel' | 'hotspots' | 'hotspot' | 'roomInfo' | 'locked' | 'fading' | 'teleport' | 'finishes'> = {
   phase: 'loading' as Phase,
   progress: 0,
   stage: 'Preparing',
@@ -112,6 +132,8 @@ const session = {
   locked: false,
   fading: false,
   teleport: null,
+  view: 'walk' as const,
+  lamp: 'warm' as Lamp,
   finishes: {},
 }
 
@@ -126,7 +148,7 @@ export const useTour = create<TourState>((set, get) => ({
   touch: false,
   set: (patch) => set(patch),
   goTo: (room) => {
-    set((s) => ({ teleport: { room, n: (s.teleport?.n ?? 0) + 1 }, panel: null, hotspot: null, roomInfo: false }))
+    set((s) => ({ teleport: { room, n: (s.teleport?.n ?? 0) + 1 }, view: 'walk', panel: null, hotspot: null, roomInfo: false }))
   },
   setFinish: (hotspot, f) => set((s) => ({ finishes: { ...s.finishes, [hotspot]: f } })),
   savePrefs: (patch) => {

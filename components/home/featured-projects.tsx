@@ -21,12 +21,13 @@ function ProjectCard({ project }: { project: Project }) {
       href={`/projects/${project.slug}`}
       className="group block outline-none focus-visible:ring-1 focus-visible:ring-bronze focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
     >
-      <RevealImage className="relative aspect-[16/10] overflow-hidden bg-sand md:aspect-[4/3]">
+      <RevealImage className="relative aspect-[3/2] overflow-hidden bg-sand">
         <Image
           src={project.image || '/placeholder.svg'}
           alt={project.title}
           fill
-          className="object-contain"
+          className="object-cover"
+          style={{ objectPosition: project.imagePosition }}
           sizes="(min-width: 768px) 50vw, 100vw"
         />
         <div className="pointer-events-none absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/20" />
@@ -66,7 +67,8 @@ function FeaturedProject({ project }: { project: Project }) {
             alt={project.title}
             fill
             priority
-            className="object-contain"
+            className="object-cover"
+          style={{ objectPosition: project.imagePosition }}
             sizes="(min-width: 1024px) 65vw, 100vw"
           />
           <div className="pointer-events-none absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/25" />

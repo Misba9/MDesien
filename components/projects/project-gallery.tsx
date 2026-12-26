@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { justifiedRows } from '@/lib/justified-rows'
 import type { NormalizedGalleryImage } from '@/lib/projects'
 
 /** One continuous stream so the next room fills any open column. */
@@ -40,11 +41,7 @@ export function ProjectGallery({
   const reduceMotion = useReducedMotion()
   const labelId = useId()
   const items = withCategoryLabels(images)
-  // Full-bleed first image only when the rest still pack into even columns
-  const leadFirst =
-    images.length > 2 &&
-    images[0]?.aspect === 'landscape' &&
-    (images.length - 1) % 2 === 0
+  const rows = justifiedRows(images)
 
   const go = (direction: -1 | 1) => {
     setActive((current) => {
@@ -91,46 +88,41 @@ export function ProjectGallery({
             {heading}
           </h2>
         )}
-        <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-2 sm:gap-6">
-          {items.map(({ image, showCategory }, index) => {
-            const landscape = image.aspect === 'landscape'
-            const lead = index === 0 && leadFirst
-            return (
-              <div
-                key={image.src}
-                className={lead ? 'sm:col-span-2' : undefined}
-              >
-                {!heading && showCategory && image.category && (
-                  <h2 className="mb-3 font-serif text-2xl font-light text-espresso md:mb-4 md:text-3xl">
-                    {image.category}
-                  </h2>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setActive(index)}
-                  aria-label={`Open gallery: ${image.alt}`}
-                  data-cursor="hover"
-                  className="group relative block w-full overflow-hidden outline-none focus-visible:ring-1 focus-visible:ring-bronze focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+        {/* One column on phones; from sm up, rows of equal height that fill the width. */}
+        <div className="flex flex-col gap-6">
+          {rows.map((row) => (
+            <div key={row[0].item.src} className="flex flex-col gap-6 sm:flex-row sm:items-end">
+              {row.map(({ item: image, index, ratio }) => (
+                <div
+                  key={image.src}
+                  className="min-w-0 sm:flex-[var(--ratio)_1_0%]"
+                  style={{ '--ratio': ratio } as CSSProperties}
                 >
-                  <div className="relative overflow-hidden">
+                  {!heading && items[index].showCategory && image.category && (
+                    <h2 className="mb-3 font-serif text-2xl font-light leading-tight text-espresso md:mb-4 md:text-3xl">
+                      {image.category}
+                    </h2>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setActive(index)}
+                    aria-label={`Open gallery: ${image.alt}`}
+                    data-cursor="hover"
+                    className="group relative block aspect-[var(--ratio)] w-full overflow-hidden bg-sand outline-none focus-visible:ring-1 focus-visible:ring-bronze focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+                  >
                     <Image
                       src={image.src || '/placeholder.svg'}
                       alt={image.alt}
-                      width={1200}
-                      height={900}
-                      className="h-auto w-full object-cover"
-                      sizes={
-                        lead
-                          ? '(min-width: 640px) 90vw, 100vw'
-                          : '(min-width: 640px) 45vw, 100vw'
-                      }
+                      fill
+                      className="object-cover"
+                      sizes={row.length === 1 ? '(min-width: 640px) 90vw, 100vw' : '(min-width: 640px) 45vw, 100vw'}
                     />
                     <div className="pointer-events-none absolute inset-0 bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/10" />
-                  </div>
-                </button>
-              </div>
-            )
-          })}
+                  </button>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 

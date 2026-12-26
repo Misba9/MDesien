@@ -101,16 +101,42 @@ Yaw is in degrees: 0 looks towards −Z, positive turns left. Positions are `[x,
 | `rooms[].bounds` | `[minX, minZ, maxX, maxZ]`. Drives the plan, room names and dimensions |
 | `rooms[].spawn` | Where the room menu and minimap place the visitor |
 | `player.start`, `player.arrival` | First view, and the optional walk in through the front door |
-| `player.eyeHeight`, `player.speed` | 1.6 m and about 1.9 m/s suit a home |
+| `player.eyeHeight`, `player.speed` | 1.6 m and about 1.55 m/s suit a home. Shift walks faster |
 | `lighting.modes` | One entry per time of day. With two or more, a switch appears |
+| `lightmapHigh`, `lightmapLow`, `backdropLow` | Optional larger and smaller files per quality level (see below) |
+| `roomExposure` | Optional brightness per room id. The view adapts to it while walking, as eyes do |
+| `lamps` | `true` for modes lit by lamps. Visitors can then change the lamp colour in Settings |
 | `hotspots[]` | Marker, text and specifications. `finishes` recolours the named materials |
 | `model.bytes` | File size, for an accurate progress bar |
 | `gallery` | Images for visitors whose browser cannot show 3D |
 
+## Quality levels
+
+| Level | Pixel ratio | Lightmap | Sun shadow | Reflections |
+| --- | --- | --- | --- | --- |
+| Low | up to 1 | `lightmapLow` | 1024 | 64 |
+| Medium | up to 1.5 | `lightmap` | 2048 | 128 |
+| High | up to 2 | `lightmapHigh` | 4096 | 256 |
+| Ultra | 1.5 to 2 | `lightmapHigh` | 6144 | 512 |
+
+Auto picks Low, Medium or High from the device. If frames become slow it first lowers the resolution, then moves down a level. It never picks Ultra. The values are in `components/virtual-tour/engine/store.ts`.
+
+## Overview
+
+The overview cuts the building open 2.3 m above the floor. It needs no setup: any model works. `floorplan.walls` gives the walls solid tops.
+
 ## Rebuild the concept apartment
+
+Once, download the source materials (CC0, from Poly Haven, about 270 MB, kept out of git):
+
+```bash
+node tools/virtual-tour/demo-apartment/fetch-assets.mjs
+```
+
+Then:
 
 ```bash
 npm run tour:demo
 ```
 
-This rewrites the files in `public/walkthroughs/luxury-apartment/` and takes several minutes. Add `-- --draft` for a quick low-quality version.
+This rewrites the files in `public/walkthroughs/luxury-apartment/` and takes roughly half an hour, most of it the light bake. Add `-- --draft` for a quick low-quality version.

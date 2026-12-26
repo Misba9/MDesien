@@ -6,10 +6,12 @@ import { MathUtils, Vector3, type PerspectiveCamera } from 'three'
 import { roomAt, spawnY, type TourConfig } from '@/lib/virtual-tour/types'
 import { Player } from '../engine/player'
 import { Property } from '../engine/property'
-import { live, QUALITY, useTour, type Quality } from '../engine/store'
+import { live, pixelRatio, QUALITY, useTour, type Quality } from '../engine/store'
 
 const RAD = Math.PI / 180
 const REACH = 4.6
+/** Height at which the overview cuts the building open. */
+const SECTION = 2.3
 const dir = new Vector3()
 const tmp = new Vector3()
 
@@ -26,7 +28,8 @@ export function TourScene({ config }: { config: TourConfig }) {
   const [property, setProperty] = useState<Property | null>(null)
   const player = useRef<Player | null>(null)
   const applied = useRef<{ mode: string; quality: Quality } | null>(null)
-  const t = useRef({ arrive: 0, detail: 0, aim: 0, bob: 0, frames: 0, ms: 0, scale: 1, view: { yaw: 0, pitch: 0 } })
+  const t = useRef({ arrive: 0, detail: 0, aim: 0, bob: 0, frames: 0, ms: 0, scale: 1, slow: 0, y: 0, view: { yaw: 0, pitch: 0 } })
+  const orbit = useRef({ yaw: 0.5, pitch: 0.95, zoom: 1, time: 0 })
 
   /* ---------------- load once, release everything on exit ---------------- */
   useEffect(() => {
@@ -48,6 +51,8 @@ export function TourScene({ config }: { config: TourConfig }) {
         await gl.compileAsync(scene, camera).catch(() => undefined)
         if (abort.signal.aborted) return
         applied.current = { mode, quality }
+        p.adapt(roomAt(config.rooms, ...from.position)?.id ?? null)
+        t.current.y = from.position[1]
         setProperty(p)
         set({ phase: 'ready' })
       })
@@ -77,7 +82,7 @@ export function TourScene({ config }: { config: TourConfig }) {
   const mode = useTour((s) => s.mode)
   useEffect(() => {
     t.current.scale = 1
-    setDpr(Math.min(window.devicePixelRatio, QUALITY[quality].dpr))
+    setDpr(pixelRatio(quality))
   }, [quality, setDpr])
 
   useEffect(() => {
@@ -98,6 +103,36 @@ export function TourScene({ config }: { config: TourConfig }) {
     }, 260)
     return () => { clearTimeout(timer); abort.abort(); set({ switchingMode: false }) }
   }, [property, mode, quality])
+
+  const lamp = useTour((s) => s.lamp)
+  useEffect(() => { property?.setLamp(lamp) }, [property, lamp])
+
+  /* ---------------- overview: cut the building open behind a short fade ---------------- */
+  const view = useTour((s) => s.view)
+  const shown = useRef<'walk' | 'overview'>('walk')
+  useEffect(() => {
+    if (!property || shown.current === view) return
+    const { set } = useTour.getState()
+    let alive = true
+    set({ fading: true })
+    const timer = setTimeout(async () => {
+      shown.current = view
+      property.setSection(view === 'overview' ? SECTION : null)
+      // Seen from afar, a distant near plane keeps thin edges free of flicker.
+      camera.near = view === 'overview' ? 1 : 0.04
+      camera.updateProjectionMatrix()
+      live.look.x = live.look.y = live.zoom = 0
+      if (view === 'overview') {
+        // Tall screens look along the longer side of the home, so it fills the height.
+        orbit.current = { yaw: camera.aspect < 1 ? 1.35 : 0.5, pitch: 0.95, zoom: 1, time: 0 }
+        property.adapt(null)
+      } else property.adapt(useTour.getState().room)
+      // Both variants of every shader stay cached, so only the first switch has to wait.
+      await gl.compileAsync(scene, camera).catch(() => undefined)
+      if (alive) set({ fading: false })
+    }, 240)
+    return () => { alive = false; clearTimeout(timer) }
+  }, [property, view, gl, scene, camera])
 
   /* ---------------- finishes ---------------- */
   const finishes = useTour((s) => s.finishes)
@@ -122,19 +157,22 @@ export function TourScene({ config }: { config: TourConfig }) {
         const [x, z] = p.findClear(...([room.spawn.position[0], y, room.spawn.position[1]] as const))
         p.place(x, y, z, room.spawn.yaw * RAD, -3 * RAD)
         t.current.view = { yaw: p.yaw, pitch: p.pitch }
+        t.current.y = y
+        property?.adapt(room.id)
         live.look.x = live.look.y = 0
       }
-      set({ fading: false, phase: 'exploring' })
-    }, 240)
+      // Coming from the overview, its own fade ends once the ceiling is back.
+      if (shown.current === 'walk') set({ fading: false, phase: 'exploring' })
+    }, 230)
     return () => clearTimeout(timer)
-  }, [teleport, config])
+  }, [teleport, config, property])
 
   /* ---------------- field of view: wider on tall phone screens ---------------- */
   useEffect(() => {
     const fov = config.player.fov ?? 64
     const aspect = size.width / Math.max(1, size.height)
     camera.fov = aspect < 1 ? Math.min(82, fov + (1 - aspect) * 34) : fov
-    camera.near = 0.04
+    camera.near = shown.current === 'overview' ? 1 : 0.04
     camera.far = 400
     camera.updateProjectionMatrix()
   }, [camera, size, config])
@@ -146,6 +184,11 @@ export function TourScene({ config }: { config: TourConfig }) {
     const dt = Math.min(rawDt, 0.05)
     const c = t.current
 
+    if (shown.current === 'overview') {
+      overview(dt)
+      adapt(rawDt, s.quality)
+      return
+    }
     if (s.phase === 'arriving') {
       arrive(p, dt)
     } else if (s.phase === 'exploring') {
@@ -157,7 +200,7 @@ export function TourScene({ config }: { config: TourConfig }) {
         p.yaw -= live.turn.x * 1.9 * s.sensitivity * dt
         p.pitch = MathUtils.clamp(p.pitch + live.turn.y * 1.3 * s.sensitivity * dt, -1.35, 1.35)
       }
-      const blocked = s.fading || s.switchingMode
+      const blocked = s.fading || s.switchingMode || s.view === 'overview'
       const forward = (down('KeyW', 'ArrowUp') ? 1 : 0) - (down('KeyS', 'ArrowDown') ? 1 : 0) + live.stick.y
       const strafe = (down('KeyD', 'ArrowRight') ? 1 : 0) - (down('KeyA', 'ArrowLeft') ? 1 : 0) + live.stick.x
       p.update(
@@ -176,7 +219,9 @@ export function TourScene({ config }: { config: TourConfig }) {
     const walking = Math.hypot(p.velocity.x, p.velocity.z)
     c.bob += walking * dt * 5.2
     const sway = reducedMotion() ? 0 : Math.min(1, walking / 1.6)
-    camera.position.set(p.position.x, p.position.y + config.player.eyeHeight + Math.sin(c.bob) * 0.009 * sway, p.position.z)
+    // Thresholds and steps lift the camera gradually.
+    c.y += (p.position.y - c.y) * (1 - Math.exp(-14 * dt))
+    camera.position.set(p.position.x, c.y + config.player.eyeHeight + Math.sin(c.bob) * 0.007 * sway, p.position.z)
     camera.rotation.set(c.view.pitch, c.view.yaw, 0, 'YXZ')
 
     live.position.x = p.position.x
@@ -192,6 +237,7 @@ export function TourScene({ config }: { config: TourConfig }) {
     // Which room are we in? Only touches React when it changes.
     const room = roomAt(config.rooms, p.position.x, p.position.y, p.position.z)
     if (room && room.id !== s.room) s.set({ room: room.id, roomInfo: false })
+    property.adapt(room?.id ?? s.room, dt)
 
     c.detail += dt
     if (c.detail > 0.25) {
@@ -204,12 +250,48 @@ export function TourScene({ config }: { config: TourConfig }) {
     adapt(rawDt, s.quality)
   })
 
+  /** Orbit around the opened building. */
+  function overview(dt: number) {
+    const o = orbit.current
+    const s = useTour.getState()
+    o.time += dt
+    o.yaw -= live.look.x * 0.0026 * s.sensitivity + live.turn.x * 1.2 * dt
+    o.pitch = MathUtils.clamp(o.pitch + live.look.y * 0.0022 * s.sensitivity - live.turn.y * 0.8 * dt, 0.5, 1.5)
+    o.zoom = MathUtils.clamp(o.zoom * Math.exp(live.zoom), 0.45, 1.35)
+    live.look.x = live.look.y = live.zoom = 0
+    let [x0, z0, x1, z1] = [Infinity, Infinity, -Infinity, -Infinity]
+    for (const r of config.rooms) {
+      if (r.hidden) continue
+      x0 = Math.min(x0, r.bounds[0]); z0 = Math.min(z0, r.bounds[1]); x1 = Math.max(x1, r.bounds[2]); z1 = Math.max(z1, r.bounds[3])
+    }
+    const half = Math.tan((camera.fov * RAD) / 2)
+    const reach = Math.hypot(x1 - x0, z1 - z0) / 2
+    const settle = reducedMotion() ? 1 : 1 - Math.pow(1 - Math.min(1, o.time / 1.8), 3)
+    const dist = Math.max(reach / half, (reach * 0.86) / (half * camera.aspect)) * 0.92 * o.zoom * (1.35 - 0.35 * settle)
+    const yaw = o.yaw + (1 - settle) * 0.5
+    const flat = Math.cos(o.pitch) * dist
+    tmp.set((x0 + x1) / 2, 0.6, (z0 + z1) / 2)
+    camera.position.set(tmp.x + Math.sin(yaw) * flat, tmp.y + Math.sin(o.pitch) * dist, tmp.z + Math.cos(yaw) * flat)
+    camera.lookAt(tmp)
+    camera.updateMatrixWorld()
+    for (const r of config.rooms) {
+      const el = live.labels.get(r.id)
+      if (!el) continue
+      tmp.set((r.bounds[0] + r.bounds[2]) / 2, 1.2, (r.bounds[1] + r.bounds[3]) / 2).project(camera)
+      el.style.transform = `translate3d(${((tmp.x + 1) / 2) * size.width}px, ${((1 - tmp.y) / 2) * size.height}px, 0)`
+    }
+  }
+
   function arrive(p: Player, dt: number) {
     const a = config.player.arrival
     const end = config.player.start
     const c = t.current
-    c.arrive += dt
-    if (!a) { useTour.getState().set({ phase: 'exploring' }); return }
+    c.arrive += dt * (live.skip ? 5 : 1)
+    if (!a || reducedMotion()) {
+      p.place(...end.position, end.yaw * RAD, (end.pitch ?? 0) * RAD)
+      useTour.getState().set({ phase: 'exploring' })
+      return
+    }
     const door = a.door && property?.node(a.door.node)
     const walk = smooth(MathUtils.clamp((c.arrive - 1.0) / 2.6, 0, 1))
     if (door && a.door) {
@@ -280,7 +362,17 @@ export function TourScene({ config }: { config: TourConfig }) {
     const before = c.scale
     if (avg > 24) c.scale = Math.max(0.55, c.scale * 0.85)
     else if (avg < 14 && c.scale < 1) c.scale = Math.min(1, c.scale * 1.08)
-    if (c.scale !== before) setDpr(Math.min(window.devicePixelRatio, QUALITY[q].dpr) * c.scale)
+    // Resolution alone is not enough on this device: move to a lighter preset.
+    if (avg > 26 && c.scale < 0.66) c.slow++
+    else c.slow = 0
+    const order: Quality[] = ['low', 'medium', 'high', 'ultra']
+    const s = useTour.getState()
+    if (c.slow >= 2 && s.autoQuality && q !== 'low' && !s.switchingMode) {
+      c.slow = 0
+      s.set({ quality: order[order.indexOf(q) - 1] })
+      return
+    }
+    if (c.scale !== before) setDpr(pixelRatio(q) * c.scale)
   }
 
   return null

@@ -4,7 +4,7 @@ import { Canvas } from '@react-three/fiber'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ACESFilmicToneMapping, PCFShadowMap } from 'three'
+import { NeutralToneMapping, PCFShadowMap } from 'three'
 import type { TourConfig } from '@/lib/virtual-tour/types'
 import { live, resetLive, useTour } from './engine/store'
 import { Hud } from './hud/hud'
@@ -20,6 +20,7 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
   const [mounted, setMounted] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [fullscreen, setFullscreen] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const phase = useTour((s) => s.phase)
   const fading = useTour((s) => s.fading || s.switchingMode)
 
@@ -49,7 +50,8 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
   const exit = useCallback(() => {
     if (document.pointerLockElement) document.exitPointerLock()
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined)
-    onExit()
+    setLeaving(true)
+    setTimeout(onExit, 380)
   }, [onExit])
 
   useEffect(() => {
@@ -64,7 +66,9 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
       }
       if (e.repeat) return
       if (e.code === 'Escape' && (s.panel || s.hotspot)) s.set({ panel: null, hotspot: null })
+      if (s.phase === 'arriving' && ['Escape', 'Enter', 'Space'].includes(e.code)) { live.skip = true; return }
       if (s.phase !== 'exploring') return
+      if (e.code === 'KeyO') { document.exitPointerLock?.(); s.set({ view: s.view === 'walk' ? 'overview' : 'walk', panel: null, hotspot: null }); return }
       if (e.code === 'KeyM') s.set({ minimap: !s.minimap })
       if (e.code === 'KeyH') { document.exitPointerLock?.(); s.set({ panel: s.panel === 'help' ? null : 'help', hotspot: null }) }
       if (e.code === 'KeyE' && live.aim) { document.exitPointerLock?.(); s.set({ hotspot: live.aim, panel: null }) }
@@ -100,15 +104,21 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
     if (!mounted) return
     const el = stage.current
     if (!el) return
+    let pinch = 0
+    const touches = new Map<number, { x: number; y: number }>()
+    const spread = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.x - b.x, a.y - b.y) }
+    const wheel = (e: WheelEvent) => { if (useTour.getState().view === 'overview') { e.preventDefault(); live.zoom += Math.max(-60, Math.min(60, e.deltaY)) * 0.0016 } }
     let drag: { id: number; x: number; y: number; moved: number } | null = null
     const ndc = (e: PointerEvent) => {
       const b = el.getBoundingClientRect()
       return [((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2] as const
     }
     const down = (e: PointerEvent) => {
+      if (useTour.getState().phase === 'arriving') live.skip = true
       if (useTour.getState().phase !== 'exploring') return
       if (e.pointerType !== 'mouse') useTour.getState().set({ touch: true })
       if (document.pointerLockElement) return
+      if (e.pointerType !== 'mouse') { touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (touches.size === 2) pinch = spread() }
       // The newest finger always steers: a lost pointerup must never block looking around.
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 }
       try { el.setPointerCapture(e.pointerId) } catch { /* pointer already released */ }
@@ -120,6 +130,16 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
         return
       }
       ;[live.pointer.x, live.pointer.y] = ndc(e)
+      if (touches.has(e.pointerId)) {
+        touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
+        if (touches.size === 2 && useTour.getState().view === 'overview') {
+          const d = spread()
+          live.zoom += Math.log(pinch / Math.max(1, d))
+          pinch = d
+          drag = null
+          return
+        }
+      }
       live.pointer.inside = e.pointerType === 'mouse'
       if (!drag || drag.id !== e.pointerId) return
       const dx = e.clientX - drag.x
@@ -134,6 +154,7 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
     }
     const up = (e: PointerEvent) => {
       const s = useTour.getState()
+      touches.delete(e.pointerId)
       if (document.pointerLockElement === el) {
         if (live.aim) { document.exitPointerLock(); s.set({ hotspot: live.aim, panel: null }) }
         return
@@ -143,6 +164,18 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
       drag = null
       if (!tap || e.type === 'pointercancel') return
       if (s.panel || s.hotspot) { s.set({ panel: null, hotspot: null }); return }
+      if (s.view === 'overview') {
+        // Labels let gestures through on touch screens, so taps are matched here.
+        let room: string | null = null
+        let best = Infinity
+        for (const [id, label] of live.labels) {
+          const b = label.firstElementChild!.getBoundingClientRect()
+          const d = Math.hypot(e.clientX - b.x - b.width / 2, e.clientY - b.y - b.height / 2)
+          if (e.clientX > b.left - 6 && e.clientX < b.right + 6 && e.clientY > b.top - 6 && e.clientY < b.bottom + 6 && d < best) { best = d; room = id }
+        }
+        if (room) s.goTo(room)
+        return
+      }
       const hit = s.hotspots ? (live.pick?.(...ndc(e)) ?? null) : null
       if (hit) s.set({ hotspot: hit })
       else if (e.pointerType === 'mouse') requestLock()
@@ -154,6 +187,7 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
     const holdPage = (e: TouchEvent) => { if (e.cancelable) e.preventDefault() }
     el.addEventListener('touchstart', holdPage, { passive: false })
     el.addEventListener('touchmove', holdPage, { passive: false })
+    el.addEventListener('wheel', wheel, { passive: false })
     el.addEventListener('pointerdown', down)
     el.addEventListener('pointermove', move)
     el.addEventListener('pointerup', up)
@@ -163,6 +197,7 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
     return () => {
       el.removeEventListener('touchstart', holdPage)
       el.removeEventListener('touchmove', holdPage)
+      el.removeEventListener('wheel', wheel)
       el.removeEventListener('pointerdown', down)
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerup', up)
@@ -184,6 +219,7 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
   }
 
   const start = () => {
+    live.skip = false
     useTour.getState().set({ phase: config.player.arrival ? 'arriving' : 'exploring', panel: null })
     root.current?.focus()
     requestLock()
@@ -201,7 +237,7 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
             key={attempt}
             shadows={{ type: PCFShadowMap }}
             dpr={1}
-            gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: ACESFilmicToneMapping, stencil: false }}
+            gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: NeutralToneMapping, stencil: false }}
             camera={{ fov: config.player.fov ?? 64, near: 0.04, far: 400 }}
             onCreated={({ gl }) => {
               gl.domElement.addEventListener('webglcontextlost', (e) => {
@@ -216,7 +252,7 @@ export default function TourViewer({ config, onExit }: { config: TourConfig; onE
         )}
       </div>
 
-      <motion.div aria-hidden initial={false} animate={{ opacity: fading ? 1 : 0 }} transition={{ duration: 0.22 }} className="pointer-events-none absolute inset-0 bg-[#17110d]" />
+      <motion.div aria-hidden initial={false} animate={{ opacity: fading || leaving ? 1 : 0 }} transition={{ duration: 0.22 }} className={`pointer-events-none absolute inset-0 bg-[#17110d] ${leaving ? 'z-50' : ''}`} />
 
       {(phase === 'exploring' || phase === 'arriving') && (
         <Hud config={config} fullscreen={fullscreen} canFullscreen={typeof document !== 'undefined' && document.fullscreenEnabled} onFullscreen={toggleFullscreen} onExit={exit} />

@@ -47,6 +47,8 @@ export type Project = {
   area?: string
   status?: string
   image: string
+  /** Part of the cover to keep when cards crop it, as CSS object-position. */
+  imagePosition?: string
   summary: string
   description: string[]
   gallery: Array<string | ProjectGalleryImage>

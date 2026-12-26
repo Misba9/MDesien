@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { roomDimensions, type TourConfig } from '@/lib/virtual-tour/types'
-import { detectQuality, useTour, type Quality } from '../engine/store'
+import { detectQuality, LAMPS, useTour, type Lamp, type Quality } from '../engine/store'
 import { glass, IconButton, Label, Segments, Slider } from './controls'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -71,7 +71,7 @@ export function RoomsPanel({ config }: { config: TourConfig }) {
   )
 }
 
-export function SettingsPanel() {
+export function SettingsPanel({ config }: { config: TourConfig }) {
   const s = useTour()
   const value = s.autoQuality ? 'auto' : s.quality
   return (
@@ -84,10 +84,18 @@ export function SettingsPanel() {
           <Segments<Quality | 'auto'>
             label="Picture quality"
             value={value}
-            options={[{ value: 'auto', label: 'Auto' }, { value: 'low', label: 'Low' }, { value: 'medium', label: 'Medium' }, { value: 'high', label: 'High' }]}
+            options={[{ value: 'auto', label: 'Auto' }, { value: 'low', label: 'Low' }, { value: 'medium', label: 'Medium' }, { value: 'high', label: 'High' }, { value: 'ultra', label: 'Ultra' }]}
             onChange={(v) => s.savePrefs(v === 'auto' ? { quality: detectQuality(), autoQuality: true } : { quality: v, autoQuality: false })}
           />
-          <p className="mt-2.5 text-xs leading-relaxed text-ivory/60">Choose Low if movement feels uneven on this device.</p>
+          <p className="mt-2.5 text-xs leading-relaxed text-ivory/60">Auto suits this device and steps down if movement becomes uneven. Ultra needs a strong graphics card.</p>
+        </div>
+        <div>
+          <p className="mb-3 text-sm">Lamp colour</p>
+          {config.lighting.modes[s.mode]?.lamps ? (
+            <Segments<Lamp> label="Lamp colour" value={s.lamp} options={(Object.keys(LAMPS) as Lamp[]).map((v) => ({ value: v, label: LAMPS[v].label }))} onChange={(lamp) => s.set({ lamp })} />
+          ) : (
+            <p className="text-xs leading-relaxed text-ivory/60">Switch to evening light to compare lamp colours.</p>
+          )}
         </div>
         <label className="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-sm">
           Show detail markers
@@ -114,6 +122,7 @@ export function HelpPanel() {
         [<Key key="s">Shift</Key>, 'Walk faster'],
         [<Key key="e">E</Key>, 'Open details'],
         [<Key key="m">M</Key>, 'Show or hide the plan'],
+        [<Key key="o">O</Key>, 'See the home from above'],
         [<Key key="x">Esc</Key>, 'Release the mouse'],
       ]
   return (

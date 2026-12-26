@@ -1,9 +1,13 @@
 /**
- * Procedural, tileable PBR textures for the DEMO apartment.
- * Every texture is generated from noise or SVG, so there is nothing to license.
- * Grain always runs along V.
+ * PBR textures for the DEMO apartment.
+ *
+ * Wood, fabric and plaster are photographed CC0 materials from Poly Haven (see
+ * fetch-assets.mjs). Stone, art and wallpaper are generated here.
  */
+import fs from 'node:fs/promises'
+import path from 'node:path'
 import sharp from 'sharp'
+import { ASSETS } from './fetch-assets.mjs'
 
 /* ---------- periodic noise ---------- */
 function makeNoise(seed) {
@@ -71,7 +75,7 @@ function normalFrom(height, size, strength) {
 
 const enc = (buf, size, q = 86) => sharp(buf, { raw: { width: size, height: size, channels: 3 } }).webp({ quality: q }).toBuffer()
 
-async function finish(p, { normal = 0, q } = {}) {
+async function finish(p, { normal = 0, q, rough } = {}) {
   let r = 0, g = 0, b = 0
   const lin = (v) => Math.pow(v / 255, 2.2)
   for (let i = 0; i < p.rgb.length; i += 3) { r += lin(p.rgb[i]); g += lin(p.rgb[i + 1]); b += lin(p.rgb[i + 2]) }
@@ -79,8 +83,45 @@ async function finish(p, { normal = 0, q } = {}) {
   return {
     map: await enc(p.rgb, p.size, q),
     normal: normal ? await enc(normalFrom(p.height, p.size, normal), p.size, 88) : null,
+    rough: rough ? await sharp(await enc(paint(512, (u, v) => { const g = 255 * clamp(rough(u, v)); return [[0, g, 0], 0] }).rgb, 512, 80)).toBuffer() : null,
     avg: [r * k, g * k, b * k],
   }
+}
+
+/**
+ * Photographed material. `neutral` removes the colour so the material can be tinted
+ * (fabrics, paint) and evens out large blotches, which hides the tiling.
+ */
+async function scan(id, { size = 1024, neutral = false, level = 0.88, gain = [1, 1, 1], sat = 1, contrast = 1, normal = 1024, rough = 0, q = 84 } = {}) {
+  const f = (n) => path.join(ASSETS, id, `${n}.jpg`)
+  const { data } = await sharp(f('color')).resize(size, size).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const n = size * size, out = Buffer.alloc(n * 3), avg = [0, 0, 0]
+  if (neutral) {
+    const lum = Buffer.alloc(n)
+    for (let i = 0; i < n; i++) lum[i] = data[i * 3] * 0.3 + data[i * 3 + 1] * 0.59 + data[i * 3 + 2] * 0.11
+    // Tile before blurring so the correction itself still wraps.
+    const raw = { raw: { width: size, height: size, channels: 1 } }, pad = size / 4
+    const wide = await sharp(lum, raw).extend({ top: pad, bottom: pad, left: pad, right: pad, extendWith: 'repeat' }).raw().toBuffer({ resolveWithObject: true })
+    const low = await sharp(wide.data, { raw: wide.info }).blur(size / 16).extractChannel(0).raw().toBuffer({ resolveWithObject: true })
+    const W = low.info.width
+    for (let i = 0; i < n; i++) {
+      const base = low.data[(((i / size) | 0) + pad) * W + (i % size) + pad], v = 255 * clamp(level * (1 + ((lum[i] - base) / base) * contrast))
+      out[i * 3] = out[i * 3 + 1] = out[i * 3 + 2] = v
+    }
+  } else for (let i = 0; i < n; i++) {
+    const o = i * 3, l = data[o] * 0.3 + data[o + 1] * 0.59 + data[o + 2] * 0.11
+    for (let c = 0; c < 3; c++) out[o + c] = clamp((l + (data[o + c] - l) * sat) * gain[c], 0, 255)
+  }
+  for (let i = 0; i < n * 3; i++) avg[i % 3] += Math.pow(out[i] / 255, 2.2) / n
+  let R = null
+  if (rough) {
+    // glTF keeps roughness in green. Scale so the brightest value uses the full range.
+    const r = await sharp(f('rough')).resize(rough, rough).extractChannel(0).raw().toBuffer(), px = Buffer.alloc(rough * rough * 3)
+    let mean = 0; for (const v of r) mean += v / r.length
+    for (let i = 0; i < r.length; i++) px[i * 3 + 1] = clamp(200 * (r[i] / mean), 0, 255)
+    R = await enc(px, rough, 80)
+  }
+  return { map: await enc(out, size, q), normal: normal ? await sharp(f('normal')).resize(normal, normal).webp({ quality: 86 }).toBuffer() : null, rough: R, avg }
 }
 
 async function fromSvg(svg, w, h, q = 88) {
@@ -92,106 +133,38 @@ async function fromSvg(svg, w, h, q = 88) {
 }
 
 /* ---------- materials ---------- */
-function woodField(N, u, v, bands, warp) {
-  const w = N.fbm(u, v, 2, 1, 4)
-  const w2 = N.fbm(u, v, 5, 2, 3)
-  const t = u * bands + (w - 0.5) * warp + (w2 - 0.5) * 1.1
-  // periodic in u because `bands` is an integer
-  const ring = 0.5 + 0.5 * Math.sin(t * Math.PI * 2)
-  const fibre = N.fbm(u, v, 128, 3, 3, 0.6)
-  const pore = smooth(0.7, 0.86, N.n(u * 256, v * 24, 256, 24)) * smooth(0.35, 0.7, N.n(u * 64, v * 10, 64, 10))
-  const tone = N.fbm(u, v, 3, 1, 3)
-  return { ring, fibre, pore, tone }
-}
-
-function wood(seed, dark, mid, light, { bands = 5, warp = 3.4 } = {}) {
+/** Veined stone. Veins follow one direction, break up, and vary in width, as in a real slab. */
+function marble(seed, base, veinA, veinB, { strength = 1, tile = 0, grout = [190, 180, 165], size = 2048, speck = 1 } = {}) {
   const N = makeNoise(seed)
-  return paint(1024, (u, v) => {
-    const { ring, fibre, pore, tone } = woodField(N, u, v, bands, warp)
-    let t = ring * 0.42 + fibre * 0.4 + tone * 0.35 - 0.08
-    let c = t < 0.5 ? mix3(dark, mid, t * 2) : mix3(mid, light, (t - 0.5) * 2)
-    c = c.map((x) => x * (1 - pore * 0.13) * (0.93 + fibre * 0.14))
-    return [c, fibre * 0.5 - pore * 0.6 + ring * 0.1]
-  })
-}
-
-function planks(seed) {
-  const N = makeNoise(seed)
-  const cols = 6
-  const tones = [0, 0.16, -0.08, 0.09, -0.14, 0.05]
-  return paint(1024, (u, v) => {
-    const ci = Math.floor(u * cols)
-    const off = (ci * 0.37) % 1
-    const vv = (v + off) % 1
-    const half = vv < 0.5 ? 0 : 1
-    const id = ci * 2 + half
-    const f = woodField(N, (u * 0.9 + id * 0.137) % 1, (v + id * 0.213) % 1, 7, 2.6)
-    const tone = tones[id % 6] + (id % 3) * 0.03
-    const t = clamp(f.ring * 0.3 + f.fibre * 0.42 + f.tone * 0.3 + tone)
-    let c = mix3([134, 104, 76], [196, 164, 128], t)
-    const eu = Math.abs(u * cols - Math.round(u * cols)) / cols
-    const ev = Math.min(Math.abs(vv), Math.abs(vv - 0.5), Math.abs(vv - 1))
-    const seam = Math.max(1 - smooth(0.0004, 0.0018, eu), 1 - smooth(0.0002, 0.001, ev))
-    c = c.map((x) => x * (1 - seam * 0.55) * (1 - f.pore * 0.12))
-    return [c, f.fibre * 0.25 - seam * 1.2]
-  })
-}
-
-function marble(seed, base, veinA, veinB, { strength = 1, tile = 0, grout = [190, 180, 165] } = {}) {
-  const N = makeNoise(seed)
-  return paint(1024, (u, v) => {
-    const wx = N.fbm(u, v, 2, 2, 5) - 0.5, wy = N.fbm(u, v, 3, 2, 5) - 0.5
-    const p = u * 1 + v * 2 + wx * 2.1 + wy * 0.8
-    const r1 = 1 - Math.abs(Math.sin(p * Math.PI))
-    const r2 = 1 - Math.abs(Math.sin((u * 3 - v * 1 + wy * 2.6) * Math.PI))
-    const mask = smooth(0.42, 0.68, N.fbm(u, v, 3, 3, 3))
-    const v1 = Math.pow(r1, 26) * (0.35 + mask * 0.65) + Math.pow(r1, 5) * 0.12
-    const v2 = Math.pow(r2, 40) * mask * 0.7
-    const cloud = N.fbm(u, v, 3, 3, 5)
-    let c = base.map((x) => x * (0.955 + cloud * 0.075))
-    c = mix3(c, veinA, clamp(v1 * strength)); c = mix3(c, veinB, clamp(v2 * strength))
-    let h = 0
+  return paint(size, (U, V) => {
+    let u = U, v = V, g = 0, id = 0
     if (tile) {
-      const e = Math.min(Math.abs(u * tile - Math.round(u * tile)), Math.abs(v * tile - Math.round(v * tile))) / tile
-      const g = 1 - smooth(0.0006, 0.0016, e)
-      const id = Math.floor(u * tile) * 3 + Math.floor(v * tile)
-      c = c.map((x) => x * (0.985 + (id % 4) * 0.008))
-      c = mix3(c, grout, g * 0.75); h = -g
+      // Every tile is cut from a different part of the slab.
+      const tx = Math.floor(U * tile), ty = Math.floor(V * tile); id = (tx * 7 + ty * 13) % 11
+      u = (U + id * 0.273) % 1; v = (V + id * 0.419 + tx * 0.11) % 1
+      const e = Math.min(Math.abs(U * tile - Math.round(U * tile)), Math.abs(V * tile - Math.round(V * tile))) / tile
+      g = 1 - smooth(0.0003, 0.0008, e)
     }
-    return [c, h]
+    const w1 = N.fbm(u, v, 2, 2, 7, 0.55) - 0.5, w2 = N.fbm(u, v, 5, 5, 6, 0.55) - 0.5
+    const flow = N.fbm(u, v, 3, 2, 4), breakup = smooth(0.4, 0.66, N.fbm(u, v, 4, 5, 5))
+    const line = (p, sharpness) => Math.pow(1 - Math.abs(Math.sin(p * Math.PI)), sharpness)
+    const main = u * 1 + v * 2 + w1 * 1.15 + w2 * 0.22
+    const wide = line(main, 9) * 0.3 * flow + line(main + 0.015 * w2, 60 + flow * 90) * (0.25 + breakup * 0.75)
+    const fine = line(u * 3 + v * 4 + w1 * 2.1 + w2 * 0.9, 90) * breakup * 0.55 + line(u * 5 - v * 2 + w2 * 2.4 + w1, 120) * smooth(0.5, 0.75, flow) * 0.4
+    const cloud = N.fbm(u, v, 3, 4, 7, 0.6), grain = N.fbm(u, v, 220, 220, 2) - 0.5
+    let c = base.map((x) => x * (0.945 + cloud * 0.09 + grain * 0.022 * speck))
+    c = mix3(c, veinA, clamp(wide * strength)); c = mix3(c, veinB, clamp(fine * strength))
+    if (tile) c = mix3(c.map((x) => x * (0.985 + (id % 4) * 0.008)), grout, g * 0.8)
+    return [c, -g]
   })
 }
-
-function weave(seed, threads, contrast, slub) {
+/** Roughness of a polished floor: faint wiping marks and wear, matt joints. Multiplies the material value. */
+const polish = (seed, tile) => {
   const N = makeNoise(seed)
-  return paint(512, (u, v) => {
-    const a = Math.sin(u * threads * Math.PI * 2), b = Math.sin(v * threads * Math.PI * 2)
-    const over = (Math.floor(u * threads) + Math.floor(v * threads)) % 2
-    const h = over ? Math.abs(a) * 0.9 : Math.abs(b) * 0.9
-    const s = N.fbm(u, v, 24, 24, 3) * slub + N.fbm(u, v, 96, 96, 2) * 0.35
-    const g = 255 * clamp(1 - contrast + contrast * (h * 0.6 + s * 0.7))
-    return [[g, g, g * 0.985], h + s]
-  })
-}
-
-function rug(seed) {
-  const N = makeNoise(seed)
-  return paint(1024, (u, v) => {
-    const rows = 64
-    const r = Math.abs(Math.sin(v * rows * Math.PI)), k = Math.abs(Math.sin((u * 96 + (Math.floor(v * rows) % 2) * 0.5) * Math.PI))
-    const s = N.fbm(u, v, 8, 8, 5), f = N.fbm(u, v, 160, 160, 2)
-    const h = r * 0.6 + k * 0.4 + f * 0.4
-    const t = clamp(0.35 + h * 0.4 + (s - 0.5) * 0.16)
-    return [mix3([150, 132, 110], [222, 208, 188], t), h]
-  })
-}
-
-function plaster(seed) {
-  const N = makeNoise(seed)
-  return paint(512, (u, v) => {
-    const s = N.fbm(u, v, 5, 5, 6), g = 250 + (s - 0.5) * 9
-    return [[g, g, g], N.fbm(u, v, 40, 40, 4)]
-  })
+  return (u, v) => {
+    const e = tile ? Math.min(Math.abs(u * tile - Math.round(u * tile)), Math.abs(v * tile - Math.round(v * tile))) / tile : 1
+    return 0.42 + (N.fbm(u, v, 4, 3, 6, 0.6) - 0.5) * 0.42 + (N.fbm(u, v, 40, 6, 3) - 0.5) * 0.14 + (1 - smooth(0.0006, 0.0022, e)) * 0.5
+  }
 }
 
 const rnd = (seed) => { let s = seed; return () => ((s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296) }
@@ -246,60 +219,61 @@ const duneSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="57
 
 const artSvg = (n) => {
   const sets = [
-    ['#efe6d8', '<circle cx="330" cy="260" r="150" fill="#b4673f"/><path d="M60 620 Q256 330 452 620Z" fill="#3b2d23"/><path d="M0 560 Q256 480 512 590 V700 H0Z" fill="#c9a77d"/>'],
+    ['#efe6d8', '<circle cx="330" cy="260" r="150" fill="#a96b50"/><path d="M60 620 Q256 330 452 620Z" fill="#3b2d23"/><path d="M0 560 Q256 480 512 590 V700 H0Z" fill="#c9a77d"/>'],
     ['#e6dccb', '<path d="M120 700 V330 a136 136 0 0 1 272 0 V700Z" fill="#8c5a32"/><path d="M180 700 V350 a76 76 0 0 1 152 0 V700Z" fill="#e6dccb"/><circle cx="256" cy="120" r="46" fill="#3b2d23"/>'],
     ['#ece4d6', '<path d="M40 180 Q256 40 470 200 T256 420 T60 560" stroke="#5b4636" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M330 470 a90 90 0 1 0 .1 0" fill="#a9b09a"/>'],
   ]
   const [bg, body] = sets[n % 3]
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 700" width="512" height="700"><rect width="512" height="700" fill="${bg}"/>${body}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 700" width="512" height="700"><defs>
+<filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="${n + 3}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="16"/></filter>
+<filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="${n}"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .24  0 0 0 0 .18  .5 .5 0 0 -.33"/></filter>
+<filter id="q" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .03" numOctaves="4" seed="${n + 9}"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .96  0 0 0 0 .88  0 1.6 0 0 -.62"/></filter></defs>
+<rect width="512" height="700" fill="${bg}"/><g filter="url(#w)">${body}</g><rect width="512" height="700" filter="url(#q)" opacity=".5"/><rect width="512" height="700" filter="url(#p)" opacity=".55"/>
+<path d="M0 0H512V700H0Z M44 44V656H468V44Z" fill="#f3eee4" fill-rule="evenodd"/></svg>`
 }
 
-/** Hazy equirectangular city backdrop (u = azimuth, v = elevation). */
+/**
+ * City seen from a high floor (u = azimuth, v = elevation), turned so the street view faces
+ * the balcony and flipped because the viewer sees the inside of the sphere.
+ */
 export async function backdrop(evening) {
-  const W = 2048, H = 1024, r = rnd(evening ? 77 : 77), hz = H / 2
-  const sky = evening
-    ? ['#16233f', '#2f4568', '#8a7f8e', '#d99b6c']
-    : ['#6fa3cf', '#a9cbe3', '#dce8ec', '#f1ede2']
-  let g = ''
-  const layers = evening
-    ? [['#6d6a7b', 90, 0], ['#4a4b60', 130, 0.35], ['#2c3044', 100, 0.5]]
-    : [['#c9d3d6', 95, 0], ['#b3bfc1', 130, 0.35], ['#c8c3b6', 100, 0.55]]
-  layers.forEach(([col, hmax, win], li) => {
-    for (let x = -20; x < W;) {
-      const w = 34 + r() * 60 + li * 16, h = 18 + r() * hmax * (li === 2 ? 0.55 : 1), base = hz + 70 + li * 60
-      const y = hz - h + li * 34
-      if (r() > 0.2) {
-        g += `<rect x="${x}" y="${y}" width="${w}" height="${base - y}" fill="${col}"/><rect x="${x}" y="${y}" width="${w * 0.28}" height="${base - y}" fill="#000" opacity=".07"/>`
-        if (win) for (let wy = y + 8; wy < base - 4; wy += 9 + li * 3) for (let wx = x + 5; wx < x + w - 8; wx += 9 + li * 3) {
-          const lit = evening && r() > 0.55
-          if (r() > 0.12) g += `<rect x="${wx}" y="${wy}" width="${4 + li}" height="${4.5 + li * 1.4}" fill="${lit ? '#ffd48a' : evening ? '#1c2032' : '#8ea0a8'}" opacity="${lit ? 0.9 : 0.55}"/>`
-        }
+  const W = 4096, H = 2048
+  const { data } = await sharp(path.join(ASSETS, 'sunset_jhbcentral.jpg'), { limitInputPixels: false }).resize(W, H).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const out = Buffer.alloc(W * H * 3)
+  for (let y = 0; y < H; y++) {
+    const el = 0.5 - y / H // +0.5 zenith, -0.5 nadir
+    for (let x = 0; x < W; x++) {
+      const sx = Math.floor(((2.315 - x / W) % 1) * W), i = (y * W + sx) * 3, o = (y * W + x) * 3
+      let r = (data[i] / 255) ** 2.2, g = (data[i + 1] / 255) ** 2.2, b = (data[i + 2] / 255) ** 2.2
+      if (evening) { r *= 0.62; g *= 0.58; b *= 0.72 } else {
+        // Late morning: neutral light, pale hazy sky, distance fading into it.
+        const l = r * 0.25 + g * 0.65 + b * 0.1
+        const sky = smooth(-0.004, 0.05, el) * smooth(0.1, 0.2, l + Math.max(0, b - r) * 0.9 + el * 0.12)
+        ;[r, g, b] = [r, g, b].map((c, n) => mix(l, c, 0.8) * [2.5, 2.65, 2.45][n] * (1 - 0.45 * smooth(0.12, 0.4, l)))
+        const cloud = smooth(0.1, 0.55, l), blue = mix3([0.72, 0.83, 0.93], [0.2, 0.42, 0.74], smooth(0.02, 0.4, el)), s = mix3(blue, [0.93, 0.95, 0.96], cloud * 0.75)
+        const haze = (1 - smooth(0, 0.09, Math.abs(el))) * 0.16
+        ;[r, g, b] = mix3(mix3([r, g, b], [0.74, 0.81, 0.87], haze), s, sky)
       }
-      x += w + 2 + r() * 22
+      out[o] = clamp(r) ** (1 / 2.2) * 255; out[o + 1] = clamp(g) ** (1 / 2.2) * 255; out[o + 2] = clamp(b) ** (1 / 2.2) * 255
     }
-  })
-  for (let i = 0; i < 520; i++) {
-    const x = r() * W, y = hz + 96 + r() * 90, s = 16 + r() * 30
-    const c = evening ? ['#1c2a28', '#22332c', '#182420'] : ['#7f9a6c', '#6d8a5d', '#93a97c']
-    g += `<ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s * 0.62}" fill="${c[i % 3]}"/>`
   }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="${sky[0]}"/><stop offset=".28" stop-color="${sky[1]}"/><stop offset=".43" stop-color="${sky[2]}"/><stop offset=".5" stop-color="${sky[3]}"/></linearGradient></defs>
-  <rect width="${W}" height="${H}" fill="url(#s)"/>${g}<rect y="${hz + 170}" width="${W}" height="${hz - 170}" fill="${evening ? '#1a2322' : '#87986f'}"/></svg>`
-  return sharp(Buffer.from(svg)).blur(1.3).webp({ quality: 82 }).toBuffer()
+  const img = sharp(out, { raw: { width: W, height: H, channels: 3 } }).blur(0.8)
+  return { full: await img.clone().webp({ quality: 80 }).toBuffer(), low: await img.clone().resize(W / 2).webp({ quality: 78 }).toBuffer() }
 }
 
 export async function makeTextures() {
   const jobs = {
-    walnut: () => finish(wood(3, [94, 64, 44], [142, 102, 72], [176, 134, 98]), { normal: 0.9 }),
-    greywood: () => finish(wood(9, [138, 132, 126], [190, 184, 177], [226, 221, 214], { bands: 4, warp: 4.4 }), { normal: 0.9 }),
-    oakfloor: () => finish(planks(21), { normal: 1.2 }),
-    tile: () => finish(marble(31, [232, 222, 206], [205, 190, 168], [214, 202, 184], { strength: 0.5, tile: 2 }), { q: 88 }),
-    calacatta: () => finish(marble(47, [240, 234, 223], [176, 142, 98], [198, 180, 156], { strength: 0.95 }), { q: 88 }),
-    darkstone: () => finish(marble(63, [150, 141, 129], [205, 196, 182], [110, 102, 92], { strength: 0.45, tile: 2, grout: [96, 90, 82] })),
-    weave: () => finish(weave(71, 48, 0.3, 0.25), { normal: 1.6 }),
-    rug: () => finish(rug(83), { normal: 1.6 }),
-    plaster: () => finish(plaster(91), { normal: 0.25 }),
+    walnut: () => scan('walnut_veneer', { size: 2048, gain: [0.95, 0.93, 0.92], sat: 0.96, rough: 1024, q: 82 }),
+    greywood: () => scan('grey_oak_veneer_01', { sat: 0.55, gain: [1.06, 1.06, 1.08], rough: 512 }),
+    oakfloor: () => scan('laminate_floor_02', { size: 2048, gain: [1.12, 1.12, 1.12], sat: 0.95, rough: 1024, q: 80 }),
+    tile: () => finish(marble(31, [226, 218, 205], [176, 160, 140], [196, 182, 162], { strength: 0.5, tile: 4 }), { q: 84, rough: polish(5, 4) }),
+    calacatta: () => finish(marble(47, [238, 234, 226], [150, 134, 116], [184, 160, 128], { strength: 0.85 }), { q: 86, rough: polish(8, 0) }),
+    darkstone: () => finish(marble(63, [148, 140, 130], [198, 190, 178], [104, 97, 88], { strength: 0.4, tile: 2, grout: [92, 86, 79], size: 1024, speck: 4 }), { normal: 0.35, rough: polish(12, 2) }),
+    wool: () => scan('poly_wool_herringbone', { neutral: true, contrast: 0.9 }),
+    linen: () => scan('rough_linen', { neutral: true, contrast: 0.8 }),
+    boucle: () => scan('curly_teddy_natural', { neutral: true, contrast: 1.1, level: 0.84 }),
+    velvet: () => scan('velour_velvet', { neutral: true, contrast: 0.55, size: 512, normal: 512 }),
+    plaster: () => scan('beige_wall_001', { neutral: true, level: 0.965, contrast: 0.35, size: 512, normal: 1024 }),
     wallpaper: () => fromSvg(wallpaperSvg(), 1024, 1024),
     jali: async () => {
       const t = await fromSvg(jaliSvg(), 512, 512)

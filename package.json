@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "tour:demo": "node tools/virtual-tour/demo-apartment/build.mjs",
+    "images:ratios": "node tools/images/ratios.mjs",
     "tour:check": "node tools/virtual-tour/check.mjs"
   },
   "dependencies": {

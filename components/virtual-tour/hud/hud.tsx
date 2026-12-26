@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import { HelpCircle, LayoutList, Map as MapIcon, Maximize, Minimize, Moon, Settings2, Sun, X } from 'lucide-react'
+import { Box, Footprints, HelpCircle, LayoutList, Map as MapIcon, Maximize, Minimize, Moon, Settings2, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { roomDimensions, type TourConfig } from '@/lib/virtual-tour/types'
@@ -20,10 +20,12 @@ type HudProps = {
 }
 
 export function Hud({ config, fullscreen, canFullscreen, onFullscreen, onExit }: HudProps) {
-  const { panel, minimap, hotspot, mode, touch, room: roomId, roomInfo, locked, phase, set } = useTour()
+  const { panel, minimap, hotspot, mode, touch, room: roomId, roomInfo, locked, phase, view, fading, set } = useTour()
   const room = config.rooms.find((r) => r.id === roomId)
   const modes = Object.entries(config.lighting.modes)
   const exploring = phase === 'exploring'
+  const overview = exploring && view === 'overview'
+  const walking = exploring && !overview
   const sheet = panel !== null || hotspot !== null
   const toggle = (p: typeof panel) => set({ panel: panel === p ? null : p, hotspot: null })
   const nextMode = modes[(modes.findIndex(([id]) => id === mode) + 1) % modes.length]
@@ -35,7 +37,8 @@ export function Hud({ config, fullscreen, canFullscreen, onFullscreen, onExit }:
       {/* Title, room and plan */}
       <div className="absolute left-[max(1rem,env(safe-area-inset-left))] top-[max(1rem,env(safe-area-inset-top))] max-w-[calc(100%-9rem)] sm:left-6 sm:top-5">
         <p className="truncate text-[10px] uppercase tracking-[0.24em] text-ivory/75 [text-shadow:0_1px_6px_rgb(0_0_0/.5)]">{config.title}</p>
-        {room && exploring && (
+        {overview && <p className="mt-1.5 font-serif text-2xl font-light [text-shadow:0_1px_10px_rgb(0_0_0/.55)]">Overview</p>}
+        {room && walking && (
           <button
             type="button"
             onClick={() => set({ roomInfo: !roomInfo })}
@@ -46,7 +49,7 @@ export function Hud({ config, fullscreen, canFullscreen, onFullscreen, onExit }:
           </button>
         )}
         <AnimatePresence>
-          {room && roomInfo && exploring && (
+          {room && roomInfo && walking && (
             <motion.dl initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={cn(glass, 'mt-2 grid w-60 grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 px-4 py-3 text-sm')}>
               <dt className="text-ivory/60">Size</dt><dd className="text-right tabular-nums">{roomDimensions(room).metric}</dd>
               <dt className="text-ivory/60">Imperial</dt><dd className="text-right tabular-nums">{roomDimensions(room).imperial}</dd>
@@ -55,16 +58,19 @@ export function Hud({ config, fullscreen, canFullscreen, onFullscreen, onExit }:
             </motion.dl>
           )}
         </AnimatePresence>
-        {touch && minimap && exploring && !roomInfo && (
+        {touch && minimap && walking && !roomInfo && (
           <div className={cn(glass, 'mt-2 w-44 p-2 landscape:w-40')}><Minimap config={config} /></div>
         )}
       </div>
 
-      {!touch && minimap && exploring && (
+      {!touch && minimap && walking && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={cn(glass, 'absolute bottom-6 left-6 w-60 p-2.5')}>
           <Minimap config={config} />
         </motion.div>
       )}
+
+      {/* Before the toolbar, so labels slide underneath it */}
+      {overview && <RoomLabels config={config} hidden={fading} />}
 
       {/* Toolbar */}
       <div className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] flex gap-2 max-sm:portrait:flex-col-reverse max-sm:portrait:items-end sm:right-6 sm:top-4">
@@ -72,7 +78,10 @@ export function Hud({ config, fullscreen, canFullscreen, onFullscreen, onExit }:
           {exploring && (
             <>
               <IconButton label="Rooms" active={panel === 'rooms'} onClick={() => toggle('rooms')}><LayoutList className="size-[18px]" strokeWidth={1.5} /></IconButton>
-              <IconButton label={minimap ? 'Hide floor plan' : 'Show floor plan'} active={minimap} onClick={() => set({ minimap: !minimap })}><MapIcon className="size-[18px]" strokeWidth={1.5} /></IconButton>
+              <IconButton label={overview ? 'Back to walking' : 'Overview from above'} active={overview} onClick={() => set({ view: overview ? 'walk' : 'overview', panel: null, hotspot: null })}>
+                {overview ? <Footprints className="size-[18px]" strokeWidth={1.5} /> : <Box className="size-[18px]" strokeWidth={1.5} />}
+              </IconButton>
+              {walking && <IconButton label={minimap ? 'Hide floor plan' : 'Show floor plan'} active={minimap} onClick={() => set({ minimap: !minimap })}><MapIcon className="size-[18px]" strokeWidth={1.5} /></IconButton>}
               {modes.length > 1 && (
                 <IconButton label={`Switch to ${nextMode[1].label.toLowerCase()} light`} onClick={() => set({ mode: nextMode[0] })}>
                   {mode === 'evening' ? <Moon className="size-[18px]" strokeWidth={1.5} /> : <Sun className="size-[18px]" strokeWidth={1.5} />}
@@ -93,11 +102,17 @@ export function Hud({ config, fullscreen, canFullscreen, onFullscreen, onExit }:
         </div>
       </div>
 
-      {exploring && <Markers config={config} />}
-      {exploring && !touch && <Crosshair config={config} locked={locked} />}
-      {touch && exploring && !sheet && <><Joystick kind="walk" /><Joystick kind="look" /><TouchHint /></>}
-      {exploring && <RoomToast label={room?.label} />}
-      {exploring && !touch && !locked && !sheet && (
+      {walking && <Markers config={config} />}
+      {walking && !touch && <Crosshair config={config} locked={locked} />}
+      {touch && walking && !sheet && <><Joystick kind="walk" /><Joystick kind="look" /><TouchHint /></>}
+      {walking && <RoomToast label={room?.label} />}
+      {phase === 'arriving' && !touch && <p className={cn(glass, 'absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-2.5 text-xs')}>Press Enter to skip the entrance</p>}
+      {overview && !sheet && (
+        <p className={cn(glass, 'absolute bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-2.5 text-xs')}>
+          {touch ? 'Drag to turn, pinch to zoom, tap a room to enter' : 'Drag to turn, scroll to zoom, choose a room to enter'}
+        </p>
+      )}
+      {walking && !touch && !locked && !sheet && (
         <p className={cn(glass, 'absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-2.5 text-xs')}>
           Click to look around, <span className="font-medium">W A S D</span> to walk
         </p>
@@ -105,7 +120,7 @@ export function Hud({ config, fullscreen, canFullscreen, onFullscreen, onExit }:
 
       <AnimatePresence mode="wait">
         {panel === 'rooms' && <RoomsPanel key="rooms" config={config} />}
-        {panel === 'settings' && <SettingsPanel key="settings" />}
+        {panel === 'settings' && <SettingsPanel key="settings" config={config} />}
         {panel === 'help' && <HelpPanel key="help" />}
         {!panel && hotspot && <HotspotPanel key={hotspot} config={config} id={hotspot} />}
       </AnimatePresence>
@@ -129,6 +144,27 @@ function TouchHint() {
         </motion.p>
       )}
     </AnimatePresence>
+  )
+}
+
+/** Room names over the opened building. Choosing one walks in. */
+function RoomLabels({ config, hidden }: { config: TourConfig; hidden: boolean }) {
+  const goTo = useTour((s) => s.goTo)
+  const touch = useTour((s) => s.touch)
+  return (
+    <>
+      {config.rooms.filter((r) => !r.hidden).map((r) => (
+        <button
+          key={r.id}
+          type="button"
+          ref={(el) => { if (el) live.labels.set(r.id, el); else live.labels.delete(r.id) }}
+          onClick={() => goTo(r.id)}
+          className={cn('group absolute left-0 top-0 outline-none transition-opacity duration-500', hidden ? 'opacity-0' : 'opacity-100', !hidden && !touch && 'pointer-events-auto')}
+        >
+          <span className={cn(glass, 'absolute flex min-h-9 -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap px-3 text-xs transition-colors group-hover:bg-ivory group-hover:text-espresso group-focus-visible:bg-ivory group-focus-visible:text-espresso')}>{r.label}</span>
+        </button>
+      ))}
+    </>
   )
 }
 

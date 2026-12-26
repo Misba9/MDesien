@@ -76,18 +76,22 @@ for (const id of list) {
   for (const r of cfg.rooms.filter((q) => !q.hidden)) report(reached.has(r.id), `${r.label}: reachable on foot`)
 
   // Push hard against everything at running speed from every room, with uneven frame times.
-  let outside = 0, fell = 0, s = 7
+  let outside = 0, fell = 0, jumps = 0, s = 7
   const rnd = () => ((s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296)
   for (const r of cfg.rooms.filter((q) => !q.hidden)) for (let n = 0; n < 24; n++) {
     player.place(r.spawn.position[0], spawnY(r), r.spawn.position[1], rnd() * 6.28)
     for (let f = 0; f < 240; f++) {
       if (f % 40 === 0) player.yaw += (rnd() - 0.5) * 2.4
-      player.update(rnd() < 0.05 ? 0.05 : 1 / 60, { forward: 1, strafe: rnd() - 0.5, run: true }, cfg.player.speed * 2)
+      const dt = rnd() < 0.05 ? 0.05 : 1 / 60, [px, py, pz] = player.position.toArray()
+      player.update(dt, { forward: 1, strafe: rnd() - 0.5, run: true }, cfg.player.speed * 2)
+      // Pushed out faster than anyone can run, or lifted abruptly: the view would jump.
+      if (Math.hypot(player.position.x - px, player.position.z - pz) > cfg.player.speed * 2 * 1.9 * dt + 0.02 || player.position.y - py > 0.08) jumps++
       if (!roomAt(cfg.rooms, player.position.x, Math.max(player.position.y, lowest), player.position.z)) { outside++; break }
       if (player.position.y < lowest - 0.3) { fell++; break }
     }
   }
   report(!outside, `no escape through walls in ${cfg.rooms.filter((q) => !q.hidden).length * 24} runs ${outside ? `(${outside} escaped)` : ''}`)
+  report(!jumps, `no sudden jumps ${jumps ? `(${jumps})` : ''}`)
   report(!fell, `no falls ${fell ? `(${fell})` : ''}`)
   const size = (await fs.stat(path.join(PUBLIC, decodeURIComponent(cfg.model.src)))).size / 1048576
   report(size < 40, `scene.glb is ${size.toFixed(1)} MB (keep under 40, ideally under 15)`)

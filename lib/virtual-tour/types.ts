@@ -49,10 +49,18 @@ export type TourLightingMode = {
   lightmap?: string
   /** Smaller lightmap for the low quality preset. */
   lightmapLow?: string
+  /** Larger lightmap for the high and ultra presets. */
+  lightmapHigh?: string
   /** Equirectangular image seen through the windows. */
   backdrop?: string
+  /** Smaller backdrop for the low and medium presets. */
+  backdropLow?: string
   backdropIntensity?: number
   exposure?: number
+  /** Exposure multiplier per room id. The camera adapts to it while walking, as eyes do. */
+  roomExposure?: Record<string, number>
+  /** Light comes mostly from lamps, so visitors may change the lamp colour. */
+  lamps?: boolean
   sun?: { direction: Vec3; color: string; intensity: number }
   /** Ambient level for models without a lightmap. */
   ambient?: number

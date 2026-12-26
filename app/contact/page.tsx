@@ -3,7 +3,8 @@ import Image from 'next/image'
 import { PageIntro } from '@/components/page-intro'
 import { Reveal } from '@/components/reveal'
 import { ContactForm } from '@/components/contact/contact-form'
-import { brand, email, phones, siteUrl, studioAddress, whatsapp } from '@/lib/site'
+import { SocialLinks } from '@/components/social-links'
+import { brand, email, phones, siteUrl, socialEmail, whatsapp } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -64,6 +65,12 @@ export default function ContactPage() {
                   {email.display}
                 </a>
                 <a
+                  href={socialEmail.href}
+                  className="mt-2 block break-words font-serif text-xl text-espresso transition-colors hover:text-bronze"
+                >
+                  {socialEmail.display}
+                </a>
+                <a
                   href={phones[0].href}
                   className="mt-3 block text-sm text-espresso"
                 >
@@ -88,16 +95,12 @@ export default function ContactPage() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.08}>
+            <Reveal delay={0.06}>
               <div className="mt-8 border-t border-border pt-6">
                 <h2 className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                  {studioAddress.heading}
+                  Social
                 </h2>
-                {studioAddress.lines.map((line) => (
-                  <p key={line} className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {line}
-                  </p>
-                ))}
+                <SocialLinks labelled className="mt-2" />
               </div>
             </Reveal>
           </aside>

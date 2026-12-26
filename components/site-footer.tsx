@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { LogoMark } from '@/components/site-logo'
-import { brand, email, navLinks, phones, serviceSubLinks, studioAddress } from '@/lib/site'
+import { SocialLinks } from '@/components/social-links'
+import { brand, email, navLinks, phones, serviceSubLinks, socialEmail, studioAddress } from '@/lib/site'
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -37,12 +38,19 @@ export function SiteFooter() {
                 {email.display}
               </a>
               <a
+                href={socialEmail.href}
+                className="text-foreground/80 transition-colors hover:text-bronze"
+              >
+                {socialEmail.display}
+              </a>
+              <a
                 href={phones[0].href}
                 className="text-foreground/80 transition-colors hover:text-bronze"
               >
                 {phones[0].display}
               </a>
             </div>
+            <SocialLinks className="mt-6" />
           </div>
 
           {/* Navigation Links */}

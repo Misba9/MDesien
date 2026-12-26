@@ -1,7 +1,7 @@
 import {
-  BackSide, Box3, BufferAttribute, BufferGeometry, Color, CubeCamera, DirectionalLight, DoubleSide, Group, HalfFloatType,
+  BackSide, Box3, BufferAttribute, BufferGeometry, Color, CubeCamera, DirectionalLight, DoubleSide, FrontSide, Group, HalfFloatType,
   HemisphereLight, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  PMREMGenerator, Ray, SphereGeometry, SRGBColorSpace, Texture, TextureLoader, Vector3, WebGLCubeRenderTarget,
+  Plane, PlaneGeometry, PMREMGenerator, Ray, SphereGeometry, SRGBColorSpace, Texture, TextureLoader, Vector3, WebGLCubeRenderTarget,
   type Material, type Object3D, type Scene, type WebGLRenderer, type WebGLRenderTarget,
 } from 'three'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
@@ -9,9 +9,9 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { MeshBVH } from 'three-mesh-bvh'
-import type { TourConfig, TourRoom } from '@/lib/virtual-tour/types'
-import { patchMaterial, type ProbeUniforms } from './materials'
-import { QUALITY, type Quality } from './store'
+import type { TourConfig, TourLightingMode, TourRoom } from '@/lib/virtual-tour/types'
+import { lightUniforms, patchMaterial, type ProbeUniforms } from './materials'
+import { LAMPS, QUALITY, type Lamp, type Quality } from './store'
 
 type Progress = (fraction: number, stage: string) => void
 
@@ -39,6 +39,10 @@ export class Property {
   )
   private disposed = false
   private ray = new Ray()
+  private vertexLit: Mesh[] = []
+  private mode: TourLightingMode | null = null
+  private lamp: Lamp = 'warm'
+  private caps: Mesh[] = []
 
   constructor(
     private gl: WebGLRenderer,
@@ -117,12 +121,15 @@ export class Property {
       sources.add(source)
       const room = this.roomOf(mesh)
       const baked = Boolean(mesh.geometry.attributes.uv1)
-      const key = `${source.uuid}|${room?.id ?? ''}|${baked ? 1 : 0}`
+      const vertexLit = Object.keys(this.config.lighting.modes).every((id) => mesh.geometry.attributes[`_light_${id}`])
+      if (vertexLit) this.vertexLit.push(mesh)
+      const key = `${source.uuid}|${room?.id ?? ''}|${baked ? 1 : vertexLit ? 2 : 0}`
       let m = this.materials.get(key)
       if (!m) {
         m = source.clone()
         m.name = source.name
         for (const t of [m.map, m.normalMap, m.roughnessMap, m.metalnessMap]) if (t) t.anisotropy = aniso
+        m.defines = { ...m.defines, ...(vertexLit && { TOUR_VERTEX_LIGHT: '' }), ...(m.side !== DoubleSide && !m.transparent && { TOUR_SOLID: '' }) }
         if (room) patchMaterial(m, this.probe(room).uniforms)
         m.userData.room = room?.id
         // Both wall faces cast shadows; back faces alone let sun leak into corners.
@@ -224,10 +231,12 @@ export class Property {
     const mode = this.config.lighting.modes[id]
     if (!mode) throw new Error(`Unknown lighting mode "${id}"`)
     onProgress?.(0, 'Setting the light')
-    const mapUrl = quality === 'low' ? (mode.lightmapLow ?? mode.lightmap) : mode.lightmap
+    const size = QUALITY[quality].maps
+    const mapUrl = (size === 'low' ? mode.lightmapLow : size === 'high' ? mode.lightmapHigh : undefined) ?? mode.lightmap
+    const skyUrl = (size === 'high' ? undefined : mode.backdropLow) ?? mode.backdrop
     const [map, sky] = await Promise.all([
       mapUrl ? this.texture(mapUrl, true) : null,
-      mode.backdrop ? this.texture(mode.backdrop, false) : null,
+      skyUrl ? this.texture(skyUrl, false) : null,
     ])
     this.check(signal)
 
@@ -238,11 +247,18 @@ export class Property {
       m.lightMapIntensity = range
       if (had !== Boolean(map)) m.needsUpdate = true
     }
+    lightUniforms.tourRange.value = range
+    for (const mesh of this.vertexLit) mesh.geometry.setAttribute('tourLight', mesh.geometry.attributes[`_light_${id}`])
+    // Free the maps of the previous quality level or lighting mode.
+    for (const [url, t] of this.modeTextures) if (t !== map && t !== sky) { t.dispose(); this.modeTextures.delete(url) }
+    const aniso = Math.min(QUALITY[quality].anisotropy, this.gl.capabilities.getMaxAnisotropy())
+    for (const m of this.materials.values()) for (const t of [m.map, m.normalMap, m.roughnessMap]) if (t && t.anisotropy !== aniso) { t.anisotropy = aniso; t.needsUpdate = true }
     const bm = this.backdrop.material
     if (Boolean(bm.map) !== Boolean(sky)) bm.needsUpdate = true
     bm.map = sky
     bm.color.set(sky ? 0xffffff : 0xdfe8ee).multiplyScalar(mode.backdropIntensity ?? 1)
-    this.gl.toneMappingExposure = mode.exposure ?? 1
+    this.mode = mode
+    lightUniforms.tourTint.value.set(1, 1, 1)
     this.ambient.intensity = map ? 0 : (mode.ambient ?? 1.2)
 
     if (mode.sun && mode.sun.intensity > 0) {
@@ -254,6 +270,7 @@ export class Property {
       this.sun.visible = false
     }
     await this.captureProbes(QUALITY[quality].probe, onProgress, signal)
+    this.setLamp(this.lamp)
   }
 
   private fitShadow(dir: Vector3, size: number) {
@@ -335,6 +352,47 @@ export class Property {
   }
 
   /* ------------------------------------------------------------- runtime */
+  /** Change the lamp colour in modes lit by lamps. */
+  setLamp(lamp: Lamp) {
+    this.lamp = lamp
+    lightUniforms.tourTint.value.set(...(this.mode?.lamps ? LAMPS[lamp].tint : LAMPS.warm.tint))
+  }
+
+  /** Ease the exposure towards the current room, as eyes adapt. Without `dt` it changes at once. */
+  adapt(room: string | null, dt?: number) {
+    const goal = (this.mode?.exposure ?? 1) * ((room && this.mode?.roomExposure?.[room]) || 1)
+    const now = this.gl.toneMappingExposure
+    this.gl.toneMappingExposure = dt === undefined ? goal : now + (goal - now) * (1 - Math.exp(-1.7 * dt))
+  }
+
+  /** Cut the building open at `height` to look in from above, or close it again with null. */
+  setSection(height: number | null) {
+    const open = height !== null
+    this.gl.clippingPlanes = open ? [new Plane(new Vector3(0, -1, 0), height)] : []
+    this.backdrop.visible = !open
+    for (const m of this.materials.values()) {
+      if (m.defines?.TOUR_SOLID === undefined) continue
+      m.side = open ? DoubleSide : FrontSide
+      m.needsUpdate = true
+    }
+    if (open && !this.caps.length) {
+      const material = new MeshBasicMaterial({ color: 0x3d3027 })
+      for (const [x0, z0, x1, z1] of this.config.floorplan?.walls ?? []) {
+        const cap = new Mesh(new PlaneGeometry(x1 - x0, z1 - z0).rotateX(-Math.PI / 2), material)
+        cap.position.set((x0 + x1) / 2, height - 0.0015, (z0 + z1) / 2)
+        this.caps.push(cap)
+        this.root.add(cap)
+      }
+    }
+    this.caps.forEach((c) => (c.visible = open))
+    // A sliced ceiling fan would leave its hub floating.
+    for (const a of this.config.animations ?? []) {
+      const node = this.node(a.node)
+      if (node) node.visible = !open
+    }
+    if (open) this.details.forEach((d) => (d.mesh.visible = true))
+  }
+
   /** Hide small props that are too far away to notice. */
   updateDetail(x: number, z: number, distance: number) {
     for (const d of this.details) {
@@ -372,6 +430,8 @@ export class Property {
       for (const t of [m.map, m.normalMap, m.roughnessMap, m.metalnessMap, m.emissiveMap, m.aoMap]) if (t) textures.add(t)
       m.dispose()
     }
+    this.gl.clippingPlanes = []
+    ;(this.caps[0]?.material as Material | undefined)?.dispose()
     this.backdrop.material.dispose()
     textures.forEach((t) => {
       t.dispose()
@@ -386,6 +446,8 @@ export class Property {
     this.modeTextures.clear()
     this.details = []
     this.lightmapped = []
+    this.vertexLit = []
+    this.caps = []
   }
 }
 

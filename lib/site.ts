@@ -38,6 +38,35 @@ export const email = {
   href: 'mailto:info@mdesien.com',
 }
 
+/** Shown with the social profiles on the contact page and in the footer. */
+export const socialEmail = {
+  display: 'socialmdesien@gmail.com',
+  href: 'mailto:socialmdesien@gmail.com',
+} as const
+
+export const socialLinks = [
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@desiensbymisha',
+    href: 'https://www.instagram.com/desiensbymisha/',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    handle: 'M Desien',
+    href: 'https://www.facebook.com/profile.php?id=61597701523062',
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    handle: 'M Desien',
+    href: 'https://www.linkedin.com/company/mdesien/',
+  },
+] as const
+
+export type SocialId = (typeof socialLinks)[number]['id']
+
 export const serviceSubLinks = [
   {
     href: '/services/architecture',

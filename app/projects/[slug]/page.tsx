@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -9,6 +10,7 @@ import { ProjectGallery } from '@/components/projects/project-gallery'
 import { ProjectWalkthrough } from '@/components/projects/project-walkthrough'
 import { ThreeDWalkthrough } from '@/components/shared/three-d-walkthrough'
 import { TourLink } from '@/components/virtual-tour/tour-link'
+import { justifiedRows } from '@/lib/justified-rows'
 import { getMassing } from '@/lib/massing'
 import { getTourForSlug } from '@/lib/virtual-tour/registry'
 import { email, phones, whatsapp } from '@/lib/site'
@@ -152,6 +154,7 @@ export default async function ProjectPage({
         videoSrc={heroVideo}
         posterSrc={heroPoster}
         fallbackImage={project.image}
+        imagePosition={project.imagePosition}
       />
 
       {/* ─── PROJECT OVERVIEW ───────────────────────────────────────── */}
@@ -283,24 +286,38 @@ export default async function ProjectPage({
                 Construction Progress
               </h2>
             </Reveal>
-            <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 md:gap-3">
-              {siteImages.map((img, i) => (
-                <Reveal key={img.src} delay={(i % 5) * 0.04}>
-                  <div className="relative aspect-square overflow-hidden bg-sand">
-                    <Image
-                      src={img.src || '/placeholder.svg'}
-                      alt={img.alt}
-                      fill
-                      className="object-contain"
-                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                    />
-                  </div>
-                  {img.alt && (
-                    <p className="mt-1.5 text-[10px] leading-tight text-muted-foreground line-clamp-2">
-                      {img.alt}
-                    </p>
-                  )}
-                </Reveal>
+            {/* Two columns on phones; from sm up, rows of equal height that fill the width. */}
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-col sm:gap-5">
+              {justifiedRows(siteImages, 4.6, 6).map((row) => (
+                <div key={row[0].item.src} className="contents sm:flex sm:gap-3">
+                  {row.map(({ item: img, index, ratio }) => {
+                    const wide = index === siteImages.length - 1 && index % 2 === 0
+                    return (
+                      <div
+                        key={img.src}
+                        className={`min-w-0 sm:flex-[var(--ratio)_1_0%] ${wide ? 'col-span-2' : ''}`}
+                        style={{ '--ratio': ratio } as CSSProperties}
+                      >
+                        <Reveal delay={(index % 5) * 0.04}>
+                          <div className={`relative overflow-hidden bg-sand sm:aspect-[var(--ratio)] ${wide ? 'aspect-[2/1]' : 'aspect-square'}`}>
+                            <Image
+                              src={img.src || '/placeholder.svg'}
+                              alt={img.alt}
+                              fill
+                              className="object-cover"
+                              sizes="(min-width: 640px) 33vw, 50vw"
+                            />
+                          </div>
+                          {img.alt && (
+                            <p className="mt-1.5 text-[10px] leading-tight text-muted-foreground line-clamp-2">
+                              {img.alt}
+                            </p>
+                          )}
+                        </Reveal>
+                      </div>
+                    )
+                  })}
+                </div>
               ))}
             </div>
           </div>
@@ -446,12 +463,13 @@ export default async function ProjectPage({
               {related.slice(0, 2).map((item) => (
                 <Reveal key={item.slug}>
                   <Link href={`/projects/${item.slug}`} className="group block">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-sand">
+                    <div className="relative aspect-[3/2] overflow-hidden bg-sand">
                       <Image
                         src={item.image || '/placeholder.svg'}
                         alt={item.title}
                         fill
-                        className="object-contain"
+                        className="object-cover"
+                        style={{ objectPosition: item.imagePosition }}
                         sizes="(min-width: 768px) 50vw, 100vw"
                       />
                     </div>
@@ -536,14 +554,16 @@ function Hero({
   videoSrc,
   posterSrc,
   fallbackImage,
+  imagePosition,
 }: {
   title: string
   videoSrc: string | null
   posterSrc: string
   fallbackImage: string
+  imagePosition?: string
 }) {
   return (
-    <section className="relative w-full overflow-hidden bg-espresso pt-[calc(env(safe-area-inset-top,0px)+4.75rem)] sm:pt-[calc(env(safe-area-inset-top,0px)+5.25rem)] md:h-[100svh] md:min-h-[500px] md:pt-0">
+    <section className="relative w-full overflow-hidden bg-background pt-[calc(env(safe-area-inset-top,0px)+4.75rem)] sm:pt-[calc(env(safe-area-inset-top,0px)+5.25rem)] md:landscape:h-[100svh] md:landscape:min-h-[500px] md:landscape:pt-0">
       {/* ── Video loop — full width below navbar on mobile ── */}
       {videoSrc ? (
         <video
@@ -553,17 +573,18 @@ function Hero({
           muted
           loop
           playsInline
-          className="block h-auto w-full md:absolute md:inset-0 md:h-full md:w-full md:object-contain md:object-center"
+          className="block h-auto w-full md:landscape:absolute md:landscape:inset-0 md:landscape:h-full md:landscape:w-full md:landscape:object-contain md:landscape:object-center"
           aria-hidden="true"
         />
       ) : (
-        <div className="relative aspect-video w-full md:absolute md:inset-0 md:aspect-auto">
+        <div className="relative aspect-video w-full md:landscape:absolute md:landscape:inset-0 md:landscape:aspect-auto">
           <Image
             src={fallbackImage || '/placeholder.svg'}
             alt={title}
             fill
             priority
-            className="object-contain"
+            className="object-cover"
+            style={{ objectPosition: imagePosition }}
             sizes="100vw"
           />
         </div>

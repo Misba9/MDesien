@@ -58,7 +58,7 @@ if (!isMainThread && workerData?.lightmapWorker) {
   const { trace, hit } = makeTracer(d)
   const fr = (x) => x - Math.floor(x)
   const hash = (i, k) => { let h = Math.imul(i ^ (k * 0x9e3779b1), 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return (h >>> 0) / 4294967296 }
-  const EPS = 0.0015
+  const EPS = 0.0015, CLAMP = 3.2
 
   function direct(t, P, N, sgn, w) {
     const i3 = t * 3
@@ -122,7 +122,8 @@ if (!isMainThread && workerData?.lightmapWorker) {
         const q2 = qx * qx + qy * qy + qz * qz, ql = Math.sqrt(q2), cl = -(qx * L.d[0] + qy * L.d[1] + qz * L.d[2]) / ql, cn = (qx * nx + qy * ny + qz * nz) / ql
         if (cl <= 0 || cn <= 0) continue
         if (trace(x, y, z, qx / ql, qy / ql, qz / ql, 60, true)) continue
-        const k = qy / ql > 0 ? env.sky : env.ground, e = (cl * cn * L.tint) / Math.max(q2, 0.01)
+        // Each sample stands for a piece of the opening, so it cannot act as if it were closer than that piece is wide.
+        const k = qy / ql > 0 ? env.sky : env.ground, e = (cl * cn * L.tint) / Math.max(q2, L.area / (G * G))
         r += k[0] * e; g += k[1] * e; bl += k[2] * e
       }
       const e = L.area / (G * G) / Math.PI * w
@@ -155,7 +156,8 @@ if (!isMainThread && workerData?.lightmapWorker) {
         const q = h * 6, w = 1 - hit.u - hit.v
         const X = (triUv[q] * w + triUv[q + 2] * hit.u + triUv[q + 4] * hit.v) | 0, Y = (triUv[q + 1] * w + triUv[q + 3] * hit.u + triUv[q + 5] * hit.v) | 0
         const o = (Y * size + X) * 6
-        for (let k = 0; k < 6; k++) acc[k] += out[o + k]
+        // Clamp single very bright hits (sun patches): they cause blotches, not visible light.
+        for (let k = 0; k < 6; k += 3) { const m = Math.max(out[o + k], out[o + k + 1], out[o + k + 2]), f = m > CLAMP ? CLAMP / m : 1; for (let c = 0; c < 3; c++) acc[k + c] += out[o + k + c] * f }
       } else {
         let through = false
         for (const L of portals) {
@@ -247,7 +249,7 @@ export function layoutCharts(b, size) {
     return S.some((s, i) => i !== p.solid && q.every((v) => v[0] > s[0] && v[0] < s[3] && v[1] > s[1] && v[1] < s[4] && v[2] > s[2] && v[2] < s[5]))
   }
   b.patches = b.patches.filter((p) => !buried(p))
-  const baked = b.patches.filter((p) => !b.materials[p.mat].nobake)
+  const baked = b.patches.filter((p) => !b.materials[p.mat].nobake && !p.vlit)
   const weight = (p) => (p.room === 'outside' ? 0.12 : p.mat === 'ceiling' ? 0.6 : p.mat.startsWith('paint') ? 0.8 : p.detail ? 0.9 : p.mat === 'black' ? 0.6 : /drape|sheer/.test(p.mat) ? 0.45 : p.w * p.h < 0.4 ? 1.1 : 1)
   const pack = (den) => {
     for (const p of baked) { const k = den * weight(p); p.cw = Math.max(2, Math.min(size - 4, Math.round(p.w * k) + 1)); p.ch = Math.max(2, Math.min(size - 4, Math.round(p.h * k) + 1)); p.rot = p.ch > p.cw; if (p.rot) [p.cw, p.ch] = [p.ch, p.cw] }
@@ -265,7 +267,7 @@ export function layoutCharts(b, size) {
   pack(lo)
   for (const p of b.patches) {
     p.uv1 = new Float32Array(p.lm.length)
-    if (p.cw) for (let i = 0; i < p.lm.length; i += 2) {
+    if (p.cw && !p.vlit) for (let i = 0; i < p.lm.length; i += 2) {
       const [u, v] = p.rot ? [p.lm[i + 1], p.lm[i]] : [p.lm[i], p.lm[i + 1]]
       p.uv1[i] = p.cx + 0.5 + u * (p.cw - 1); p.uv1[i + 1] = p.cy + 0.5 + v * (p.ch - 1) // in texels
     }
@@ -274,7 +276,9 @@ export function layoutCharts(b, size) {
 }
 
 export async function bake(b, baked, albedo, env, { size, rays, bounceRays, shadow, skyGrid, log = console.log }) {
-  const T = size * size
+  // Vertices of imported models are lit too. They are stored as extra texels behind the atlas.
+  const A = size * size, models = b.patches.filter((p) => p.vlit)
+  let T = A; for (const p of models) { p.first = T; T += p.pos.length / 3 }
   // --- triangles
   const occ = b.patches.filter((p) => { const m = b.materials[p.mat]; return !m.nobake && !m.noocclude && (!p.node || p.node.name === 'door_main') })
   const n = occ.reduce((a, p) => a + p.idx.length / 3, 0)
@@ -283,15 +287,20 @@ export async function bake(b, baked, albedo, env, { size, rays, bounceRays, shad
   for (const p of occ) for (let i = 0; i < p.idx.length; i += 3, k++) {
     const [a, c, d] = [p.idx[i], p.idx[i + 1], p.idx[i + 2]]
     for (let j = 0; j < 3; j++) { tv[k * 9 + j] = p.pos[a * 3 + j]; tv[k * 9 + 3 + j] = p.pos[c * 3 + j] - p.pos[a * 3 + j]; tv[k * 9 + 6 + j] = p.pos[d * 3 + j] - p.pos[a * 3 + j] }
-    ;[a, c, d].forEach((v, j) => { triUv[k * 6 + j * 2] = p.uv1[v * 2]; triUv[k * 6 + j * 2 + 1] = p.uv1[v * 2 + 1] })
+    if (p.vlit) for (let j = 0; j < 3; j++) { const t = p.first + a; triUv[k * 6 + j * 2] = (t % size) + 0.5; triUv[k * 6 + j * 2 + 1] = Math.floor(t / size) + 0.5 }
+    else [a, c, d].forEach((v, j) => { triUv[k * 6 + j * 2] = p.uv1[v * 2]; triUv[k * 6 + j * 2 + 1] = p.uv1[v * 2 + 1] })
     triFlag[k] = b.materials[p.mat].double ? 1 : 0
   }
   let t0 = Date.now(); const bvh = buildBVH(tv, n); log(`  bvh: ${n} triangles in ${Date.now() - t0} ms`)
 
   // --- texels
-  const tPos = shared(Float32Array, T * 3), tNrm = shared(Float32Array, T * 3), tFlag = shared(Uint8Array, T), chart = new Int32Array(T).fill(-1), alb = new Float32Array(T * 3), valid = shared(Uint8Array, T)
+  const tPos = shared(Float32Array, T * 3), tNrm = shared(Float32Array, T * 3), tFlag = shared(Uint8Array, T), chart = new Int32Array(A).fill(-1), alb = new Float32Array(T * 3), valid = shared(Uint8Array, T)
   baked.forEach((p, ci) => {
     const a = albedo(p), two = b.materials[p.mat].translucent ? 2 : 0
+    // Take samples a few millimetres inside the edge. On the edge itself they lie in the plane of the
+    // neighbouring surface, so rays slip past it and pick up light from outdoors.
+    const inset = (cells, metres) => Math.min(0.25 * cells, (0.006 * cells) / Math.max(metres, 1e-4))
+    const ex = inset(p.cw - 1, p.rot ? p.h : p.w), ey = inset(p.ch - 1, p.rot ? p.w : p.h)
     for (let i = 0; i < p.idx.length; i += 3) {
       const v = [p.idx[i], p.idx[i + 1], p.idx[i + 2]], X = v.map((q) => p.uv1[q * 2] - 0.5), Y = v.map((q) => p.uv1[q * 2 + 1] - 0.5)
       const den = (Y[1] - Y[2]) * (X[0] - X[2]) + (X[2] - X[1]) * (Y[0] - Y[2]); if (Math.abs(den) < 1e-9) continue
@@ -299,15 +308,21 @@ export async function bake(b, baked, albedo, env, { size, rays, bounceRays, shad
         const w0 = ((Y[1] - Y[2]) * (x - X[2]) + (X[2] - X[1]) * (y - Y[2])) / den, w1 = ((Y[2] - Y[0]) * (x - X[2]) + (X[0] - X[2]) * (y - Y[2])) / den, w2 = 1 - w0 - w1
         if (w0 < -1e-3 || w1 < -1e-3 || w2 < -1e-3) continue
         const t = y * size + x
-        for (let j = 0; j < 3; j++) { tPos[t * 3 + j] = p.pos[v[0] * 3 + j] * w0 + p.pos[v[1] * 3 + j] * w1 + p.pos[v[2] * 3 + j] * w2; tNrm[t * 3 + j] = p.nrm[v[0] * 3 + j] * w0 + p.nrm[v[1] * 3 + j] * w1 + p.nrm[v[2] * 3 + j] * w2; alb[t * 3 + j] = a[j] }
+        const xi = Math.min(Math.max(x, p.cx + ex), p.cx + p.cw - 1 - ex), yi = Math.min(Math.max(y, p.cy + ey), p.cy + p.ch - 1 - ey)
+        const s0 = ((Y[1] - Y[2]) * (xi - X[2]) + (X[2] - X[1]) * (yi - Y[2])) / den, s1 = ((Y[2] - Y[0]) * (xi - X[2]) + (X[0] - X[2]) * (yi - Y[2])) / den, s2 = 1 - s0 - s1
+        for (let j = 0; j < 3; j++) { tPos[t * 3 + j] = p.pos[v[0] * 3 + j] * s0 + p.pos[v[1] * 3 + j] * s1 + p.pos[v[2] * 3 + j] * s2; tNrm[t * 3 + j] = p.nrm[v[0] * 3 + j] * w0 + p.nrm[v[1] * 3 + j] * w1 + p.nrm[v[2] * 3 + j] * w2; alb[t * 3 + j] = a[j] }
         const l = Math.hypot(tNrm[t * 3], tNrm[t * 3 + 1], tNrm[t * 3 + 2]) || 1; for (let j = 0; j < 3; j++) tNrm[t * 3 + j] /= l
         tFlag[t] = 1 | two; chart[t] = ci; valid[t] = 1
       }
     }
   })
+  for (const p of models) {
+    const a = albedo(p), two = b.materials[p.mat].translucent ? 2 : 0
+    for (let i = 0; i < p.pos.length / 3; i++) { const t = p.first + i; for (let j = 0; j < 3; j++) { tPos[t * 3 + j] = p.pos[i * 3 + j]; tNrm[t * 3 + j] = p.nrm[i * 3 + j]; alb[t * 3 + j] = a[j] } tFlag[t] = 1 | two; valid[t] = 1 }
+  }
   let used = 0; for (let t = 0; t < T; t++) if (tFlag[t]) used++
   const tIdx = shared(Uint32Array, used); for (let t = 0, i = 0; t < T; t++) if (tFlag[t]) tIdx[i++] = t
-  log(`  texels: ${used} of ${T} (${((used / T) * 100).toFixed(0)}% of atlas)`)
+  log(`  texels: ${used} of ${T} (${((used / A) * 100).toFixed(0)}% of atlas)`)
 
   const art = shared(Float32Array, T * 3), sky = shared(Float32Array, T * 3), sun = shared(Float32Array, T * 3), ind = shared(Float32Array, T * 6), out = shared(Float32Array, T * 6), cursor = shared(Int32Array, 1)
   const lights = b.lights.map((L) => { const max = Math.max(...L.c); if (L.t === 0) return { ...L, max }; const hu = Math.hypot(...L.u), hv = Math.hypot(...L.v); return { ...L, max, uLong: hu > hv, hl: Math.max(hu, hv), reach: Math.max(hu, hv) + Math.sqrt((max * L.area) / Math.PI / 0.004) } })
@@ -320,10 +335,14 @@ export async function bake(b, baked, albedo, env, { size, rays, bounceRays, shad
   const D = (t, c, m) => art[t * 3 + c] * m.art + sky[t * 3 + c] * m.sky * (m.tint ? env.eveTint[c] : 1) + sun[t * 3 + c] * m.sun
   const day = env.day, eve = { ...env.evening, tint: true }
   const compose = () => { for (let i = 0; i < used; i++) { const t = tIdx[i]; for (let c = 0; c < 3; c++) { out[t * 6 + c] = (D(t, c, day) + ind[t * 6 + c]) * alb[t * 3 + c]; out[t * 6 + 3 + c] = (D(t, c, eve) + ind[t * 6 + 3 + c]) * alb[t * 3 + c] } } }
-  const blur = (buf, ch, step, edge) => {
+  // Curtains are thin and evenly lit, so they are smoothed harder.
+  const cloth = Uint8Array.from(baked, (p) => (b.materials[p.mat].translucent ? 1 : 0))
+  const ceiling = Uint8Array.from(baked, (p) => (p.mat === 'ceiling' ? 1 : 0))
+  const blur = (buf, ch, step, edge, only) => {
     const src = Float32Array.from(buf), W = [0.375, 0.25, 0.0625]
     for (let i = 0; i < used; i++) {
-      const t = tIdx[i], x = t % size, y = (t / size) | 0, id = chart[t], l0 = src[t * ch] + src[t * ch + 1] + src[t * ch + 2]
+      const t = tIdx[i]; if (t >= A || (only && !only[chart[t]])) continue
+      const x = t % size, y = (t / size) | 0, id = chart[t], l0 = src[t * ch] + src[t * ch + 1] + src[t * ch + 2]
       let w = 0; const s = [0, 0, 0, 0, 0, 0]
       for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
         const X = x + dx * step, Y = y + dy * step; if (X < 0 || Y < 0 || X >= size || Y >= size) continue
@@ -335,20 +354,35 @@ export async function bake(b, baked, albedo, env, { size, rays, bounceRays, shad
     }
   }
   blur(sky, 3, 1, 0.8); blur(sky, 3, 2, 0.5); blur(art, 3, 1, 0.35)
+  for (const w of [1, 2, 3]) { blur(sky, 3, w, 3, cloth); blur(sun, 3, w, 4, cloth) }
+  for (const w of [1, 2]) blur(art, 3, w, 0.9, ceiling) // coves graze the ceiling, which shows every bit of noise
   for (let p = 0; p < bounceRays.length; p++) { compose(); t0 = Date.now(); await run({ kind: 'gather', rays: bounceRays[p], pass: p }); blur(ind, 6, 1, 1.2); blur(ind, 6, 2, 1); log(`  bounce ${p + 1}: ${((Date.now() - t0) / 1000).toFixed(1)} s`) }
-  compose(); t0 = Date.now(); await run({ kind: 'gather', rays, pass: 9 }); blur(ind, 6, 1, 0.9); blur(ind, 6, 2, 0.6); log(`  final gather (${rays} rays): ${((Date.now() - t0) / 1000).toFixed(1)} s`)
+  compose(); t0 = Date.now(); await run({ kind: 'gather', rays, pass: 9 }); blur(ind, 6, 1, 0.9); blur(ind, 6, 2, 0.6); blur(ind, 6, 3, 0.4); for (const w of [1, 2, 4]) blur(ind, 6, w, 5, cloth); log(`  final gather (${rays} rays): ${((Date.now() - t0) / 1000).toFixed(1)} s`)
   workers.forEach((w) => w.terminate())
 
   const result = {}
   for (const [name, m, o] of [['day', { ...day, sun: 0 }, 0], ['evening', { ...eve, sun: 0 }, 3]]) {
-    const img = new Float32Array(T * 3), ok = Uint8Array.from(valid)
-    for (let i = 0; i < used; i++) { const t = tIdx[i]; for (let c = 0; c < 3; c++) img[t * 3 + c] = D(t, c, m) + ind[t * 6 + o + c] }
+    const img = new Float32Array(T * 3), glow = name === 'day' ? env.day.sun * 0.45 : 0, ok = Uint8Array.from(valid)
+    for (let i = 0; i < used; i++) { const t = tIdx[i]; for (let c = 0; c < 3; c++) img[t * 3 + c] = D(t, c, m) + ind[t * 6 + o + c] + (glow && t < A && cloth[chart[t]] ? sun[t * 3 + c] * glow : 0) }
     for (let pass = 0; pass < 6; pass++) { // dilate into gutters and invalid texels
       const add = []
-      for (let t = 0; t < T; t++) if (!ok[t]) { let w = 0, s = [0, 0, 0]; const x = t % size, y = (t / size) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const X = x + dx, Y = y + dy, q = Y * size + X; if (X < 0 || Y < 0 || X >= size || Y >= size || !ok[q] || (chart[t] >= 0 && chart[q] >= 0 && chart[t] !== chart[q])) continue; w++; for (let c = 0; c < 3; c++) s[c] += img[q * 3 + c] } if (w) add.push([t, s.map((v) => v / w)]) }
+      for (let t = 0; t < A; t++) if (!ok[t]) { let w = 0, s = [0, 0, 0]; const x = t % size, y = (t / size) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const X = x + dx, Y = y + dy, q = Y * size + X; if (X < 0 || Y < 0 || X >= size || Y >= size || q >= A || !ok[q] || (chart[t] >= 0 && chart[q] >= 0 && chart[t] !== chart[q])) continue; w++; for (let c = 0; c < 3; c++) s[c] += img[q * 3 + c] } if (w) add.push([t, s.map((v) => v / w)]) }
       for (const [t, s] of add) { ok[t] = 1; img.set(s, t * 3) }
     }
+    // Average neighbouring vertices once to remove sampling noise on foliage.
+    for (const p of models) {
+      const n = p.pos.length / 3, sum = new Float32Array(n * 3), w = new Float32Array(n), f = p.first
+      for (let i = 0; i < p.idx.length; i += 3) for (let j = 0; j < 3; j++) { const a = p.idx[i + j]; for (let q = 0; q < 3; q++) { const c = p.idx[i + q]; if (!valid[f + c]) continue; w[a]++; for (let k = 0; k < 3; k++) sum[a * 3 + k] += img[(f + c) * 3 + k] } }
+      ;(p.light ??= {})[name] = Float32Array.from({ length: n * 3 }, (_, i) => (w[(i / 3) | 0] ? sum[i] / w[(i / 3) | 0] : img[f * 3 + i]))
+    }
     result[name] = img
+  }
+  // Typical brightness of every room, used to set the camera exposure while walking.
+  result.levels = {}
+  for (const [name, m, o] of [['day', day, 0], ['evening', { ...eve }, 3]]) {
+    const rooms = {}
+    for (let i = 0; i < used; i += 7) { const t = tIdx[i]; if (t >= A || !valid[t] || cloth[chart[t]]) continue; const p = baked[chart[t]]; const l = [0, 1, 2].reduce((a, c) => a + (D(t, c, m) + ind[t * 6 + o + c]) * alb[t * 3 + c] * [0.21, 0.72, 0.07][c], 0); const r = (rooms[p.room] ??= { s: 0, n: 0 }), k = (p.w * p.h) / (p.cw * p.ch); r.s += Math.log(l + 0.02) * k; r.n += k }
+    result.levels[name] = Object.fromEntries(Object.entries(rooms).map(([r, v]) => [r, Math.exp(v.s / v.n)]))
   }
   return result
 }

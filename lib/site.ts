@@ -48,8 +48,8 @@ export const socialLinks = [
   {
     id: 'instagram',
     label: 'Instagram',
-    handle: '@desiensbymisha',
-    href: 'https://www.instagram.com/desiensbymisha/',
+    handle: '@desiensbymanisha',
+    href: 'https://www.instagram.com/desiensbymanisha',
   },
   {
     id: 'facebook',

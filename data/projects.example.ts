@@ -94,12 +94,6 @@ export const exampleProjects: Project[] = [
         alt: 'Daylight view of the living room, with the timber wall, slatted screen, and kitchen beyond',
       },
       {
-        src: sereneLivingNight,
-        category: 'Living room',
-        aspect: 'landscape',
-        alt: 'The same living room with shelf lighting on and the screen display lit',
-      },
-      {
         src: sereneFamily,
         category: 'Family lounge',
         aspect: 'landscape',

@@ -23,7 +23,7 @@ function supportsWebGL() {
 }
 
 export function TourLauncher({ config }: { config: TourConfig }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(true)
   const [supported, setSupported] = useState(true)
   useEffect(() => setSupported(supportsWebGL()), [])
   const close = useCallback(() => setOpen(false), [])

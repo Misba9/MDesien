@@ -69,7 +69,7 @@ const farmBedroom = farm('1.jpg')
 export const exampleProjects: Project[] = [
   {
     slug: 'aparna-serene-park-residence',
-    title: 'Aparna Serene Park Residence',
+    title: 'Aparna Serene',
     category: 'Residential Interior',
     categories: ['Residential Interior'],
     subtitle: 'Residence for Mr. Partha',
@@ -312,7 +312,7 @@ export const exampleProjects: Project[] = [
 
   {
     slug: 'aparna-synergy-park-residence',
-    title: 'Aparna Synergy Park Residence',
+    title: 'Aparna Synergy',
     category: 'Residential Interior',
     categories: ['Residential Interior'],
     subtitle: 'Apartment interior',
@@ -522,7 +522,7 @@ export const exampleProjects: Project[] = [
 
   {
     slug: 'sumit-residence',
-    title: 'The Sumit Residence',
+    title: 'Residence For Sumit',
     category: 'Residential Interior',
     categories: ['Residential Interior'],
     subtitle: 'Residence for Sumit',
@@ -767,6 +767,7 @@ export const exampleProjects: Project[] = [
   {
     slug: 'tdca-corporate-interior',
     title: 'TDCA Corporate office',
+    category: 'Corporate Interior',
     subtitle: 'Tanya Dewani & Associates',
     location: 'Hyderabad',
     area: '1,500 sq ft',

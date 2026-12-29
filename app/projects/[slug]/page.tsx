@@ -107,7 +107,13 @@ export default async function ProjectPage({
   const project = getProject(slug)
   if (!project) notFound()
 
-  const related = projects.filter((p) => p.slug !== slug)
+  const sameCategory = projects.filter(
+    (p) => p.slug !== slug && p.category === project.category,
+  )
+  const otherProjects = projects.filter(
+    (p) => p.slug !== slug && p.category !== project.category,
+  )
+  const related = [...sameCategory, ...otherProjects]
   const massing = getMassing(slug)
   const tour = getTourForSlug(slug)
   const gallery = normalizeGallery(project.gallery, project.title)

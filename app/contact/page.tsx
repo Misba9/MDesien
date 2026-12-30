@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { PageIntro } from '@/components/page-intro'
 import { Reveal } from '@/components/reveal'
 import { ContactForm } from '@/components/contact/contact-form'
@@ -82,6 +83,12 @@ export default function ContactPage() {
                   >
                     Call now
                   </a>
+                  <Link
+                    href="/card"
+                    className="inline-flex min-h-11 items-center justify-center border border-espresso/30 px-5 text-center text-xs font-medium uppercase tracking-[0.2em] text-espresso transition-colors hover:border-bronze hover:text-bronze active:scale-[0.98] outline-none focus-visible:ring-1 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+                  >
+                    Save our digital card
+                  </Link>
                 </div>
               </div>
             </Reveal>

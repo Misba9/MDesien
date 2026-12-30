@@ -69,6 +69,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/card"
+                  className="text-sm text-foreground/80 transition-colors hover:text-bronze"
+                >
+                  Digital card
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -1,0 +1,400 @@
+/* The card stands alone: no site header, footer, contact buttons or custom cursor. */
+body:has(.ecard) > :is(header, footer, .contact-float-root),
+body:has(.ecard) > .pointer-events-none.fixed {
+  display: none;
+}
+html:has(.ecard) {
+  overflow: hidden;
+}
+html.cursor-none-desktop .ecard,
+html.cursor-none-desktop .ecard * {
+  cursor: auto !important;
+}
+html.cursor-none-desktop .ecard :is(a, button, button *, a *) {
+  cursor: pointer !important;
+}
+
+.ecard {
+  --paper: #f6eadc;
+  --rule: #8c5a32;
+  --ink: #2b190d;
+  --ink-soft: #6b4d37;
+  --door: cubic-bezier(0.62, 0.02, 0.18, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, #4a3524, #241c16 70%);
+  color: var(--ink);
+}
+
+.ecard-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  perspective: 1500px;
+  background: var(--paper);
+}
+@media (min-width: 540px) {
+  .ecard-shell {
+    width: 430px;
+    height: min(860px, calc(100dvh - 3rem));
+    box-shadow: 0 40px 90px -20px rgb(0 0 0 / 0.6);
+  }
+}
+
+.ecard :is(a, button):focus-visible {
+  outline: 2px solid var(--rule);
+  outline-offset: 2px;
+}
+
+/* ---------- Cover ---------- */
+.ecard-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 17%;
+  width: 100%;
+  text-align: center;
+  perspective: 1500px;
+  visibility: visible;
+  transition: visibility 0s;
+}
+.ecard .ecard-cover:focus-visible {
+  outline-offset: -6px;
+}
+.ecard-door {
+  position: relative;
+  height: 100%;
+  backface-visibility: hidden;
+  transition: transform 1.5s var(--door);
+}
+.ecard-door-paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem 4vh;
+  background: var(--paper) url('/card/paper.webp') 0 0 / 360px;
+  transform-origin: left;
+}
+.ecard-door-stone {
+  background: #d9c2a6 url('/card/stone.webp') 0 0 / 300px;
+  border-left: 1.5px solid var(--rule);
+  box-shadow: inset 12px 0 16px -10px rgb(58 32 16 / 0.4);
+  transform-origin: right;
+}
+.ecard-door-stone svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ecard-stone-shade {
+  fill: #6b4526;
+  opacity: 0.14;
+}
+.ecard-stone-line {
+  stroke: var(--rule);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.ecard[data-open='true'] .ecard-door-paper {
+  transform: rotateY(-100deg);
+}
+.ecard[data-open='true'] .ecard-door-stone {
+  transform: rotateY(100deg);
+}
+.ecard[data-open='true'] .ecard-cover {
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 1.5s;
+}
+
+.ecard-mark {
+  width: min(62%, 220px);
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.ecard-wordmark {
+  margin-top: 1.5rem;
+  padding-left: 0.24em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 9.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #4a2510;
+}
+.ecard-cover-role {
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ecard-tagline {
+  margin-top: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.ecard-hint {
+  position: absolute;
+  bottom: max(2.25rem, env(safe-area-inset-bottom));
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* The door pull, set beside the seam */
+.ecard-handle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 7px;
+  height: 128px;
+  margin-top: -64px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #5b3419, #c08a57 45%, #6f4322);
+  box-shadow: 5px 6px 9px -1px rgb(58 32 16 / 0.45);
+}
+.ecard-handle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgb(255 240 220 / 0.9), transparent);
+  transform: translateY(-100%);
+  animation: ecard-glint 3.6s 1s ease-in-out infinite;
+}
+@keyframes ecard-glint {
+  45%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Inside ---------- */
+.ecard-inside {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  outline: none;
+  background: var(--paper) url('/card/paper.webp') 0 0 / 360px;
+  scrollbar-width: none;
+}
+.ecard-inside::-webkit-scrollbar {
+  display: none;
+}
+.ecard-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ecard-logo {
+  width: 172px;
+  height: auto;
+  margin-bottom: 1.25rem;
+  mix-blend-mode: multiply;
+  transform: scale(0.86);
+  transition: transform 1.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ecard[data-open='true'] .ecard-logo {
+  transform: none;
+}
+
+.ecard-panel {
+  padding: 2.25rem 1.5rem 0;
+}
+.ecard-name {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  text-transform: uppercase;
+  color: #4a2510;
+}
+.ecard-role {
+  margin-top: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.ecard-lead {
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.ecard-actions,
+.ecard-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+.ecard-actions {
+  margin-top: 1.25rem;
+}
+.ecard-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #4a2510;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.ecard-btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.ecard-btn:hover {
+  background: rgb(140 90 50 / 0.12);
+}
+.ecard-btn-solid {
+  background: #6f4322;
+  border-color: #6f4322;
+  color: #fff6ea;
+}
+.ecard-btn-solid:hover {
+  background: #4a2510;
+}
+
+.ecard-details {
+  margin-top: 1rem;
+}
+.ecard-details a {
+  display: flex;
+  gap: 1rem;
+  padding: 0.6875rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition: color 0.25s;
+}
+.ecard-details a:hover {
+  color: var(--rule);
+}
+.ecard-details svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.0625rem;
+  color: var(--rule);
+}
+
+.ecard-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid rgb(140 90 50 / 0.5);
+  font-size: 0.875rem;
+}
+.ecard-social li a {
+  border-color: rgb(140 90 50 / 0.4);
+}
+
+.ecard-work-title {
+  margin-top: 1.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.ecard-work {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 1.5rem;
+  scrollbar-width: none;
+}
+.ecard-work li {
+  flex: 0 0 62%;
+  scroll-snap-align: start;
+}
+.ecard-work a {
+  display: block;
+}
+.ecard-work img {
+  width: 100%;
+  height: auto;
+}
+.ecard-work span {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.ecard-foot {
+  padding: 1.25rem 1.5rem max(1.25rem, env(safe-area-inset-bottom));
+}
+.ecard-close {
+  grid-column: 1 / -1;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.ecard-close:hover {
+  color: var(--ink);
+}
+
+/* ---------- QR ---------- */
+.ecard-qr {
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+.ecard-qr::backdrop {
+  background: rgb(30 17 8 / 0.7);
+}
+.ecard-qr > div {
+  display: grid;
+  justify-items: center;
+  padding: 2rem 2rem 0.75rem;
+}
+.ecard-qr p {
+  margin: 1.25rem 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+}
+
+/* Reduced motion: the doors dissolve instead of swinging. */
+@media (prefers-reduced-motion: reduce) {
+  .ecard-door,
+  .ecard-logo {
+    transition: none;
+  }
+  .ecard .ecard-logo,
+  .ecard[data-open='true'] .ecard-door {
+    transform: none;
+  }
+  .ecard-cover {
+    transition: opacity 0.3s;
+  }
+  .ecard[data-open='true'] .ecard-cover {
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0s 0.3s;
+  }
+  .ecard-handle::after {
+    animation: none;
+  }
+}

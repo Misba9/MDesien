@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSearchText } from '@/lib/page-metadata'
 import { PageIntro } from '@/components/page-intro'
 import { ProjectsGrid } from '@/components/projects/projects-grid'
 import { projects } from '@/lib/projects'
@@ -7,7 +8,7 @@ import { breadcrumbSchema } from '@/lib/schema'
 import { brand, siteUrl } from '@/lib/site'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSearchText('/projects', {
   title: 'Projects',
   description:
     'Architecture and interior design projects by M Desien, based in Madhapur, Hyderabad. Work will be published here as it is ready to share.',
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
       'Architecture and interior design projects by M Desien, based in Madhapur, Hyderabad. Work will be published here as it is ready to share.',
     images: ['/images/hero-home.png'],
   },
-}
+})
 
 export default function ProjectsPage() {
   return (

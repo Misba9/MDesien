@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { withSearchText } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -30,7 +31,7 @@ export async function generateMetadata({
   const { slug } = await params
   const project = getProject(slug)
   if (!project) return { title: 'Project not found' }
-  return {
+  return withSearchText(`/projects/${project.slug}`, {
     title: project.title,
     description: project.summary,
     alternates: { canonical: `/projects/${project.slug}` },
@@ -47,7 +48,7 @@ export async function generateMetadata({
       description: project.summary,
       images: [project.image],
     },
-  }
+  })
 }
 
 function SectionLabel({ text }: { text: string }) {

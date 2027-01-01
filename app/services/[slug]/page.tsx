@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSearchText } from '@/lib/page-metadata'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -31,7 +32,7 @@ export async function generateMetadata({
 
   const canonicalUrl = `/services/${service.slug}`
 
-  return {
+  return withSearchText(canonicalUrl, {
     title: `${service.title} | M Desien`,
     description: service.subtitle,
     alternates: { canonical: canonicalUrl },
@@ -49,7 +50,7 @@ export async function generateMetadata({
       description: service.subtitle,
       images: [service.image],
     },
-  }
+  })
 }
 
 export default async function ServicePage({

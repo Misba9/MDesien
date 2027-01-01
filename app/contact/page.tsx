@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSearchText } from '@/lib/page-metadata'
 import Link from 'next/link'
 import { PageIntro } from '@/components/page-intro'
 import { Reveal } from '@/components/reveal'
@@ -8,7 +9,7 @@ import { JsonLd } from '@/components/json-ld'
 import { breadcrumbSchema } from '@/lib/schema'
 import { brand, email, phones, siteUrl, socialEmail, whatsapp } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSearchText('/contact', {
   title: 'Contact',
   description:
     'Start a project with M Desien in Madhapur, Hyderabad. Email info@mdesien.com or call +91 9811769424.',
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
       'Start a project with M Desien in Madhapur, Hyderabad. Email info@mdesien.com or call +91 9811769424.',
     images: ['/images/hero-home.png'],
   },
-}
+})
 
 export default function ContactPage() {
   return (

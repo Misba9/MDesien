@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSearchText } from '@/lib/page-metadata'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -19,7 +20,7 @@ export async function generateMetadata({
   const post = getPost(slug)
   if (!post) return { title: 'Not found' }
 
-  return {
+  return withSearchText(`/blog/${post.slug}`, {
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
@@ -29,7 +30,7 @@ export async function generateMetadata({
       images: [post.image],
       type: 'article',
     },
-  }
+  })
 }
 
 function formatDate(date: string) {

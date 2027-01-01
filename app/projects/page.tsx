@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { PageIntro } from '@/components/page-intro'
 import { ProjectsGrid } from '@/components/projects/projects-grid'
 import { projects } from '@/lib/projects'
+import { JsonLd } from '@/components/json-ld'
+import { breadcrumbSchema } from '@/lib/schema'
 import { brand, siteUrl } from '@/lib/site'
 import Link from 'next/link'
 
@@ -31,6 +33,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
+      <JsonLd nodes={[breadcrumbSchema(['Projects', '/projects'])]} />
       <PageIntro
         eyebrow="Selected Work"
         title="Projects"

@@ -5,6 +5,8 @@ import { PageIntro } from '@/components/page-intro'
 import { Reveal } from '@/components/reveal'
 import { DualCta } from '@/components/dual-cta'
 import { services } from '@/lib/services'
+import { JsonLd } from '@/components/json-ld'
+import { breadcrumbSchema } from '@/lib/schema'
 import { brand, siteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -33,6 +35,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd nodes={[breadcrumbSchema(['Services', '/services'])]} />
       <PageIntro
         eyebrow="Capabilities"
         title="What We Do"

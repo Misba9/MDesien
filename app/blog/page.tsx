@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { posts } from '@/lib/journal'
 import { PageIntro } from '@/components/page-intro'
 import { Reveal } from '@/components/reveal'
+import { JsonLd } from '@/components/json-ld'
+import { breadcrumbSchema } from '@/lib/schema'
 import { brand, siteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -33,6 +35,7 @@ function formatDate(date: string) {
 export default function BlogPage() {
   return (
     <>
+      <JsonLd nodes={[breadcrumbSchema(['Blog', '/blog'])]} />
       <PageIntro
         eyebrow="Journal &amp; Perspectives"
         title="Studio Blog"

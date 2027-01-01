@@ -6,6 +6,8 @@ import { PageIntro } from '@/components/page-intro'
 import { DualCta } from '@/components/dual-cta'
 import { Reveal } from '@/components/reveal'
 import { getService, services } from '@/lib/services'
+import { JsonLd } from '@/components/json-ld'
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
 import { brand, siteUrl } from '@/lib/site'
 
 export function generateStaticParams() {
@@ -64,6 +66,12 @@ export default async function ServicePage({
 
   return (
     <>
+      <JsonLd
+        nodes={[
+          serviceSchema(service),
+          breadcrumbSchema(['Services', '/services'], [service.title, `/services/${service.slug}`]),
+        ]}
+      />
       {/* 1. Hero / Header */}
       <PageIntro
         eyebrow={`Services — ${service.n}`}

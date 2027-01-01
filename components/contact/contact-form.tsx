@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { track } from '@/lib/analytics'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 
 const projectTypes = [
@@ -140,6 +141,7 @@ export function ContactForm() {
       const data = await response.json()
       if (data.success) {
         setSubmitted(true)
+        track('generate_lead')
       } else {
         setErrors((prev) => ({
           ...prev,

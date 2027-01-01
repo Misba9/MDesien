@@ -3,6 +3,8 @@ import Image from 'next/image'
 import { PageIntro } from '@/components/page-intro'
 import { Reveal } from '@/components/reveal'
 import { DualCta } from '@/components/dual-cta'
+import { JsonLd } from '@/components/json-ld'
+import { breadcrumbSchema } from '@/lib/schema'
 import { brand, siteUrl } from '@/lib/site'
 import { siteImages } from '@/lib/site-images'
 
@@ -97,6 +99,7 @@ const whyChooseReasons = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd nodes={[breadcrumbSchema(['About', '/about'])]} />
       {/* 1. Hero */}
       <PageIntro
         eyebrow="About M Desien"

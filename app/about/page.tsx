@@ -1,12 +1,15 @@
 import type { Metadata } from 'next'
+import { withSearchText } from '@/lib/page-metadata'
 import Image from 'next/image'
 import { PageIntro } from '@/components/page-intro'
 import { Reveal } from '@/components/reveal'
 import { DualCta } from '@/components/dual-cta'
+import { JsonLd } from '@/components/json-ld'
+import { breadcrumbSchema } from '@/lib/schema'
 import { brand, siteUrl } from '@/lib/site'
 import { siteImages } from '@/lib/site-images'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSearchText('/about', {
   title: 'About',
   description:
     'M Desien is an Architecture and Interior Design Studio in Madhapur, Hyderabad, led by Manisha with 15+ years of experience across residential, corporate and hospitality projects.',
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
       'M Desien is an Architecture and Interior Design Studio in Madhapur, led by Manisha with 15+ years of experience across residential, corporate and hospitality projects.',
     images: [siteImages.about],
   },
-}
+})
 
 const philosophyValues = [
   {
@@ -97,6 +100,7 @@ const whyChooseReasons = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd nodes={[breadcrumbSchema(['About', '/about'])]} />
       {/* 1. Hero */}
       <PageIntro
         eyebrow="About M Desien"

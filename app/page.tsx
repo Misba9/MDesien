@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSearchText } from '@/lib/page-metadata'
 import { Hero } from '@/components/home/hero'
 import { Intro } from '@/components/home/intro'
 import { Capabilities } from '@/components/home/capabilities'
@@ -13,7 +14,7 @@ import { HomeArchitectureStage } from '@/components/home/home-architecture-stage
 import { HomeContact } from '@/components/home/home-contact'
 import { getHomeWalkthroughs, getProject } from '@/lib/projects'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSearchText('/', {
   title: {
     absolute: 'M Desien | Architecture & Interior Design Studio in Hyderabad',
   },
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
       'Architecture and interior design shaped around functionality, character and the way people experience space.',
     images: ['/images/hero-home.png'],
   },
-}
+})
 
 export default function HomePage() {
   const walkthroughs = getHomeWalkthroughs()

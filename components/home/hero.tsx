@@ -1,8 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { HeroVideo } from '@/components/hero-video'
 
 type HeroProps = {
   videoSrc: string
@@ -18,25 +18,6 @@ function HeroMedia({
 }: {
   reduceMotion: boolean | null
 } & HeroProps) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-
-  useEffect(() => {
-    if (reduceMotion) return
-
-    const video = videoRef.current
-    if (!video) return
-
-    video.muted = true
-    const play = () => {
-      void video.play().catch(() => {})
-    }
-
-    if (video.readyState >= 2) play()
-    video.addEventListener('canplay', play)
-
-    return () => video.removeEventListener('canplay', play)
-  }, [reduceMotion, videoSrc])
-
   if (reduceMotion) {
     return (
       <Image
@@ -51,21 +32,7 @@ function HeroMedia({
     )
   }
 
-  return (
-    <video
-      ref={videoRef}
-      className="block h-auto w-full md:landscape:absolute md:landscape:inset-0 md:landscape:h-full md:landscape:w-full md:landscape:object-contain md:landscape:object-center"
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="auto"
-      poster={poster}
-      aria-label={posterAlt}
-    >
-      <source src={videoSrc} type="video/mp4" />
-    </video>
-  )
+  return <HeroVideo src={videoSrc} poster={poster} label={posterAlt} />
 }
 
 export function Hero({ videoSrc, poster, posterAlt }: HeroProps) {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { withSearchText } from '@/lib/page-metadata'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -6,6 +7,8 @@ import { PageIntro } from '@/components/page-intro'
 import { DualCta } from '@/components/dual-cta'
 import { Reveal } from '@/components/reveal'
 import { getService, services } from '@/lib/services'
+import { JsonLd } from '@/components/json-ld'
+import { breadcrumbSchema, serviceSchema } from '@/lib/schema'
 import { brand, siteUrl } from '@/lib/site'
 
 export function generateStaticParams() {
@@ -29,7 +32,7 @@ export async function generateMetadata({
 
   const canonicalUrl = `/services/${service.slug}`
 
-  return {
+  return withSearchText(canonicalUrl, {
     title: `${service.title} | M Desien`,
     description: service.subtitle,
     alternates: { canonical: canonicalUrl },
@@ -47,7 +50,7 @@ export async function generateMetadata({
       description: service.subtitle,
       images: [service.image],
     },
-  }
+  })
 }
 
 export default async function ServicePage({
@@ -64,6 +67,12 @@ export default async function ServicePage({
 
   return (
     <>
+      <JsonLd
+        nodes={[
+          serviceSchema(service),
+          breadcrumbSchema(['Services', '/services'], [service.title, `/services/${service.slug}`]),
+        ]}
+      />
       {/* 1. Hero / Header */}
       <PageIntro
         eyebrow={`Services — ${service.n}`}

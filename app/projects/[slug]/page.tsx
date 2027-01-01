@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { withSearchText } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -13,6 +14,9 @@ import { TourLink } from '@/components/virtual-tour/tour-link'
 import { justifiedRows } from '@/lib/justified-rows'
 import { getMassing } from '@/lib/massing'
 import { getTourForSlug } from '@/lib/virtual-tour/registry'
+import { HeroVideo } from '@/components/hero-video'
+import { JsonLd } from '@/components/json-ld'
+import { breadcrumbSchema, projectSchema } from '@/lib/schema'
 import { email, phones, whatsapp } from '@/lib/site'
 
 export function generateStaticParams() {
@@ -27,7 +31,7 @@ export async function generateMetadata({
   const { slug } = await params
   const project = getProject(slug)
   if (!project) return { title: 'Project not found' }
-  return {
+  return withSearchText(`/projects/${project.slug}`, {
     title: project.title,
     description: project.summary,
     alternates: { canonical: `/projects/${project.slug}` },
@@ -44,7 +48,7 @@ export async function generateMetadata({
       description: project.summary,
       images: [project.image],
     },
-  }
+  })
 }
 
 function SectionLabel({ text }: { text: string }) {
@@ -154,6 +158,12 @@ export default async function ProjectPage({
 
   return (
     <article>
+      <JsonLd
+        nodes={[
+          projectSchema(project),
+          breadcrumbSchema(['Projects', '/projects'], [project.title, `/projects/${project.slug}`]),
+        ]}
+      />
       {/* ─── HERO — full-screen looping video ──────────────────────── */}
       <Hero
         title={project.title}
@@ -572,16 +582,7 @@ function Hero({
     <section className="relative w-full overflow-hidden bg-background pt-[calc(env(safe-area-inset-top,0px)+4.75rem)] sm:pt-[calc(env(safe-area-inset-top,0px)+5.25rem)] md:landscape:h-[100svh] md:landscape:min-h-[500px] md:landscape:pt-0">
       {/* ── Video loop — full width below navbar on mobile ── */}
       {videoSrc ? (
-        <video
-          src={videoSrc}
-          poster={posterSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="block h-auto w-full md:landscape:absolute md:landscape:inset-0 md:landscape:h-full md:landscape:w-full md:landscape:object-contain md:landscape:object-center"
-          aria-hidden="true"
-        />
+        <HeroVideo src={videoSrc} poster={posterSrc} />
       ) : (
         <div className="relative aspect-video w-full md:landscape:absolute md:landscape:inset-0 md:landscape:aspect-auto">
           <Image

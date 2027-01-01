@@ -25,6 +25,7 @@ export function LogoMark({
       alt="M Desien Monogram"
       width={657}
       height={isLight ? 454 : 482}
+      sizes="96px"
       className={`object-contain ${className}`}
       priority={priority}
     />
@@ -47,6 +48,7 @@ export function LogoLockup({
       alt="M Desien Architecture & Interior Design Studio"
       width={isLight ? 1113 : 1127}
       height={isLight ? 160 : 221}
+      sizes="280px"
       className={`object-contain ${className}`}
       priority={priority}
     />

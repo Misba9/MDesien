@@ -8,6 +8,7 @@
     "start": "next start",
     "tour:demo": "node tools/virtual-tour/demo-apartment/build.mjs",
     "images:ratios": "node tools/images/ratios.mjs",
+    "seo:check": "node tools/seo/check.mjs",
     "tour:check": "node tools/virtual-tour/check.mjs"
   },
   "dependencies": {

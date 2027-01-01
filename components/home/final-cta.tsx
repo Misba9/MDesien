@@ -32,6 +32,7 @@ export function FinalCta() {
             alt="M Desien"
             width={657}
             height={482}
+            sizes="(min-width: 1024px) 306px, 240px"
             className="order-first h-24 w-auto object-contain md:order-last md:h-44 lg:h-56"
           />
         </div>

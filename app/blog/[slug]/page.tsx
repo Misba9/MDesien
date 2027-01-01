@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
+import { withSearchText } from '@/lib/page-metadata'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { JsonLd } from '@/components/json-ld'
 import { getPost, posts } from '@/lib/journal'
+import { breadcrumbSchema, postSchema } from '@/lib/schema'
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }))
@@ -17,7 +20,7 @@ export async function generateMetadata({
   const post = getPost(slug)
   if (!post) return { title: 'Not found' }
 
-  return {
+  return withSearchText(`/blog/${post.slug}`, {
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
@@ -27,7 +30,7 @@ export async function generateMetadata({
       images: [post.image],
       type: 'article',
     },
-  }
+  })
 }
 
 function formatDate(date: string) {
@@ -49,6 +52,9 @@ export default async function ArticlePage({
 
   return (
     <article className="overflow-hidden">
+      <JsonLd
+        nodes={[postSchema(post), breadcrumbSchema(['Blog', '/blog'], [post.title, `/blog/${post.slug}`])]}
+      />
       <header className="mx-auto max-w-4xl px-6 pb-10 pt-24 text-center md:px-10 md:pb-14 md:pt-32">
         <p className="text-[0.68rem] font-sans uppercase tracking-[0.32em] text-bronze">
           {post.category} — {formatDate(post.date)}

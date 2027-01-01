@@ -1,12 +1,15 @@
 import type { Metadata } from 'next'
+import { withSearchText } from '@/lib/page-metadata'
 import Image from 'next/image'
 import Link from 'next/link'
 import { posts } from '@/lib/journal'
 import { PageIntro } from '@/components/page-intro'
 import { Reveal } from '@/components/reveal'
+import { JsonLd } from '@/components/json-ld'
+import { breadcrumbSchema } from '@/lib/schema'
 import { brand, siteUrl } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSearchText('/blog', {
   title: 'Blog',
   description:
     'Ideas and reflections from M Desien on interior design, architecture and creating meaningful spaces.',
@@ -20,7 +23,7 @@ export const metadata: Metadata = {
     images: ['/blogs-img/blog-1.png'],
     type: 'website',
   },
-}
+})
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString('en-US', {
@@ -33,6 +36,7 @@ function formatDate(date: string) {
 export default function BlogPage() {
   return (
     <>
+      <JsonLd nodes={[breadcrumbSchema(['Blog', '/blog'])]} />
       <PageIntro
         eyebrow="Journal &amp; Perspectives"
         title="Studio Blog"

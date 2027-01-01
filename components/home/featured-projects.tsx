@@ -66,7 +66,6 @@ function FeaturedProject({ project }: { project: Project }) {
             src={project.image || '/placeholder.svg'}
             alt={project.title}
             fill
-            priority
             className="object-cover"
           style={{ objectPosition: project.imagePosition }}
             sizes="(min-width: 1024px) 65vw, 100vw"
